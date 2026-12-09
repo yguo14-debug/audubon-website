@@ -1,0 +1,73 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<script src="https://cdn.jsdelivr.net/npm/p5@2.3.4/lib/p5.min.js"></script>
+</head><body>
+<div id="out"></div>
+<script src="assets/ornitography.js"></script>
+<script>
+// Export AUDUBON in one Ornitography mode as an SVG (vector paths, one group per letter) for Figma.
+// It runs the user's own drawing code and records every ink call (lines, ellipses, shapes) instead of painting pixels.
+const Q = new URLSearchParams(location.search);
+const MODE = Q.get('m') || 'Murmur', W = 1344, H = 680, INK = '#3C2D29';
+const PRESET = { 'Murmur': [0.12, 0.6, 12], 'Spine / Flight': [0.05, 0.5, 13], 'Helix': [0.1, 0.55, 11], 'Skein': [0.15, 0.7, 14], 'Feather': [0.1, 0.55, 14],
+  'Trails': [0.15, 0.6, 12], 'Take-off': [0.12, 0.8, 13], 'Vertebra · flock': [0.15, 0.55, 12], 'Combine': [0.15, 0.6, 13] };   // density (formed), flight, wing
+
+// ── a stand-in for the p5 graphics `ink`: same calls, but each one becomes an SVG element ──
+function Rec() {
+  let m = [1, 0, 0, 1, 0, 0], st = { stroke: INK, fill: INK, sw: 1, cap: 'round', join: 'round' }, stack = [], shape = null;
+  const out = []; let group = null;
+  const mul = (n) => { const [a, b, c, d, e, f] = m, [A, B, C, D, E, F] = n; m = [a * A + c * B, b * A + d * B, a * C + c * D, b * C + d * D, a * E + c * F + e, b * E + d * F + f]; };
+  const tr = () => (m[0] === 1 && m[1] === 0 && m[2] === 0 && m[3] === 1 && m[4] === 0 && m[5] === 0) ? '' : ` transform="matrix(${m.map(v => +v.toFixed(4)).join(' ')})"`;
+  const col = v => (typeof v === 'number' ? (v > 128 ? '#FFFFFF' : INK) : INK);
+  const paint = (fillable) => `${fillable && st.fill ? ` fill="${st.fill}"` : ' fill="none"'}${st.stroke ? ` stroke="${st.stroke}" stroke-width="${+st.sw.toFixed(3)}" stroke-linecap="${st.cap}" stroke-linejoin="${st.join}"` : ''}`;
+  const emit = s => (group || out).push(s);
+  const f2 = v => +(+v).toFixed(2);
+  return {
+    width: W, height: H, drawingContext: { set globalCompositeOperation(v) {}, get globalCompositeOperation() { return 'source-over'; } },
+    pixelDensity() { return 1; }, clear() {},
+    push() { stack.push([m.slice(), { ...st }]); }, pop() { [m, st] = stack.pop(); },
+    translate(x, y) { mul([1, 0, 0, 1, x, y]); }, rotate(a) { const c = Math.cos(a), s = Math.sin(a); mul([c, s, -s, c, 0, 0]); }, scale(x, y = x) { mul([x, 0, 0, y, 0, 0]); },
+    stroke(v) { st.stroke = col(v); }, noStroke() { st.stroke = null; }, fill(v) { st.fill = col(v); }, noFill() { st.fill = null; },
+    strokeWeight(w) { st.sw = w; }, strokeCap(c) { st.cap = c === 'butt' || c === 'square' ? c : 'round'; }, strokeJoin(j) { st.join = j === 'miter' || j === 'bevel' ? j : 'round'; },
+    line(x1, y1, x2, y2) { if (st.stroke) emit(`<line x1="${f2(x1)}" y1="${f2(y1)}" x2="${f2(x2)}" y2="${f2(y2)}"${paint(false)}${tr()}/>`); },
+    point(x, y) { if (st.stroke) emit(`<circle cx="${f2(x)}" cy="${f2(y)}" r="${+(st.sw / 2).toFixed(3)}" fill="${st.stroke}"${tr()}/>`); },
+    circle(x, y, d) { emit(`<circle cx="${f2(x)}" cy="${f2(y)}" r="${f2(d / 2)}"${paint(true)}${tr()}/>`); },
+    ellipse(x, y, w, h = w) { emit(`<ellipse cx="${f2(x)}" cy="${f2(y)}" rx="${f2(w / 2)}" ry="${f2(h / 2)}"${paint(true)}${tr()}/>`); },
+    beginShape() { shape = []; }, vertex(x, y) { shape.push([x, y]); },
+    endShape(mode) { if (!shape || shape.length < 2) { shape = null; return; }
+      const d = 'M' + shape.map(([x, y]) => `${f2(x)} ${f2(y)}`).join('L') + (mode === CLOSE ? 'Z' : '');
+      emit(`<path d="${d}"${paint(mode === CLOSE)}${tr()}/>`); shape = null; },
+    openGroup(name) { group = [`<g id="${name}">`]; }, closeGroup() { group.push('</g>'); out.push(group.join('')); group = null; },
+    svg() { return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">` + out.join('') + '</svg>'; }
+  };
+}
+
+function setup() {
+  createCanvas(W, H); pixelDensity(1); noLoop();
+  built = buildAll();
+  const [d, f, w] = PRESET[MODE];
+  ui.mode = { value: () => MODE }; ui.rule = { value: () => 'Cruise & Turn' };
+  ui.density = { value: () => d }; ui.flight = { value: () => f }; ui.animate = { checked: () => false }; ui.invert = { checked: () => false };
+  ui.view = { value: () => 'Word' }; ui.text = { value: () => 'AUDUBON' };
+  clock = 1.5;
+  const rec = Rec();
+  const ws = wordWidth('AUDUBON'), sc = Math.min(W * 0.9 / ws, H * 0.46 / 200), K = sc / (1400 * 0.82 / ws);
+  ui.wing = { value: () => Math.max(5, w * K * 1.6) };
+  const grid = MODE === 'Vertebra · grid', flock = MODE === 'Vertebra · flock';
+  if (grid || flock) { ink = createGraphics(W, H); startGrid(flock); }    // the size map is still drawn with p5 pixels
+  const real = ink; ink = rec;
+  let x = 0, k = 0; const x0 = (W - ws * sc) / 2;
+  for (const ch of 'AUDUBON') {
+    const g = built[ch];
+    rec.openGroup(`${k + 1}-${ch}`);
+    if (grid || flock) { ink = real; }                                    // grid/flock: letters go into the size map first
+    glyph(g, x0 + (x - g.x0) * sc, H / 2 - 100 * sc, sc, 15, ch.charCodeAt(0));
+    ink = rec; rec.closeGroup(); x += g.x1 - g.x0 + track(); k++;
+  }
+  if (flock) { rec.openGroup('flock'); flockBirds(15); rec.closeGroup(); }
+  document.getElementById('out').innerHTML = rec.svg();
+  document.title = 'done';
+}
+function draw() {}
+</script>
+</body></html>

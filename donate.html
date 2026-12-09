@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Donate · National Audubon Society</title>
+<script>
+(function fit() { const z = innerWidth >= 1000 ? innerWidth / 1440 : 1; document.documentElement.style.zoom = z; window.__zoom = z; document.documentElement.classList.toggle('zoomed', z !== 1);
+  addEventListener('resize', () => { const z2 = innerWidth >= 1000 ? innerWidth / 1440 : 1; document.documentElement.style.zoom = z2; window.__zoom = z2; }, { once: true }); })();
+</script>
+<link rel="stylesheet" href="styles.css?v=55">
+<link rel="stylesheet" href="page.css?v=20">
+<link rel="stylesheet" href="donate.css?v=42">
+</head>
+<body class="donate-page">
+
+<header class="bar">
+  <a class="bar-logo" href="index.html" aria-label="Audubon home"><span data-svg="logo"></span></a>
+  <nav class="bar-nav">
+    <a href="birds.html">Birds</a><a href="migration.html">Migration</a><a href="work.html">Our Work</a><a href="act.html">Act</a><a href="stories.html">Stories</a>
+  </nav>
+  <a class="bar-live mono" href="migration.html" title="Follow the migration"><span class="dot"></span><span id="live">Tracking 2,431 birds</span></a>
+  <button class="bar-menu" type="button" aria-expanded="false">Menu</button>
+  <a class="bar-donate is-here" href="donate.html" aria-current="page">Donate</a>
+</header>
+
+<main>
+
+<!-- hero -->
+<section class="grid d-hero">
+  <div class="cell paper span-4">
+    <h1 class="d-title">Protect now</h1>
+    <div class="d-hero-row">
+      <div class="pg-strip" data-reel>
+        <figure><img class="ph" src="https://media.audubon.org/2026-09/18_Aud_APA-NA-2026_Red-headed-woodpecker_A1_44791-1_Photo-Zachary-Vaughan.jpg?width=600&auto=webp&quality=80" alt="Red-headed Woodpecker"><figcaption class="mono tag">AUD-001 · Red-headed Woodpecker</figcaption></figure>
+        <figure><img class="ph" src="https://media.audubon.org/2026-09/28_Aud_APA-NA-2026_Common-Tern_A1_47977-0_Photo-Daniel-Cherel.jpg?width=600&auto=webp&quality=80" alt="Common Tern"><figcaption class="mono tag">AUD-014 · Common Tern</figcaption></figure>
+        <figure><img class="ph" src="https://media.audubon.org/2026-09/94_Aud_APA-NA-2026_Snow-buntings_A0_47741-5_Photo-Ramesh-Kodavatiganti.jpg?width=900&auto=webp&quality=80" alt="Snow Bunting"><figcaption class="mono tag">AUD-032 · Snow Bunting</figcaption></figure>
+        <figure><img class="ph" src="https://media.audubon.org/2026-09/15_Aud_APA-NA-2026_Purple-Sandpiper_A1_45238-0_Photo-Rachel-Malone.jpg?width=600&auto=webp&quality=80" alt="Purple Sandpiper"><figcaption class="mono tag">AUD-047 · Purple Sandpiper</figcaption></figure>
+      <figure><img class="ph" src="https://media.audubon.org/2026-09/50_Aud_APA-NA-2026_Black-Legged-Kittiwake_A1_44734-2_Photo-Joey-Johnson.jpg?width=700&auto=webp&quality=80" alt="Black-legged Kittiwake"><figcaption class="mono tag">AUD-117 · Black-legged Kittiwake</figcaption></figure><figure><img class="ph" src="https://media.audubon.org/2026-05/Aud_APA-2022_Pileated-Woodpecker_A1_20086-1_Photo-John-Troth.jpg?width=700&auto=webp&quality=80" alt="Pileated Woodpecker"><figcaption class="mono tag">AUD-212 · Pileated Woodpecker</figcaption></figure><figure><img class="ph" src="https://media.audubon.org/2026-09/40_Aud_APA-NA-2026_Green-Heron_A0_46953-0_Photo-Joshua-Zhou.jpg?width=700&auto=webp&quality=80" alt="Green Heron"><figcaption class="mono tag">AUD-032 · Green Heron</figcaption></figure></div>
+      <p class="d-intro">North America has lost 3 billion birds since 1970. Your gift helps bring them back, starting now.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 01 · give -->
+<section class="grid d-give" id="give">
+  <div class="cell paper span-2 d-give-text">
+    <p class="mono tag chip">01 · Give</p>
+    <p class="d-statement"><b>Birds tell us where to act.</b> A monthly gift keeps that work going — science, advocacy, education and on‑the‑ground conservation, all year.</p>
+    <blockquote class="d-quote" id="quotes" aria-live="polite"><p><mark class="hl">“No other organization does the work Audubon does.”</mark></p><span class="mono tag">Julia A. · Member of Audubon</span><span class="mono tag d-qn">01 / 03</span></blockquote>
+  </div>
+  <div class="cell paper span-2 d-form">
+    <h2 class="d-ask">How would you like to give?</h2>
+    <div class="d-freq" role="radiogroup" aria-label="Frequency">
+      <button type="button" role="radio" aria-checked="true" data-f="month">Every month</button>
+      <button type="button" role="radio" aria-checked="false" data-f="year">Once a year</button>
+      <button type="button" role="radio" aria-checked="false" data-f="once">Just this once</button>
+    </div>
+    <div class="d-amounts" id="amounts"></div>
+    <a class="btn btn-rust d-continue" id="continue" href="https://act.audubon.org/a/donate" target="_blank" rel="noopener"><span class="btn-label">Continue to payment&nbsp;·&nbsp;<span id="sum">$25 / month</span></span><span class="btn-arrow">→</span></a>
+  </div>
+</section>
+
+<!-- 02 · other ways -->
+<section class="d-ways">
+  <div class="grid"><div class="cell paper span-4 d-head"><p class="mono tag">02 · Other ways to give</p></div></div>
+  <div class="d-ways-grid">
+    <a class="cell paper" href="https://www.audubon.org/gift-membership" target="_blank" rel="noopener"><h3>Gift membership</h3><p>Give a year of Audubon to someone who loves birds.</p><span class="d-arr">↗</span></a>
+    <a class="cell paper" href="https://www.audubon.org/donate" target="_blank" rel="noopener"><h3>In honor</h3><p>Celebrate a loved one with a gift for birds.</p><span class="d-arr">↗</span></a>
+    <a class="cell paper" href="https://www.audubon.org/donate" target="_blank" rel="noopener"><h3>In memory</h3><p>Remember someone with a lasting tribute.</p><span class="d-arr">↗</span></a>
+    <div class="cell paper"><h3>Mail a check</h3><p>The National Audubon Society, 225 Varick Street, 7th Floor, New York, NY 10014</p></div>
+    <a class="cell paper" href="https://www.audubon.org/donate" target="_blank" rel="noopener"><h3>Stocks, IRA &amp; wills</h3><p>Give appreciated stock, from an IRA, or through your will or living trust.</p><span class="d-arr">↗</span></a>
+  </div>
+</section>
+
+<!-- 03 · questions -->
+<section class="grid d-faq">
+  <div class="cell paper span-2 d-faq-photo"><img class="ph" src="https://media.audubon.org/2022-07/web_aud_apa-2018_sandhill-crane_a1-7354-1_ts_photo-tara-tanaka.jpg?width=1400&auto=webp&quality=85" alt="" aria-hidden="true"><span class="mono credit d-faq-credit">Sandhill Cranes · Photo: Tara Tanaka</span><p class="mono tag">03 · Questions</p><h2 class="d-faq-title">Make the most of this chance to give birds a more hopeful future.</h2></div>
+  <div class="cell paper span-2 d-faq-list">
+    <details><summary><span>Is my donation tax-deductible?</span></summary><p>Yes, to the full extent allowed by law. Your emailed receipt shows the deductible amount. Federal tax ID 13-1624102.</p></details>
+    <details><summary><span>Is giving online secure?</span></summary><p>All transactions are 100% secure and encrypted with SSL.</p></details>
+    <details><summary><span>What does membership include?</span></summary><p>A year of Audubon magazine, local birding and community events, and news on birds and advocacy.</p></details>
+    <details><summary><span>Need help with your gift?</span></summary><p>support@audubon.org · 1-844-428-3826</p></details>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot grid">
+  <div class="cell paper span-2 foot-logo"><span data-svg="logo"></span></div>
+  <div class="cell paper"><ul class="foot-links"><li><a href="birds.html">Birds</a></li><li><a href="migration.html">Migration</a></li><li><a href="work.html">Our Work</a></li><li><a href="act.html">Act</a></li><li><a href="stories.html">Stories</a></li></ul></div>
+  <div class="cell paper mono foot-meta"><p>225 Varick Street<br>New York, NY 10014</p><p>NYC <span id="clock">--:--</span></p><p>© 2026 National Audubon Society</p></div>
+</footer>
+
+<script src="page.js?v=20"></script>
+<script src="donate.js?v=9"></script>
+</body>
+</html>

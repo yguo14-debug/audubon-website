@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>National Audubon Society</title>
+
+<script>
+// design width: the layout is drawn at 1440 and scaled to the window, so at 1920 px it is exactly the 1920 design
+(function fit() { const z = innerWidth >= 1000 ? innerWidth / 1440 : 1; document.documentElement.style.zoom = z; window.__zoom = z; document.documentElement.classList.toggle('zoomed', z !== 1);
+  addEventListener('resize', () => { const z2 = innerWidth >= 1000 ? innerWidth / 1440 : 1; document.documentElement.style.zoom = z2; window.__zoom = z2; document.documentElement.classList.toggle('zoomed', z2 !== 1); }, { once: true }); })();
+</script>
+<link rel="stylesheet" href="styles.css?v=pal6">
+</head>
+<body>
+
+<!-- loader: the logo draws itself in white on slate blue, then lifts away -->
+<div class="loader" id="loader"><div class="loader-logo" data-svg="logo"></div></div>
+
+<!-- header -->
+<header class="bar">
+  <a class="bar-logo" href="#" aria-label="Audubon home"><span data-svg="logo"></span></a>
+  <nav class="bar-nav">
+    <a href="#birds">Birds</a><a href="#migration">Migration</a><a href="#work">Our Work</a><a href="#act">Act</a><a href="#stories">Stories</a>
+  </nav>
+  <div class="bar-live mono"><span class="dot"></span><span id="live">Tracking 2,431 birds</span></div>
+  <a class="bar-donate" href="#act">Donate</a>
+</header>
+
+<main>
+
+<!-- 1 · hero -->
+<section class="hero grid">
+  <div class="cell hero-logo plum">
+    <!-- the logo cycles through the wordmark and the user's Ornitography flight modes (live p5.js) -->
+    <div class="type-stage" id="typeStage" title="Click to change the type mode">
+      <span class="ts-layer ts-logo on" data-svg="logo"></span>
+      <iframe class="ts-layer ts-orn" id="ornFrame" src="logo-modes.html" title="AUDUBON in Ornitography" tabindex="-1"></iframe>
+    </div>
+    <div class="ts-bar"><p class="mono tag">National Audubon Society · Since 1905</p>
+      <p class="mono tag ts-ctrl"><button id="tsPrev" aria-label="Previous type mode">←</button><span id="tsLabel">01 / 10 · Wordmark</span><button id="tsNext" aria-label="Next type mode">→</button></p></div>
+  </div>
+  <div class="cell hero-flock paper reveal-box" id="reveal">
+    <video class="hv" id="heroVid" muted playsinline loop autoplay poster="https://media.audubon.org/2026-09/Web_Female_01_Winner_Aud_APA-NA-2026_Common-Merganser_A0_44750-0_Photo-Gail-Bisson.jpg?width=1400&auto=webp&quality=85"
+      data-hls="https://stream.mux.com/Y01rF02aM9u89hz6OoIzWOS2pqBUgsJZ1n02yyRCsA00N100.m3u8"></video>
+    <div class="hv-grey" id="heroGrey"></div>
+    <div class="tf tf-cursor" id="cursorFrame"><span class="mono tf-id" id="cursorId">AUD-045</span></div>
+    <p class="mono tag tag-corner">Move to track · Click to enlarge · Film: Kismet Voyage, dir. Melih Kundakçıoğlu (reference)</p>
+  </div>
+  <div class="cell hero-title paper"><h1>Birds tell us where to <mark>act.</mark></h1></div>
+  <div class="cell hero-text paper"><p>From the Arctic to Chile, we protect the places birds need — with science, policy, and a flock of 1.5 million people.</p></div>
+</section>
+
+
+<!-- 1b · explore: six ways in — the tracking frame follows the tile you point at, lines run from the intro -->
+<section class="explore" id="explore">
+  <svg class="ex-lines" id="exLines"></svg>
+  <div class="ex-grid">
+    <div class="ex-fill" style="grid-area:1/1/2/2"></div>
+    <div class="ex-fill" style="grid-area:1/2/2/3"></div>
+    <div class="ex-fill" style="grid-area:1/3/2/4"></div>
+    <div class="ex-fill" style="grid-area:4/1/5/2"></div>
+    <div class="ex-fill" style="grid-area:3/4/4/5"></div>
+    <div class="ex-fill" style="grid-area:4/4/5/5"></div>
+    <div class="ex-intro" id="exIntro" style="grid-area:2/1/4/4"><p class="mono tag">(00) What we do</p><h2>Audubon works<br>where birds live.</h2><p class="mono small">Six ways in. Pick one — the frame follows.</p></div>
+    <a class="ex-tile ex-photo" style="grid-area:1/4/3/6" href="#birds"><img class="ph" src="https://media.audubon.org/2026-09/Aud_APA-NA-2026_yellow-warbler_A0_44635-0_Photo-Cody-Cianfrance.jpg?width=900&auto=webp&quality=80" alt=""><span class="mono tag">(01)</span><h3>Bird Guide</h3><p class="mono tag">Search 800+ species</p><span class="ex-arrow">→</span></a>
+    <a class="ex-tile" style="grid-area:1/6/3/7" href="#stories"><span class="mono tag">(06)</span><h3>Stories</h3><p class="mono tag">Audubon Magazine</p><span class="ex-arrow">→</span></a>
+    <a class="ex-tile" style="grid-area:1/7/3/9" href="#migration" data-default><span class="mono tag">(02)</span><h3>Migration</h3><p class="mono tag">Follow the flyways</p><span class="ex-arrow">→</span></a>
+    <a class="ex-tile ex-photo" style="grid-area:4/2/5/4" href="#work"><img class="ph" src="https://media.audubon.org/2025-04/Aud_APA-2021_Black-necked-Stilt_A1_16229-4_TS_Photo-Peter-Brannon-Web%20size.jpg?width=900&auto=webp&quality=80" alt=""><span class="mono tag">(03)</span><h3>Our Work</h3><p class="mono tag">Coasts · Wetlands · Forests</p><span class="ex-arrow">→</span></a>
+    <a class="ex-tile ex-photo" style="grid-area:3/5/5/7" href="#act"><img class="ph" src="https://media.audubon.org/2023-12/melissa_groo_great_egret_aud0515_md20.jpg?width=900&auto=webp&quality=80" alt=""><span class="mono tag">(04)</span><h3>Near You</h3><p class="mono tag">Centers · Sanctuaries · Chapters</p><span class="ex-arrow">→</span></a>
+    <a class="ex-tile ex-photo" style="grid-area:3/7/5/9" href="#act"><img class="ph" src="https://media.audubon.org/2023-12/Web_Aud_SeabirdFlyIn-231018-1148_Photo-Sydney-Walsh.jpg?width=900&auto=webp&quality=80" alt=""><span class="mono tag">(05)</span><h3>Act</h3><p class="mono tag">Take action · Community science</p><span class="ex-arrow">→</span></a>
+  </div>
+  <div class="tf ex-frame" id="exFrame"></div>
+</section>
+
+<!-- 2 · about -->
+<section class="about grid plum-section">
+  <div class="cell plum"><p class="mono tag chip" data-c="plum">01 · About Audubon</p></div>
+  <div class="cell plum span-3 about-text"><p>For 120 years, Audubon has followed the birds. Where they go and what they need when they get there tells us where to act — on coasts, grasslands, forests, and in our own cities.</p></div>
+</section>
+
+<!-- 3 · numbers (bento) -->
+<section class="numbers grid">
+  <div class="cell stat n-big" data-c="lime" tabindex="0"><p class="mono tag">Spring migration · live now</p><div><p class="big-num">3.5 billion</p><p>birds are on the move this season.</p></div><a class="btn" href="#migration"><span class="btn-label">Follow the migration</span><span class="btn-arrow">↗</span></a></div>
+  <div class="cell stat" data-c="aqua" tabindex="0"><p class="mono tag">Species in our guide</p><p class="mid-num">800+</p></div>
+  <div class="cell stat" data-c="brown" tabindex="0"><p class="mono tag">Chapters &amp; centers</p><p class="mid-num">450+</p></div>
+  <div class="cell stat" data-c="green" tabindex="0"><p class="mono tag">Native plants in the ground</p><p class="mid-num">1M</p></div>
+</section>
+
+<!-- 4 · our work (left title stays, right list scrolls) -->
+<section class="work grid" id="work">
+  <div class="cell paper span-2 work-sticky"><div class="sticky"><p class="mono tag chip" data-c="green">02 · Our Work</p><h2>Where birds<br>need us most.</h2><a class="btn" href="#work"><span class="btn-label">See our strategy</span><span class="btn-arrow">↗</span></a></div></div>
+  <div class="cell paper span-2 work-list">
+    <article class="work-item"><span class="mono tag">01</span><div class="tf tf-icon"><div class="ring"></div></div><h3>Coasts &amp; Oceans</h3><p>Restoring beaches, marshes and islands that shorebirds and seabirds depend on.</p><ul class="mono"><li>Shorebird stopovers</li><li>Seabird islands</li><li>Living shorelines</li></ul></article>
+    <article class="work-item"><span class="mono tag">02</span><div class="tf tf-icon"><div class="ring ring-2"></div></div><h3>Grasslands &amp; Forests</h3><p>Working with ranchers, foresters and tribes to keep the largest habitats whole.</p><ul class="mono"><li>Bird-friendly ranching</li><li>Boreal forest</li><li>Fire &amp; resilience</li></ul></article>
+    <article class="work-item"><span class="mono tag">03</span><div class="tf tf-icon"><div class="ring ring-3"></div></div><h3>Rivers &amp; Wetlands</h3><p>Securing water for birds and people across the West and the Great Lakes.</p><ul class="mono"><li>Colorado River</li><li>Saline lakes</li><li>Everglades</li></ul></article>
+    <article class="work-item"><span class="mono tag">04</span><div class="tf tf-icon"><div class="ring ring-4"></div></div><h3>Cities &amp; Towns</h3><p>Native plants, lights-out programs and bird-safe buildings where people live.</p><ul class="mono"><li>Plants for Birds</li><li>Lights Out</li><li>Bird-safe glass</li></ul></article>
+  </div>
+</section>
+
+<!-- 5 · migration: the network + the tracked list -->
+<section class="migration grid plum-section" id="migration">
+  <div class="cell plum span-2 mig-title"><p class="mono tag chip" data-c="aqua">03 · Migration</p><h2 class="huge">Migration</h2><p>Every dot is a bird we follow. Every line is a route that connects one place to the next.</p><a class="btn btn-dark" href="#migration"><span class="btn-label">Open the map</span><span class="btn-arrow">↗</span></a></div>
+  <div class="cell plum span-2 mig-net"><svg id="net" viewBox="0 0 800 640" preserveAspectRatio="xMidYMid meet"></svg></div>
+
+  <div class="cell plum mig-panel">
+    <div class="tf tf-panel"><div class="tf-inner"><img class="ph ph-panel" id="mPanelImg" src="https://media.audubon.org/2024-01/Web_Aud_APA-2022_Bobolink_A1_18800-0_Photo-Garold-W-Sneegas.jpg?width=1400&auto=webp&quality=85" alt=""></div></div>
+    <p class="mono tag" id="mPanelId">AUD-011 · Bobolink</p>
+    <p class="mono small" id="mPanelRoute">North Dakota → Argentina and back each year · 20,000 km</p>
+    <p class="mono small credit-line" id="mPanelCredit">Photo: Garold W. Sneegas</p>
+  </div>
+  <div class="cell plum span-3 mig-list" id="migList">
+    <a class="row" data-id="AUD-011" data-name="Bobolink" data-route="North Dakota → Argentina and back each year · 20,000 km" data-img="https://media.audubon.org/2024-01/Web_Aud_APA-2022_Bobolink_A1_18800-0_Photo-Garold-W-Sneegas.jpg?width=1400&auto=webp&quality=85" data-credit="Photo: Garold W. Sneegas"><span>Bobolink</span><span class="mono">Songbird</span><span class="mono">20,000 km</span></a>
+    <a class="row" data-id="AUD-023" data-name="Yellow Warbler" data-route="Alaska → Central America · 5,000 km" data-img="https://media.audubon.org/2026-09/Aud_APA-NA-2026_yellow-warbler_A0_44635-0_Photo-Cody-Cianfrance.jpg?width=1400&auto=webp&quality=85" data-credit="Photo: Cody Cianfrance"><span>Yellow Warbler</span><span class="mono">Songbird</span><span class="mono">5,000 km</span></a>
+    <a class="row" data-id="AUD-045" data-name="Great Egret" data-route="Northeast marshes → the Caribbean · 3,000 km" data-img="https://media.audubon.org/2023-12/melissa_groo_great_egret_aud0515_md20.jpg?width=1400&auto=webp&quality=85" data-credit="Photo: Melissa Groo"><span>Great Egret</span><span class="mono">Wading bird</span><span class="mono">3,000 km</span></a>
+    <a class="row" data-id="AUD-093" data-name="American Avocet" data-route="Great Basin → Gulf and Pacific coasts · 2,500 km" data-img="https://media.audubon.org/2026-05/Aud_APA-2024_American-Avocet_A1_30440-0_Photo-Michelle-MacKenzie.jpg?width=1400&auto=webp&quality=85" data-credit="Photo: Michelle MacKenzie"><span>American Avocet</span><span class="mono">Shorebird</span><span class="mono">2,500 km</span></a>
+    <a class="row" data-id="AUD-137" data-name="Black-necked Stilt" data-route="Western wetlands → Mexico · 1,500 km" data-img="https://media.audubon.org/2025-04/Aud_APA-2021_Black-necked-Stilt_A1_16229-4_TS_Photo-Peter-Brannon-Web%20size.jpg?width=1400&auto=webp&quality=85" data-credit="Photo: Peter Brannon"><span>Black-necked Stilt</span><span class="mono">Shorebird</span><span class="mono">1,500 km</span></a>
+    <a class="row" data-id="AUD-208" data-name="Willet" data-route="Prairie potholes → South American coasts · 4,000 km" data-img="https://media.audubon.org/2025-03/willet_what_.jpg?width=1400&auto=webp&quality=85" data-credit="Photo: Audubon"><span>Willet</span><span class="mono">Shorebird</span><span class="mono">4,000 km</span></a>
+  </div>
+</section>
+
+<!-- 6 · stories -->
+<section class="stories grid" id="stories">
+  <div class="cell paper span-4 stories-head"><p class="mono tag chip" data-c="lime">04 · Stories</p><h2>From the field</h2></div>
+  <a class="cell paper story" href="#stories"><div class="story-img"><img class="ph" src="https://media.audubon.org/2026-09/Aud_APA-NA-2026_yellow-warbler_A0_44635-0_Photo-Cody-Cianfrance.jpg?width=1400&auto=webp&quality=85" alt="Yellow Warbler"><div class="tf tf-hover"></div><span class="mono credit">Yellow Warbler · Cody Cianfrance</span></div><p class="mono tag"><span class="pill lime">Magazine</span> 8 min</p><h3>The night shift: following warblers across the Gulf</h3></a>
+  <a class="cell paper story" href="#stories"><div class="story-img"><img class="ph" src="https://media.audubon.org/2024-01/Web_Aud_APA-2022_Bobolink_A1_18800-0_Photo-Garold-W-Sneegas.jpg?width=1400&auto=webp&quality=85" alt="Bobolink"><div class="tf tf-hover"></div><span class="mono credit">Bobolink · Garold W. Sneegas</span></div><p class="mono tag"><span class="pill aqua">Science</span> 5 min</p><h3>What 120 years of bird counts tell us about now</h3></a>
+  <a class="cell paper story" href="#stories"><div class="story-img"><img class="ph" src="https://media.audubon.org/2023-12/melissa_groo_great_egret_aud0515_md20.jpg?width=1400&auto=webp&quality=85" alt="Great Egret"><div class="tf tf-hover"></div><span class="mono credit">Great Egret · Melissa Groo</span></div><p class="mono tag"><span class="pill green">Photography</span> 3 min</p><h3>2026 Audubon Photography Awards: the winners</h3></a>
+  <a class="cell paper story" href="#stories"><div class="story-img"><img class="ph" src="https://media.audubon.org/2025-03/Aud_APA-2022_Grasshopper-Sparrow_A1_17727-2_Photo-Gary-Robinette%20%281%29FOR%20WEBSITE.jpg?width=1400&auto=webp&quality=85" alt="Grasshopper Sparrow"><div class="tf tf-hover"></div><span class="mono credit">Grasshopper Sparrow · Gary Robinette</span></div><p class="mono tag"><span class="pill rust">Policy</span> 4 min</p><h3>Why the Farm Bill matters for grassland birds</h3></a>
+</section>
+
+<!-- 7 · act -->
+<section class="act grid" id="act">
+  <div class="cell plum span-3 act-main"><img class="ph ph-act" src="https://media.audubon.org/2023-12/Web_Aud_SeabirdFlyIn-231018-1148_Photo-Sydney-Walsh.jpg?width=1400&auto=webp&quality=85" alt="Seabirds flying in at dusk"><span class="mono credit credit-act">Photo: Sydney Walsh</span><h2 class="huge">Let's protect<br>birds together</h2></div>
+  <div class="cell lime act-side">
+    <p class="mono tag chip" data-c="rust">05 · Act</p>
+    <a class="btn" href="#act"><span class="btn-label">Become a member</span><span class="btn-arrow">↗</span></a>
+    <a class="btn btn-rust" href="#act"><span class="btn-label">Donate</span><span class="btn-arrow">↗</span></a>
+    <a class="btn" href="#act"><span class="btn-label">Find Audubon near you</span><span class="btn-arrow">↗</span></a>
+  </div>
+</section>
+
+</main>
+
+<!-- footer -->
+<footer class="foot grid">
+  <div class="cell paper span-2 foot-logo"><span data-svg="logo"></span></div>
+  <div class="cell paper"><ul class="foot-links"><li>Birds</li><li>Migration</li><li>Our Work</li><li>Act</li><li>Stories</li></ul></div>
+  <div class="cell paper mono foot-meta"><p>225 Varick Street<br>New York, NY 10014</p><p>NYC <span id="clock">--:--</span></p><p>© 2026 National Audubon Society</p></div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
+<script src="main.js?v=pal2"></script>
+</body>
+</html>

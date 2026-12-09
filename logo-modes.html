@@ -1,0 +1,89 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<script src="https://cdn.jsdelivr.net/npm/p5@2.3.4/lib/p5.min.js"></script>
+<style>html,body{margin:0;background:transparent;overflow:hidden} canvas{display:block}</style>
+</head><body>
+<script src="assets/ornitography.js"></script>
+<script>
+// AUDUBON drawn live in the Ornitography flight modes (the user's own type system), for the homepage logo cell.
+// The parent page picks the mode with postMessage({ mode }). Ink is brown on a transparent canvas.
+const INK = '#3C2D29';
+// Each mode keeps forming and dissolving: DENSITY runs scattered → dense (the word forms) → scattered again,
+// and FLIGHT swings through the mode's own motion. Ranges are chosen so each mode shows its own change.
+//            density: scattered, dense    flight: from, to    wing
+const PRESET = {
+  'Murmur':           { d: [0.75, 0.12], f: [0.3, 0.85], w: 12 },
+  'Spine / Flight':   { d: [0.55, 0.05], f: [0.0, 1.0],  w: 13 },
+  'Helix':            { d: [0.45, 0.10], f: [0.15, 0.9], w: 11 },
+  'Skein':            { d: [0.70, 0.15], f: [0.4, 0.95], w: 14 },
+  'Feather':          { d: [0.50, 0.10], f: [0.1, 1.0],  w: 14 },
+  'Trails':           { d: [0.75, 0.15], f: [0.3, 0.95], w: 12 },
+  'Take-off':         { d: [0.95, 0.10], f: [0.6, 1.0],  w: 13 },   // high density value = most birds in the air
+  'Vertebra · flock': { d: [0.75, 0.15], f: [0.3, 0.85], w: 12 },
+  'Combine':          { d: [0.60, 0.15], f: [0.3, 0.9],  w: 13 },
+};
+const CYCLE = 6;                                                    // seconds: scattered → word → scattered
+let K = 1;                                                          // word scale relative to the original sketch (1400 px wide)
+// The modes evolve on their own: each cycle ends with the birds at their most scattered,
+// and that is where the next mode takes over and gathers them into the word again (a short cross-fade).
+const ORDER = Object.keys(PRESET);
+let MODE = new URLSearchParams(location.search).get('m') || ORDER[0], P = PRESET[MODE];
+let PREV = null, fadeT = 1, nextSwitch = CYCLE, running = true;
+function setMode(m) { if (!PRESET[m] || m === MODE) return; PREV = MODE; MODE = m; P = PRESET[m]; fadeT = 0;
+  parent.postMessage({ evolving: MODE }, '*'); }
+window.addEventListener('message', e => {
+  if (!e.data) return;
+  if (e.data.mode) { setMode(e.data.mode); nextSwitch = clock + CYCLE; }       // a pick from the page: switch now, then keep evolving
+  if ('run' in e.data) running = e.data.run;
+});
+const wave = () => 0.5 - 0.5 * Math.cos(clock / CYCLE * TWO_PI);   // 0 → 1 → 0 over one cycle
+const lerp2 = (r, t) => r[0] + (r[1] - r[0]) * t;
+
+function setup() {
+  createCanvas(innerWidth, innerHeight); pixelDensity(Math.min(2, devicePixelRatio || 1));
+  built = buildAll();
+  ui.mode = { value: () => DRAW }; ui.rule = { value: () => COMBOS[Math.floor(clock / CYCLE) % COMBOS.length] };
+  ui.density = { value: () => lerp2(PRESET[DRAW].d, wave()) };     // scattered → the word forms → scattered
+  ui.flight = { value: () => lerp2(PRESET[DRAW].f, wave()) }; ui.wing = { value: () => Math.max(5, PRESET[DRAW].w * K * 1.6) };   // wing scales with the word
+  ui.animate = { checked: () => true }; ui.invert = { checked: () => false };
+  ui.view = { value: () => 'Word' }; ui.text = { value: () => 'AUDUBON' };
+  makeInk();
+}
+function windowResized() { resizeCanvas(innerWidth, innerHeight); makeInk(); }
+
+// the word spans the cell's width, centred, with room above and below for birds that leave the letters
+function fitWord(txt, tone) {
+  const ws = wordWidth(txt);
+  const sc = Math.min(width * 0.97 / ws, height * 0.46 / 200);
+  K = sc / (1400 * 0.82 / ws);
+  let x = 0; const x0 = (width - ws * sc) / 2;
+  for (const ch of txt) {
+    const g = built[ch]; if (!g) { continue; }
+    glyph(g, x0 + (x - g.x0) * sc, height / 2 - 100 * sc, sc, tone, ch.charCodeAt(0));
+    x += g.x1 - g.x0 + track();
+  }
+}
+
+let DRAW = MODE;                                                    // the mode currently being drawn (two during a cross-fade)
+function layer(m, alpha) {
+  DRAW = m; ink.clear();
+  const grid = m === 'Vertebra · grid', flock = m === 'Vertebra · flock';
+  if (grid || flock) { startGrid(flock); }
+  ink.push(); fitWord('AUDUBON', 15); ink.pop();
+  if (grid) { gridDots(15); } if (flock) { flockBirds(15); }
+  drawingContext.globalAlpha = alpha; image(ink, 0, 0, width, height); drawingContext.globalAlpha = 1;
+}
+function draw() {
+  if (!ink || width < 2) { return; }
+  clock += deltaTime / 1000;
+  if (running && clock >= nextSwitch) { setMode(ORDER[(ORDER.indexOf(MODE) + 1) % ORDER.length]); nextSwitch += CYCLE; }
+  fadeT = Math.min(1, fadeT + deltaTime / 1000 / 1.4);
+  clear();
+  if (PREV && fadeT < 1) { layer(PREV, 1 - fadeT); }
+  layer(MODE, PREV ? fadeT : 1);
+  drawingContext.save(); drawingContext.globalCompositeOperation = 'source-in';   // recolour to the brand brown
+  drawingContext.fillStyle = INK; drawingContext.fillRect(0, 0, width, height); drawingContext.restore();
+}
+function keyPressed() {}
+</script>
+</body></html>

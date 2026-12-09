@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bird Guide · National Audubon Society</title>
+<script>
+(function fit() { const z = innerWidth >= 1000 ? innerWidth / 1440 : 1; document.documentElement.style.zoom = z; window.__zoom = z; document.documentElement.classList.toggle('zoomed', z !== 1);
+  addEventListener('resize', () => { const z2 = innerWidth >= 1000 ? innerWidth / 1440 : 1; document.documentElement.style.zoom = z2; window.__zoom = z2; }, { once: true }); })();
+</script>
+<link rel="stylesheet" href="styles.css?v=55">
+<link rel="stylesheet" href="page.css?v=82">
+</head>
+<body class="section-page">
+
+<header class="bar">
+  <a class="bar-logo" href="index.html" aria-label="Audubon home"><span data-svg="logo"></span></a>
+  <nav class="bar-nav">
+    <a href="birds.html" class="is-here" aria-current="page">Birds</a><a href="migration.html">Migration</a><a href="work.html">Our Work</a><a href="act.html">Act</a><a href="stories.html">Stories</a>
+  </nav>
+  <a class="bar-live mono" href="migration.html" title="Follow the migration"><span class="dot"></span><span id="live">Tracking 2,431 birds</span></a>
+  <button class="bar-menu" type="button" aria-expanded="false">Menu</button>
+  <a class="bar-donate" href="donate.html">Donate</a>
+</header>
+
+<main>
+
+<!-- hero -->
+<section class="grid pg-hero">
+  <div class="cell paper span-4">
+    <h1 class="pg-title">Bird Guide</h1>
+    <div class="pg-hero-row">
+      <label class="tf pg-search"><input type="search" placeholder="Search a bird…" data-search="guide" aria-label="Search the Bird Guide"></label>
+      <div><p class="pg-intro">Every bird in North America, with its photos, songs, range map and climate status.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 01 · species index: point at a name, its photo locks on in a frame -->
+<section>
+  <div class="grid"><div class="cell paper span-4 pg-head"><p class="mono tag chip" data-c="plum">01 · Species</p><div class="pg-filter" data-filter="guide"><button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="songbirds" aria-pressed="false">Songbirds</button><button type="button" data-f="raptors" aria-pressed="false">Raptors</button><button type="button" data-f="waterbirds" aria-pressed="false">Waterbirds</button><button type="button" data-f="upland" aria-pressed="false">Upland</button><button type="button" data-f="woodpeckers" aria-pressed="false">Woodpeckers</button></div></div></div>
+  <div class="grid"><div class="cell paper span-4 idx" id="guide"><a class="row idx-row" href="https://www.audubon.org/field-guide/bird/pileated-woodpecker" target="_blank" rel="noopener" data-g="woodpeckers" data-name="Pileated Woodpecker" data-img="https://media.audubon.org/2026-05/Aud_APA-2022_Pileated-Woodpecker_A1_20086-1_Photo-John-Troth.jpg?width=700&auto=webp&quality=80"><span>Pileated Woodpecker</span><span class="sp-latin">Dryocopus pileatus</span><span class="mono">Woodpecker</span><span class="mono">AUD-212 ↗</span></a><a class="row idx-row" href="https://www.audubon.org/field-guide/bird/american-goldfinch" target="_blank" rel="noopener" data-g="songbirds" data-name="American Goldfinch" data-img="https://media.audubon.org/2025-02/Aud_APA-2021_American-Goldfinch_Helianthus-annuus_A1_15007-1_Photo-Supun-Wellappuli-Arachchi.jpg?width=700&auto=webp&quality=80"><span>American Goldfinch</span><span class="sp-latin">Spinus tristis</span><span class="mono">Songbird</span><span class="mono">AUD-064 ↗</span></a><a class="row idx-row" href="https://www.audubon.org/field-guide/bird/california-condor" target="_blank" rel="noopener" data-g="raptors" data-name="California Condor" data-img="https://media.audubon.org/2026-11/Aud_APA-2024_California-Condor_A1_29398-0_Photo-Jessica-Stepanek.jpg?width=700&auto=webp&quality=80"><span>California Condor</span><span class="sp-latin">Gymnogyps californianus</span><span class="mono">Raptor</span><span class="mono">AUD-301 ↗</span></a><a class="row idx-row" href="https://www.audubon.org/field-guide/bird/common-merganser" target="_blank" rel="noopener" data-g="waterbirds" data-name="Common Merganser" data-img="https://media.audubon.org/2026-09/Web_Female_01_Winner_Aud_APA-NA-2026_Common-Merganser_A0_44750-0_Photo-Gail-Bisson.jpg?width=700&auto=webp&quality=80"><span>Common Merganser</span><span class="sp-latin">Mergus merganser</span><span class="mono">Waterbird</span><span class="mono">AUD-118 ↗</span></a><a class="row idx-row" href="https://www.audubon.org/field-guide/bird/gambels-quail" target="_blank" rel="noopener" data-g="upland" data-name="Gambel’s Quail" data-img="https://media.audubon.org/2026-12/Aud_APA-2019_Gambels-Quail_P1_7761-3_Photo-Peter-Hawkins.jpg?width=700&auto=webp&quality=80"><span>Gambel’s Quail</span><span class="sp-latin">Callipepla gambelii</span><span class="mono">Upland</span><span class="mono">AUD-176 ↗</span></a><a class="row idx-row" href="https://www.audubon.org/field-guide/bird/osprey" target="_blank" rel="noopener" data-g="raptors" data-name="Osprey" data-img="https://media.audubon.org/2026-10/2026%20Summer_Osprey_Mark%20Smith.jpg?width=700&auto=webp&quality=80"><span>Osprey</span><span class="sp-latin">Pandion haliaetus</span><span class="mono">Raptor</span><span class="mono">AUD-089 ↗</span></a><a class="row idx-row" href="https://www.audubon.org/field-guide/bird/eastern-towhee" target="_blank" rel="noopener" data-g="songbirds" data-name="Eastern Towhee" data-img="https://media.audubon.org/2026-07/Aud_APA-NA-2025_Eastern-Towhee_Kalmia-latifolia_A1_39635-4_Photo-Michael-Dreese-Web%20size.jpg?width=700&auto=webp&quality=80"><span>Eastern Towhee</span><span class="sp-latin">Pipilo erythrophthalmus</span><span class="mono">Songbird</span><span class="mono">AUD-143 ↗</span></a><a class="row idx-row" href="https://www.audubon.org/field-guide/bird/verdin" target="_blank" rel="noopener" data-g="songbirds" data-name="Verdin" data-img="https://media.audubon.org/2025-04/Aud_APA-2022_Verdin_A1_21212-2_Photo-Marti-Phillips.jpg?width=700&auto=webp&quality=80"><span>Verdin</span><span class="sp-latin">Auriparus flaviceps</span><span class="mono">Songbird</span><span class="mono">AUD-097 ↗</span></a><a class="row idx-row" href="https://www.audubon.org/field-guide/bird/great-egret" target="_blank" rel="noopener" data-g="waterbirds" data-name="Great Egret" data-img="https://media.audubon.org/2026-09/11_Aud_APA-NA-2026_Great-Egret_A1_43088-0_Photo-Briar-Richard.jpg?width=700&auto=webp&quality=80"><span>Great Egret</span><span class="sp-latin">Ardea alba</span><span class="mono">Waterbird</span><span class="mono">AUD-045 ↗</span></a><a class="row idx-row" href="https://www.audubon.org/field-guide/bird/lesser-prairie-chicken" target="_blank" rel="noopener" data-g="upland" data-name="Lesser Prairie-Chicken" data-img="https://media.audubon.org/2026-06/Aud_APA-2015_Lesser-Prairie-Chicken_278101_Photo-Brittany-Meagher-Web%20size.jpg?width=700&auto=webp&quality=80"><span>Lesser Prairie-Chicken</span><span class="sp-latin">Tympanuchus pallidicinctus</span><span class="mono">Upland</span><span class="mono">AUD-127 ↗</span></a><div class="pg-empty" data-empty hidden><p>No birds in this preview match <span data-q></span>.</p><button type="button" class="btn" data-clear><span class="btn-label">Show all birds</span><span class="btn-arrow">→</span></button></div></div></div>
+  <div class="tf idx-float" aria-hidden="true"><img alt=""><span class="mono tf-id"></span></div>
+</section>
+
+<!-- 02 · where it lives: six habitat strips; the one you point at turns colour and locks in a frame, click filters the index -->
+<section class="grid hab-sec">
+  <div class="cell paper span-4 hab-head"><p class="mono tag chip" data-c="aqua">02 · Where it lives</p><h2 class="hab-h">Find a bird by where it lives.</h2></div>
+  <div class="cell paper span-4 hab"><a class="hab-i" href="#guide" data-go="guide:songbirds"><span class="hab-ph"><img class="ph" src="https://media.audubon.org/2026-09/60_Aud_APA-NA-2026_Lazuli-bunting-%28Passerina-amoena%29_A1_45875-2_Photo-Steven-McKerrall.jpg?width=700&auto=webp&quality=80" alt=""><span class="tf hab-f" aria-hidden="true"></span></span><span class="mono tag">(01)</span><h3>Backyard</h3><span class="mono tag hab-sub">Feeders · gardens</span></a><a class="hab-i" href="#guide" data-go="guide:waterbirds"><span class="hab-ph"><img class="ph" src="https://media.audubon.org/2025-03/willet_what_.jpg?width=700&auto=webp&quality=80" alt=""><span class="tf hab-f" aria-hidden="true"></span></span><span class="mono tag">(02)</span><h3>Coasts</h3><span class="mono tag hab-sub">Shorebirds</span></a><a class="hab-i" href="#guide" data-go="guide:upland"><span class="hab-ph"><img class="ph" src="https://media.audubon.org/2026-06/Aud_APA-2015_Lesser-Prairie-Chicken_278101_Photo-Brittany-Meagher-Web%20size.jpg?width=700&auto=webp&quality=80" alt=""><span class="tf hab-f" aria-hidden="true"></span></span><span class="mono tag">(03)</span><h3>Grasslands</h3><span class="mono tag hab-sub">Prairie birds</span></a><a class="hab-i" href="#guide" data-go="guide:waterbirds"><span class="hab-ph"><img class="ph" src="https://media.audubon.org/2026-09/11_Aud_APA-NA-2026_Great-Egret_A1_43088-0_Photo-Briar-Richard.jpg?width=700&auto=webp&quality=80" alt=""><span class="tf hab-f" aria-hidden="true"></span></span><span class="mono tag">(04)</span><h3>Wetlands</h3><span class="mono tag hab-sub">Herons · ducks</span></a><a class="hab-i" href="#guide" data-go="guide:woodpeckers"><span class="hab-ph"><img class="ph" src="https://media.audubon.org/2026-05/Aud_APA-2022_Pileated-Woodpecker_A1_20086-1_Photo-John-Troth.jpg?width=700&auto=webp&quality=80" alt=""><span class="tf hab-f" aria-hidden="true"></span></span><span class="mono tag">(05)</span><h3>Forests</h3><span class="mono tag hab-sub">Woodpeckers</span></a><a class="hab-i" href="#guide" data-go="guide:upland"><span class="hab-ph"><img class="ph" src="https://media.audubon.org/2025-04/Aud_APA-2022_Verdin_A1_21212-2_Photo-Marti-Phillips.jpg?width=700&auto=webp&quality=80" alt=""><span class="tf hab-f" aria-hidden="true"></span></span><span class="mono tag">(06)</span><h3>Deserts</h3><span class="mono tag hab-sub">Quail · verdins</span></a></div>
+</section>
+
+<!-- 03 · app: one slim band -->
+<section class="grid">
+  <div class="cell paper span-4 band">
+    <p class="mono tag chip" data-c="lime">03 · In your pocket</p>
+    <p class="band-line"><b>Audubon Bird Guide app</b> — free, with an ID wizard for every species.</p>
+    <a class="btn " href="https://www.audubon.org/app" target="_blank" rel="noopener"><span class="btn-label">Get the app</span><span class="btn-arrow">↗</span></a>
+  </div>
+</section>
+</main>
+
+<footer class="foot grid">
+  <div class="cell paper span-2 foot-logo"><span data-svg="logo"></span></div>
+  <div class="cell paper"><ul class="foot-links"><li><a href="birds.html">Birds</a></li><li><a href="migration.html">Migration</a></li><li><a href="work.html">Our Work</a></li><li><a href="act.html">Act</a></li><li><a href="stories.html">Stories</a></li></ul></div>
+  <div class="cell paper mono foot-meta"><p>225 Varick Street<br>New York, NY 10014</p><p>NYC <span id="clock">--:--</span></p><p>© 2026 National Audubon Society</p></div>
+</footer>
+
+<script src="page.js?v=82"></script>
+</body>
+</html>
