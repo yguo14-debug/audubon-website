@@ -10,7 +10,7 @@
 (function fit() { const z = innerWidth >= 1000 ? innerWidth / 1440 : 1; document.documentElement.style.zoom = z; window.__zoom = z; document.documentElement.classList.toggle('zoomed', z !== 1);
   addEventListener('resize', () => { const z2 = innerWidth >= 1000 ? innerWidth / 1440 : 1; document.documentElement.style.zoom = z2; window.__zoom = z2; document.documentElement.classList.toggle('zoomed', z2 !== 1); }, { once: true }); })();
 </script>
-<link rel="stylesheet" href="styles.css?v=55">
+<link rel="stylesheet" href="styles.css?v=60">
 </head>
 <body>
 
@@ -52,7 +52,7 @@
 </section>
 
 
-<!-- 1b · explore: six ways in — the tracking frame follows the tile you point at, lines run from the intro -->
+<!-- 1b · explore: six ways in — the tracking frame follows the tile you point at, lines run from the intro -->
 <section class="explore" id="explore">
   <svg class="ex-lines" id="exLines"></svg>
   <div class="ex-grid">
@@ -62,7 +62,7 @@
     <div class="ex-fill" style="grid-area:4/1/5/2"></div>
     <div class="ex-fill" style="grid-area:3/4/4/5"></div>
     <div class="ex-fill" style="grid-area:4/4/5/5"></div>
-    <div class="ex-intro" id="exIntro" style="grid-area:2/1/4/4"><p class="mono tag">(00) What we do</p><h2>Audubon works<br>where birds live.</h2><p class="mono small">Six ways in. Pick one — the frame follows.</p></div>
+    <div class="ex-intro" id="exIntro" style="grid-area:2/1/4/4"><p class="mono tag">(00) What we do</p><h2>Audubon works<br>where birds live.</h2><p class="mono small">Six ways in. Pick one — the frame follows.</p></div>
     <a class="ex-tile ex-photo" style="grid-area:1/4/3/6" href="birds.html"><img class="ph" src="https://media.audubon.org/2026-09/60_Aud_APA-NA-2026_Lazuli-bunting-%28Passerina-amoena%29_A1_45875-2_Photo-Steven-McKerrall.jpg?width=900&auto=webp&quality=80" alt=""><span class="mono tag">(01)</span><h3>Bird Guide</h3><p class="mono tag">Search 800+ species</p><span class="ex-arrow">→</span></a>
     <a class="ex-tile" style="grid-area:1/6/3/7" href="stories.html"><span class="mono tag">(06)</span><h3>Stories</h3><p class="mono tag">Audubon Magazine</p><span class="ex-arrow">→</span></a>
     <a class="ex-tile" style="grid-area:1/7/3/9" href="migration.html" data-default><span class="mono tag">(02)</span><h3>Migration</h3><p class="mono tag">Follow the flyways</p><span class="ex-arrow">→</span></a>
@@ -76,7 +76,7 @@
 <!-- 2 · about -->
 <section class="about grid plum-section">
   <div class="cell plum"><p class="mono tag chip" data-c="plum">01 · About Audubon</p></div>
-  <div class="cell plum span-3 about-text"><p>For 120 years, Audubon has followed the birds. Where they go and what they need when they get there tells us where to act — on coasts, grasslands, forests, and in our own cities.</p></div>
+  <div class="cell plum span-3 about-text"><p>For 120 years, Audubon has followed the birds. Where they go and what they need when they get there tells us where to act — on coasts, grasslands, forests, and in our own cities.</p></div>
 </section>
 
 <!-- 3 · numbers (bento) -->
@@ -149,6 +149,6 @@
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
-<script src="main.js?v=41"></script>
+<script src="svg-inline.js?v=1"></script><script src="net-track.js?v=1"></script><script src="main.js?v=51"></script>
 </body>
 </html>

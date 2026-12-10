@@ -3,7 +3,7 @@
 
 const SVG = {};
 async function loadSvgs() {
-  const [logo, geese] = await Promise.all(['assets/logo.svg', 'assets/geese.svg'].map(u => fetch(u).then(r => r.text())));
+  const [logo, geese] = await Promise.all(['assets/logo.svg', 'assets/geese.svg'].map(u => window.__getSVG(u)));
   SVG.logo = logo; SVG.geese = geese.replace('<svg ', '<svg preserveAspectRatio="xMidYMid slice" ');
   document.querySelectorAll('[data-svg]').forEach(el => { el.innerHTML = SVG[el.dataset.svg] || ''; });
 }
@@ -61,7 +61,22 @@ function network() {
   let tracks = [], nextId = 1, frame = 0, W = 0, H = 0, run = false;
   const size = () => { const d = devicePixelRatio || 1; W = cell.offsetWidth; H = cell.offsetHeight; cv.width = W * d; cv.height = H * d; cx.setTransform(d, 0, 0, d, 0, 0); };
   size(); addEventListener('resize', size);
+  // opened as a file, the browser won't let a page read video pixels: use the detections recorded from this clip
+  const A64 = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-_', dec = c => A64.indexOf(c[0]) * 64 + A64.indexOf(c[1]);
+  const REC = (window.__NETTRK || '').split('.').map(f => { const o = []; for (let i = 0; i + 8 <= f.length; i += 8) o.push({ x: dec(f.substr(i, 2)) / 2, y: dec(f.substr(i + 2, 2)) / 2, w: dec(f.substr(i + 4, 2)), h: dec(f.substr(i + 6, 2)) }); return o; });
+  let live = location.protocol !== 'file:' && location.hash !== '#rec';
+  function boxes() {
+    if (live) { try { return scan(); } catch (e) { live = false; } }
+    return REC.length > 1 ? REC[Math.floor(v.currentTime * 10) % REC.length] : [];
+  }
   function detect() {
+    const top = boxes(), used = new Set();
+    for (const o of top) { let best = null, bd = 10; for (const t of tracks) { if (used.has(t)) continue; const dd = Math.hypot(t.tx - o.x, t.ty - o.y); if (dd < bd) { bd = dd; best = t; } }
+      if (best) { used.add(best); Object.assign(best, { tx: o.x, ty: o.y, tw: o.w, th: o.h, miss: 0, seen: best.seen + 1 }); }
+      else { const t = { id: String((nextId++ * 137) % 900 + 11).padStart(3, '0'), x: o.x, y: o.y, w: o.w, h: o.h, tx: o.x, ty: o.y, tw: o.w, th: o.h, miss: 0, a: 0, seen: 0 }; tracks.push(t); used.add(t); } }
+    tracks.forEach(t => { if (!used.has(t)) t.miss++; }); tracks = tracks.filter(t => t.miss < 10 && (t.miss === 0 || t.seen > 4));
+  }
+  function scan() {
     ga.drawImage(v, 0, 0, AW, AH); gt.drawImage(v, 0, 0, 16, 9); gb.imageSmoothingQuality = 'high'; gb.drawImage(tiny, 0, 0, AW, AH);
     const d = ga.getImageData(0, 0, AW, AH).data, b = gb.getImageData(0, 0, AW, AH).data, N = AW * AH, m = new Uint8Array(N);
     for (let p = 0; p < N; p++) { const k = p * 4; const L = d[k] + d[k+1] + d[k+2], Lb = b[k] + b[k+1] + b[k+2]; if (L > 560 && L - Lb > 120) m[p] = 1; /* gulls: brighter than the sky and water behind them */ }
@@ -70,11 +85,7 @@ function network() {
       while (sp) { const q = st[--sp], x = q % AW, y = (q / AW) | 0; n++; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
         for (const o of [q - 1, q + 1, q - AW, q + AW, q - AW - 1, q - AW + 1, q + AW - 1, q + AW + 1]) if (o >= 0 && o < N && m[o] === 1 && Math.abs((o % AW) - x) <= 1) { m[o] = 2; st[sp++] = o; } }
       if (n >= 6 && n < 2500 && (x1 - x0) < AW * .14 && (y1 - y0) < AH * .2) out.push({ x: (x0 + x1) / 2, y: (y0 + y1) / 2, w: x1 - x0 + 1, h: y1 - y0 + 1, n }); }
-    out.sort((p, q) => q.n - p.n); const top = out.slice(0, 12), used = new Set();
-    for (const o of top) { let best = null, bd = 10; for (const t of tracks) { if (used.has(t)) continue; const dd = Math.hypot(t.tx - o.x, t.ty - o.y); if (dd < bd) { bd = dd; best = t; } }
-      if (best) { used.add(best); Object.assign(best, { tx: o.x, ty: o.y, tw: o.w, th: o.h, miss: 0, seen: best.seen + 1 }); }
-      else { const t = { id: String((nextId++ * 137) % 900 + 11).padStart(3, '0'), x: o.x, y: o.y, w: o.w, h: o.h, tx: o.x, ty: o.y, tw: o.w, th: o.h, miss: 0, a: 0, seen: 0 }; tracks.push(t); used.add(t); } }
-    tracks.forEach(t => { if (!used.has(t)) t.miss++; }); tracks = tracks.filter(t => t.miss < 10 && (t.miss === 0 || t.seen > 4));
+    out.sort((p, q) => q.n - p.n); return out.slice(0, 8);
   }
   function draw() {
     if (!run) return; requestAnimationFrame(draw);
@@ -102,6 +113,7 @@ function speciesList() {
   const rows = document.querySelectorAll('#migList .row');
   const id = document.getElementById('mPanelId'), route = document.getElementById('mPanelRoute');
   const img = document.getElementById('mPanelImg'), credit = document.getElementById('mPanelCredit');
+  rows.forEach(r => { r.tabIndex = 0; r.setAttribute('role', 'button'); r.addEventListener('focus', () => r.dispatchEvent(new Event('mouseenter'))); });   // keyboard reaches the species too
   rows.forEach(r => r.addEventListener('mouseenter', () => {
     rows.forEach(o => o.classList.remove('on')); r.classList.add('on');
     id.textContent = `${r.dataset.id} · ${r.dataset.name}`; route.textContent = r.dataset.route; credit.textContent = r.dataset.credit;
@@ -186,7 +198,7 @@ function live() {
     clock.textContent = new Date().toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour: '2-digit', minute: '2-digit', hour12: false });
     birds += Math.floor(Math.random() * 5) - 1; /* live feed drifts */ liveEl.textContent = `Tracking ${birds.toLocaleString('en-US')} birds`;
   };
-  tick(); setInterval(tick, 1600);
+  tick(); setTimeout(() => { tick(); setInterval(tick, 2000); }, 2000 - Date.now() % 2000);   // one tick, on even seconds: clock + every count change together (minute flips land on a tick)
 }
 
 // ── scroll reveal for cells below the fold ──
@@ -275,3 +287,34 @@ loadSvgs().then(() => { if (location.search.includes('measure')) setTimeout(meas
     setTimeout(() => { el.textContent = m[1] + m[2]; }, 1600); };
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { run(e.target); io.unobserve(e.target); } }), { threshold: .5 });
   els.forEach(el => io.observe(el)); })();
+
+// Last screen: the section above the footer grows so section + footer fill the view exactly — its top line meets the top bar's line (no sliver of the previous section)
+(() => { const foot = document.querySelector('footer'), bar = document.querySelector('header.bar'); if (!foot || !bar) return;
+  let last = foot.previousElementSibling; while (last && (last.tagName === 'MAIN' || last.tagName === 'SCRIPT')) last = last.tagName === 'MAIN' ? last.lastElementChild : last.previousElementSibling; if (!last) return;
+  const fit = () => { if (innerWidth < 1000) return; const z = window.__zoom || 1;
+    const grids = last.matches('.grid') ? [last] : [...last.querySelectorAll(':scope > .grid')], g = grids[grids.length - 1]; if (!g) return; g.style.minHeight = '';
+    const need = innerHeight / z - bar.getBoundingClientRect().height / z - foot.getBoundingClientRect().height / z, have = last.getBoundingClientRect().height / z;
+    if (have < need && need - have < 140) g.style.minHeight = Math.ceil(g.getBoundingClientRect().height / z + need - have) + 'px'; };
+  addEventListener('load', fit); addEventListener('resize', fit); setTimeout(fit, 600); })();
+
+// Hairlines: the page is scaled (zoom = width / 1440), so a 1px grid gap lands on fractional screen pixels and
+// some vertical lines render 2 pixels thick. Snap every equal-column grid's column edges to whole device pixels
+// and make the gap exactly one device pixel, so all lines are the same thin weight.
+(() => { const snap = () => {
+    const z = window.__zoom || 1, dpr = devicePixelRatio || 1, d = z * dpr, hair = Math.max(1, Math.round(d)) / d;
+    document.querySelectorAll('.grid, .ex-grid, .mh').forEach(g => {
+      g.style.gridTemplateColumns = ''; g.style.columnGap = '';
+      const cs = getComputedStyle(g), gap0 = parseFloat(cs.columnGap) || 0, h = gap0 > 0 ? hair : 0;   // grids designed with no gap (photos touching) stay gapless
+      const cols = cs.gridTemplateColumns.split(' ').map(parseFloat).filter(n => !isNaN(n));
+      if (cols.length < 2 || !cols.every(c => Math.abs(c - cols[0]) < 1)) return;
+      const n = cols.length, r = g.getBoundingClientRect(), W = r.width / z, left = r.left * dpr, inner = W - (n - 1) * h;
+      const ws = []; let start = 0;
+      for (let k = 0; k < n; k++) {
+        let end = k === n - 1 ? W : (Math.round(left + ((k + 1) * inner / n + k * h) * d) - left) / d;
+        ws.push(Math.max(0, end - start)); start = end + h;
+      }
+      g.style.gridTemplateColumns = ws.map(w => w.toFixed(4) + 'px').join(' '); g.style.columnGap = h + 'px';
+    });
+  };
+  snap(); addEventListener('load', snap); addEventListener('resize', () => requestAnimationFrame(snap));
+  if (document.fonts) document.fonts.ready.then(snap); })();

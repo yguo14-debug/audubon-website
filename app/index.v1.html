@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audubon Bird Guide — app prototype</title>
+<link rel="stylesheet" href="app.css?v=16">
+</head>
+<body>
+
+<div class="stage">
+  <div class="phone" id="phone">
+
+    <!-- status bar (system) -->
+    <div class="status" id="status"><span>9:41</span><span class="status-r">●●● ▮</span></div>
+
+    <!-- ① INTRO: logo draws on slate, then onboarding -->
+    <section class="intro" id="intro">
+      <!-- intro: our colours drift, the gull A of AUDUBON draws, the frame locks on it, the flock plays inside, then the frame opens into the first screen -->
+      <div class="curtain" id="curtain">
+        <div class="blobs"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i></div>
+        <div class="tf a-frame" id="aFrame">
+          <video class="a-vid" id="aVid" src="../assets/net-birds.mp4" muted loop playsinline preload="auto"></video>
+          <svg class="a-mark" id="aMark"></svg>
+        </div>
+        <span class="label a-word" id="aWord">National Audubon Society</span>
+      </div>
+
+      <div class="ob-photo" id="obPhoto">
+        <img class="grey" id="obGrey" alt="">
+        <div class="colour" id="obColourWrap"><img id="obColour" alt=""></div>
+        <div class="tf lock" id="obFrame"><span class="lock-tag" id="obTag">Seeking</span></div>
+        <span class="credit" id="obCredit"></span>
+        <!-- step 2: sound — the frame locks on the song -->
+        <div class="scene" id="scSound">
+          <img class="grey" src="https://media.audubon.org/2026-09/60_Aud_APA-NA-2026_Lazuli-bunting-%28Passerina-amoena%29_A1_45875-2_Photo-Steven-McKerrall.jpg?width=900&auto=webp&quality=80" alt="">
+          <div class="wave ob-wave" id="obWave"><div class="tf wave-lock ob-lock" id="obWaveLock"><span class="lock-tag">AUD-307 · Locked</span></div></div>
+          <span class="credit">Photo: Steven McKerrall</span>
+        </div>
+        <!-- step 3: migration — live tracking video -->
+        <div class="scene" id="scNet"><div class="net ob-net" id="obNet"></div></div>
+      </div>
+
+      <div class="ob-panel">
+        <div class="ob-steps" id="obSteps"><i class="on"></i><i></i><i></i></div>
+        <p class="label" id="obLabel">(01) Photo ID</p>
+        <h1 class="ob-title" id="obTitle">Point at a bird.</h1>
+        <p class="lede" id="obLede">The frame finds it. You name it.</p>
+        <div class="ob-actions">
+          <button class="btn" id="obNext"><span class="btn-label">Next</span><span class="btn-arrow">→</span></button>
+          <button class="skip" id="obSkip">Skip</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ② HOME -->
+    <section class="home" id="home">
+      <div class="scroll" id="scroll">
+
+        <header class="top">
+          <div class="top-logo" data-svg="logo"></div>
+          <span class="label">Wed 10 Dec · Prospect</span>
+        </header>
+
+        <!-- hero: the viewfinder, frame seeks and locks on each bird in turn -->
+        <div class="vf" id="vf">
+          <img class="grey" id="vfGrey" alt="">
+          <div class="colour" id="vfColourWrap"><img id="vfColour" alt=""></div>
+          <div class="tf lock" id="vfFrame"><span class="lock-tag" id="vfTag">Seeking</span></div>
+          <div class="vf-name" id="vfName"><span class="label">Most likely</span><b id="vfBird">—</b></div>
+          <span class="vf-pct" id="vfPct">0%</span>
+        </div>
+
+        <div class="intro-block">
+          <h1 class="title">Point at a bird.</h1>
+          <p class="lede">The frame finds it. You name it.</p>
+          <div class="modes" id="modes">
+            <button class="on">Photo</button><button>Sound</button><button>Questions</button>
+          </div>
+        </div>
+
+        <!-- 01 near you: mint -->
+        <section class="block white">
+          <p class="label">(01) Near you this week</p>
+          <h2 class="head">12 species likely around Prospect today.</h2>
+          <div class="strip" id="strip"></div>
+          <div class="strip-ctl"><span class="label" id="stripNo">01 / 05</span><span><button class="arr" id="prev">←</button><button class="arr" id="next">→</button></span></div>
+        </section>
+
+        <!-- 02 tonight: slate -->
+        <section class="block slate">
+          <p class="label">(02) Tonight’s migration</p>
+          <div class="big" id="count">0</div>
+          <p class="sub">birds estimated in flight over your county tonight.</p>
+          <div class="bars" id="bars"></div>
+          <div class="bars-axis label"><span>27 Nov</span><span>Tonight</span></div>
+          <div class="net" id="net"></div>
+        </section>
+
+        <!-- 03 sound: cream -->
+        <section class="block white">
+          <p class="label">(03) Sound ID</p>
+          <h2 class="head">Hear a bird? Hold to listen.</h2>
+          <div class="wave" id="wave"><div class="tf wave-lock" id="waveLock"></div></div>
+          <button class="btn"><span class="btn-label">Start listening</span><span class="btn-arrow">→</span></button>
+        </section>
+
+        <!-- 04 field notes: mist -->
+        <section class="block mint">
+          <p class="label">(04) Your field notes</p>
+          <div class="stats">
+            <div><b class="num" data-to="48">0</b><span class="label">Species</span></div>
+            <div><b class="num" data-to="126">0</b><span class="label">Sightings</span></div>
+            <div><b class="num" data-to="9">0</b><span class="label">Lists</span></div>
+          </div>
+          <button class="btn"><span class="btn-label">Add a sighting</span><span class="btn-arrow">+</span></button>
+        </section>
+
+        <!-- 05 featured guide: white -->
+        <section class="block white">
+          <p class="label">(05) Featured guide</p>
+          <div class="feat"><img src="https://media.audubon.org/2025-02/Aud_APA-2021_American-Goldfinch_Helianthus-annuus_A1_15007-1_Photo-Supun-Wellappuli-Arachchi.jpg?width=900&auto=webp&quality=80" alt="American Goldfinch"></div>
+          <h2 class="head">Winter feeder birds, and what they need from you.</h2>
+          <button class="btn"><span class="btn-label">Read the guide</span><span class="btn-arrow">→</span></button>
+        </section>
+
+      </div>
+
+      <!-- tab bar -->
+      <nav class="tabs">
+        <button class="tab on"><span>Home</span></button>
+        <button class="tab"><span>Explore</span></button>
+        <button class="tab-id" aria-label="Identify"><span class="tf id-frame"></span></button>
+        <button class="tab"><span>Guide</span></button>
+        <button class="tab"><span>Me</span></button>
+      </nav>
+    </section>
+
+  </div>
+
+  <div class="ctl">
+    <button id="replay">↺ Replay intro</button>
+    <span>Audubon Bird Guide · prototype · 393 × 852</span>
+  </div>
+</div>
+
+<script src="../net-track.js?v=1"></script>
+<script src="app.js?v=16"></script>
+</body>
+</html>

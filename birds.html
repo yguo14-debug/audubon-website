@@ -8,8 +8,8 @@
 (function fit() { const z = innerWidth >= 1000 ? innerWidth / 1440 : 1; document.documentElement.style.zoom = z; window.__zoom = z; document.documentElement.classList.toggle('zoomed', z !== 1);
   addEventListener('resize', () => { const z2 = innerWidth >= 1000 ? innerWidth / 1440 : 1; document.documentElement.style.zoom = z2; window.__zoom = z2; }, { once: true }); })();
 </script>
-<link rel="stylesheet" href="styles.css?v=55">
-<link rel="stylesheet" href="page.css?v=82">
+<link rel="stylesheet" href="styles.css?v=60">
+<link rel="stylesheet" href="page.css?v=180">
 </head>
 <body class="section-page">
 
@@ -26,7 +26,7 @@
 <main>
 
 <!-- hero -->
-<section class="grid pg-hero">
+<section class="grid pg-hero bg-hero">
   <div class="cell paper span-4">
     <h1 class="pg-title">Bird Guide</h1>
     <div class="pg-hero-row">
@@ -45,7 +45,7 @@
 
 <!-- 02 · where it lives: six habitat strips; the one you point at turns colour and locks in a frame, click filters the index -->
 <section class="grid hab-sec">
-  <div class="cell paper span-4 hab-head"><p class="mono tag chip" data-c="aqua">02 · Where it lives</p><h2 class="hab-h">Find a bird by where it lives.</h2></div>
+  <div class="cell paper span-4 hab-head"><div><p class="mono tag chip" data-c="aqua">02 · Where it lives</p><h2 class="hab-h">Find a bird by where it lives.</h2></div><div class="hab-nav"><button class="hab-btn" type="button" data-d="-1" aria-label="Previous habitat">←</button><button class="hab-btn" type="button" data-d="1" aria-label="Next habitat">→</button></div></div>
   <div class="cell paper span-4 hab"><a class="hab-i" href="#guide" data-go="guide:songbirds"><span class="hab-ph"><img class="ph" src="https://media.audubon.org/2026-09/60_Aud_APA-NA-2026_Lazuli-bunting-%28Passerina-amoena%29_A1_45875-2_Photo-Steven-McKerrall.jpg?width=700&auto=webp&quality=80" alt=""><span class="tf hab-f" aria-hidden="true"></span></span><span class="mono tag">(01)</span><h3>Backyard</h3><span class="mono tag hab-sub">Feeders · gardens</span></a><a class="hab-i" href="#guide" data-go="guide:waterbirds"><span class="hab-ph"><img class="ph" src="https://media.audubon.org/2025-03/willet_what_.jpg?width=700&auto=webp&quality=80" alt=""><span class="tf hab-f" aria-hidden="true"></span></span><span class="mono tag">(02)</span><h3>Coasts</h3><span class="mono tag hab-sub">Shorebirds</span></a><a class="hab-i" href="#guide" data-go="guide:upland"><span class="hab-ph"><img class="ph" src="https://media.audubon.org/2026-06/Aud_APA-2015_Lesser-Prairie-Chicken_278101_Photo-Brittany-Meagher-Web%20size.jpg?width=700&auto=webp&quality=80" alt=""><span class="tf hab-f" aria-hidden="true"></span></span><span class="mono tag">(03)</span><h3>Grasslands</h3><span class="mono tag hab-sub">Prairie birds</span></a><a class="hab-i" href="#guide" data-go="guide:waterbirds"><span class="hab-ph"><img class="ph" src="https://media.audubon.org/2026-09/11_Aud_APA-NA-2026_Great-Egret_A1_43088-0_Photo-Briar-Richard.jpg?width=700&auto=webp&quality=80" alt=""><span class="tf hab-f" aria-hidden="true"></span></span><span class="mono tag">(04)</span><h3>Wetlands</h3><span class="mono tag hab-sub">Herons · ducks</span></a><a class="hab-i" href="#guide" data-go="guide:woodpeckers"><span class="hab-ph"><img class="ph" src="https://media.audubon.org/2026-05/Aud_APA-2022_Pileated-Woodpecker_A1_20086-1_Photo-John-Troth.jpg?width=700&auto=webp&quality=80" alt=""><span class="tf hab-f" aria-hidden="true"></span></span><span class="mono tag">(05)</span><h3>Forests</h3><span class="mono tag hab-sub">Woodpeckers</span></a><a class="hab-i" href="#guide" data-go="guide:upland"><span class="hab-ph"><img class="ph" src="https://media.audubon.org/2025-04/Aud_APA-2022_Verdin_A1_21212-2_Photo-Marti-Phillips.jpg?width=700&auto=webp&quality=80" alt=""><span class="tf hab-f" aria-hidden="true"></span></span><span class="mono tag">(06)</span><h3>Deserts</h3><span class="mono tag hab-sub">Quail · verdins</span></a></div>
 </section>
 
@@ -53,7 +53,7 @@
 <section class="grid">
   <div class="cell paper span-4 band">
     <p class="mono tag chip" data-c="lime">03 · In your pocket</p>
-    <p class="band-line"><b>Audubon Bird Guide app</b> — free, with an ID wizard for every species.</p>
+    <p class="band-line"><b>Audubon Bird Guide app</b> — free, with an ID wizard for every species.</p>
     <a class="btn " href="https://www.audubon.org/app" target="_blank" rel="noopener"><span class="btn-label">Get the app</span><span class="btn-arrow">↗</span></a>
   </div>
 </section>
@@ -65,6 +65,6 @@
   <div class="cell paper mono foot-meta"><p>225 Varick Street<br>New York, NY 10014</p><p>NYC <span id="clock">--:--</span></p><p>© 2026 National Audubon Society</p></div>
 </footer>
 
-<script src="page.js?v=82"></script>
+<script src="svg-inline.js?v=1"></script><script src="page.js?v=180"></script>
 </body>
 </html>

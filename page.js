@@ -1,6 +1,6 @@
 // Section pages — shared behaviour: logo, live count + clock, filters/search, rows → photo panel, mosaic frame + lines, flyway map
 
-fetch('assets/logo.svg').then(r => r.text()).then(svg => document.querySelectorAll('[data-svg="logo"]').forEach(el => { el.innerHTML = svg; }));
+window.__getSVG('assets/logo.svg').then(svg => document.querySelectorAll('[data-svg="logo"]').forEach(el => { el.innerHTML = svg; }));
 
 // header live count + New York clock (same as the homepage)
 (() => {
@@ -8,9 +8,9 @@ fetch('assets/logo.svg').then(r => r.text()).then(svg => document.querySelectorA
   let birds = 2431;
   const tick = () => {
     if (clock) clock.textContent = new Date().toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour: '2-digit', minute: '2-digit', hour12: false });
-    birds += Math.floor(Math.random() * 5) - 1; if (liveEl) liveEl.textContent = `Tracking ${birds.toLocaleString('en-US')} birds`;
+    birds += Math.floor(Math.random() * 5) - 1; if (liveEl) liveEl.textContent = `Tracking ${birds.toLocaleString('en-US')} birds`; const ln = document.getElementById('liveNum'); if (ln) ln.textContent = birds.toLocaleString('en-US');
   };
-  tick(); setInterval(tick, 1600);
+  tick(); setTimeout(() => { tick(); setInterval(tick, 2000); }, 2000 - Date.now() % 2000);   // one tick, on even seconds: clock + every count change together (minute flips land on a tick)
 })();
 
 // filter chips + optional search: items carry data-g (group) and data-name
@@ -19,6 +19,7 @@ document.querySelectorAll('[data-filter]').forEach(bar => {
   let group = 'all';
   const apply = () => { const q = (search ? search.value : '').trim().toLowerCase();
     let n = 0; target.querySelectorAll('[data-g]').forEach(it => { const ok = (group === 'all' || it.dataset.g === group) && (!q || (it.dataset.name || '').toLowerCase().includes(q)); it.classList.toggle('hide', !ok); n += ok; });
+    const sec = target.closest('section'), lab = sec && sec.querySelector('.chip'); if (lab) { lab.dataset.base = lab.dataset.base || lab.textContent; const all = target.querySelectorAll('[data-g]').length; lab.textContent = n === all ? lab.dataset.base : `${lab.dataset.base} · ${n} of ${all}`; }
     const empty = target.querySelector('[data-empty]'); if (empty) { empty.hidden = n > 0; const w = empty.querySelector('[data-q]'); if (w) w.textContent = q ? `“${q}”` : 'this group'; } };
   target.addEventListener('click', e => { if (e.target.closest('[data-clear]')) { if (search) search.value = ''; bar.querySelector('[data-f="all"]').click(); } });
   window.__setFilter = window.__setFilter || {}; window.__setFilter[bar.dataset.filter] = f => { const b = bar.querySelector(`[data-f="${f}"]`); if (b) b.click(); };
@@ -127,7 +128,8 @@ document.querySelectorAll('[data-reel]').forEach(strip => {
 // mosaic tiles with data-go pick a filter on this page and scroll to the results
 document.querySelectorAll('[data-go]').forEach(t => t.addEventListener('click', e => {
   const [list, f] = t.dataset.go.split(':'); if (!window.__setFilter || !window.__setFilter[list]) return;
-  e.preventDefault(); window.__setFilter[list](f); document.getElementById(list).scrollIntoView({ behavior: 'smooth', block: 'start' }); }));
+  e.preventDefault(); window.__setFilter[list](f); const sec = document.getElementById(list).closest('section') || document.getElementById(list), z = window.__zoom || 1, bar = document.querySelector('header.bar');
+  scrollTo({ top: scrollY + sec.getBoundingClientRect().top - (bar ? bar.getBoundingClientRect().height : 0) / 1 * 1, behavior: 'smooth' }); }));
 
 // 1 · small screens: the nav opens as a full panel under the bar
 (() => { const b = document.querySelector('.bar-menu'), nav = document.querySelector('.bar-nav'); if (!b || !nav) return;
@@ -143,7 +145,7 @@ document.querySelectorAll('[data-go]').forEach(t => t.addEventListener('click', 
   cells.forEach(c => { c.classList.add('rise'); const sib = [...c.parentElement.children].indexOf(c); c.style.setProperty('--d', (sib % 5) * 0.07 + 's'); });
   shots.forEach(s => s.classList.add('shut'));
   // 3 · numbers count up once
-  const nums = [...document.querySelectorAll('.pg-stats .mid-num:not(#liveNum), [data-count]')];
+  const nums = [...document.querySelectorAll('.pg-stats .mid-num:not(#liveNum):not(.wk-v), [data-count]')];
   const count = el => { const m = el.textContent.match(/^([\d.,]+)(.*)$/); if (!m) return; const end = parseFloat(m[1].replace(/,/g, '')), dec = (m[1].split('.')[1] || '').length, t0 = performance.now();
     (function f(t) { const k = Math.min(1, (t - t0) / 1400), e = 1 - Math.pow(1 - k, 3); el.textContent = (end * e).toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec }) + m[2]; if (k < 1) requestAnimationFrame(f); })(t0);
     setTimeout(() => { el.textContent = m[1] + m[2]; }, 1500); };   // always land on the real number
@@ -286,3 +288,181 @@ document.querySelectorAll('[data-go]').forEach(t => t.addEventListener('click', 
   const card = document.querySelector('.act-top .ev[data-ev="Morning bird walk"]');
   if (card && !document.querySelector('.act-top .ev.on')) requestAnimationFrame(() => card.click());
 })();
+
+// Our Work · Areas of focus: same cursor-following tracking photo as the Birds index
+(() => { const list = document.getElementById('areas'), f = document.querySelector('.idx-float'); if (!list || !f) return;
+  const im = f.querySelector('img'), id = f.querySelector('.tf-id');
+  list.querySelectorAll('.ed-area').forEach(r => { const pre = new Image(); pre.src = r.dataset.img;
+    r.addEventListener('mouseenter', () => { im.src = r.dataset.img; id.textContent = r.dataset.cap; f.classList.add('on'); }); });
+  list.addEventListener('mousemove', e => { const z = window.__zoom || 1; f.style.left = (e.clientX / z + 28) + 'px'; f.style.top = (e.clientY / z - 110) + 'px'; });
+  list.addEventListener('mouseleave', () => f.classList.remove('on'));
+  addEventListener('scroll', () => { if (!list.matches(':hover')) f.classList.remove('on'); }, { passive: true }); })();
+// Areas of focus: keyboard focus shows the same photo, placed beside the row
+(() => { const list = document.getElementById('areas'), f = document.querySelector('.idx-float'); if (!list || !f) return;
+  const im = f.querySelector('img'), id = f.querySelector('.tf-id');
+  list.querySelectorAll('.ed-area').forEach(r => { r.addEventListener('focus', () => { im.src = r.dataset.img; id.textContent = r.dataset.cap; const b = r.getBoundingClientRect(), z = window.__zoom || 1; f.style.left = (b.left / z + b.width / z * .45) + 'px'; f.style.top = (b.top / z - 60) + 'px'; f.classList.add('on'); }); r.addEventListener('blur', () => f.classList.remove('on')); }); })();
+
+// Our Work · science pair: one tracking frame locks on each subject in turn; pointing at a photo holds it there
+(() => { const pair = document.querySelector('.ed-two'); if (!pair) return; const it = [...pair.querySelectorAll('.story-img')]; if (it.length < 2) return;
+  let i = 1, hold = false; const set = k => it.forEach((e, j) => e.classList.toggle('lock', j === k));
+  set(i); setInterval(() => { if (hold) return; i = (i + 1) % it.length; set(i); }, 3400);
+  it.forEach((e, j) => { e.addEventListener('mouseenter', () => { hold = true; i = j; set(j); }); e.addEventListener('mouseleave', () => { hold = false; }); }); })();
+
+// Last screen: the section above the footer grows so section + footer fill the view exactly — its top line meets the top bar's line (no sliver of the previous section)
+(() => { const foot = document.querySelector('footer'), bar = document.querySelector('header.bar'); if (!foot || !bar) return;
+  let last = foot.previousElementSibling; while (last && (last.tagName === 'MAIN' || last.tagName === 'SCRIPT')) last = last.tagName === 'MAIN' ? last.lastElementChild : last.previousElementSibling; if (!last) return;
+  const fit = () => { if (innerWidth < 1000) return; const z = window.__zoom || 1;
+    const grids = last.matches('.grid') ? [last] : [...last.querySelectorAll(':scope > .grid')], g = grids[grids.length - 1]; if (!g) return; g.style.minHeight = '';
+    const need = innerHeight / z - bar.getBoundingClientRect().height / z - foot.getBoundingClientRect().height / z, have = last.getBoundingClientRect().height / z;
+    if (have < need && need - have < 140) g.style.minHeight = Math.ceil(g.getBoundingClientRect().height / z + need - have) + 'px'; };
+  addEventListener('load', fit); addEventListener('resize', fit); setTimeout(fit, 600); })();
+
+// Birds · Where it lives: the strip glides slowly one card at a time (1.8s glide, every 4.8s) and loops. ← → buttons (and arrow keys) move it by hand;
+// a hand move pauses the auto-step for a while. The card at the centre lights up (colour + frame); pointing at a card lights that one.
+(() => { const strip = document.querySelector('.hab'); if (!strip) return; const orig = [...strip.querySelectorAll('.hab-i')]; const n = orig.length; if (!n) return;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const track = document.createElement('div'); track.className = 'hab-track'; orig.forEach(e => track.appendChild(e));
+  orig.forEach(e => { const c = e.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.tabIndex = -1; c.addEventListener('click', ev => { ev.preventDefault(); e.click(); }); track.appendChild(c); });
+  strip.appendChild(track);
+  const size = () => strip.style.setProperty('--cw', ((strip.clientWidth - 4) / 4.5) + 'px'); size(); addEventListener('resize', size);
+  const all = [...track.children]; let idx = 0, hover = null, seen = false, pauseTill = 0;
+  const step = () => all[1].offsetLeft - all[0].offsetLeft;
+  let slow = true; const ease = () => slow ? 'transform 1.8s cubic-bezier(.45,0,.25,1)' : 'transform .9s cubic-bezier(.3,.7,.2,1)';
+  const place = (anim) => { track.style.transition = anim && !still ? ease() : 'none'; track.style.transform = `translate3d(${-idx * step()}px,0,0)`; };
+  // lit card = the one in the 3rd slot (the middle of the 4½ on screen), or the one under the pointer
+  const light = () => { const k = hover ? all.indexOf(hover) % n : (idx + 2) % n; all.forEach((c, j) => c.classList.toggle('on', j % n === k && (hover ? c === hover : j === idx + 2))); };
+  const go = d => { if (d < 0 && idx === 0) { idx = n; place(false); void track.offsetWidth; }
+    if (d > 0 && idx >= n) { idx -= n; place(false); void track.offsetWidth; }   // fast clicks never run past the copies
+    idx += d; place(true); light(); };
+  track.addEventListener('transitionend', e => { if (e.target !== track) return; if (idx >= n) { idx -= n; place(false); light(); } });
+  addEventListener('resize', () => place(false));
+  document.querySelectorAll('.hab-btn').forEach(b => b.addEventListener('click', () => { slow = false; go(+b.dataset.d); pauseTill = Date.now() + 9000; }));
+  strip.tabIndex = 0; strip.setAttribute('aria-label', 'Habitats — use the arrow keys to move');
+  strip.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); slow = false; go(e.key === 'ArrowRight' ? 1 : -1); pauseTill = Date.now() + 9000; } });
+  new IntersectionObserver(es => es.forEach(en => { seen = en.isIntersecting; }), { threshold: .3 }).observe(strip);
+  if (!still) setInterval(() => { if (seen && !hover && !document.hidden && Date.now() > pauseTill) { slow = true; go(1); } }, 4800);
+  place(false); light();
+  all.forEach(c => { c.addEventListener('mouseenter', () => { hover = c; light(); }); c.addEventListener('focus', () => { hover = c; light(); }); });
+  strip.addEventListener('mouseleave', () => { hover = null; light(); }); strip.addEventListener('focusout', () => { hover = null; light(); }); })();
+
+// Migration · Explorer: search 451 species (or tap a pick) → the live map loads that bird's year
+(() => { const f = document.getElementById('mxFrame'); if (!f) return; const q = document.getElementById('mxQ'), dl = document.getElementById('mxList'), picks = [...document.querySelectorAll('.mx-pick')];
+  const URL0 = 'https://explorer.audubon.org/explore/species/', load = k => { f.src = URL0 + k + '/migration?sidebar=collapse&selectedHex='; picks.forEach(p => p.setAttribute('aria-pressed', p.dataset.k === k)); };
+  const run = () => { const S = window.MX_SPECIES || []; if (dl && !dl.children.length) dl.innerHTML = S.map(x => `<option value="${x[0]}">`).join('');
+    const v = (q.value || '').trim().toLowerCase(); if (!v) return; const hit = S.find(x => x[0].toLowerCase() === v) || S.find(x => x[0].toLowerCase().startsWith(v)) || S.find(x => x[0].toLowerCase().includes(v));
+    q.closest('label').classList.toggle('miss', !hit); if (hit) { q.value = hit[0]; load(hit[1]); q.blur(); } };
+  if (q) { q.addEventListener('focus', run, { once: true }); q.addEventListener('change', run); q.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); run(); } }); }
+  picks.forEach(p => p.addEventListener('click', () => { if (q) q.value = ''; load(p.dataset.k); })); })();
+
+// Migration · 03 mosaic: one frame sits on the tile you point at (starts on 01); that photo turns colour;
+// tracking lines run from the right corners of the intro cell to the frame's corners — same as the home "six ways in"
+(() => { const g = document.querySelector('.mh'); if (!g) return; const fr = g.querySelector('.mh-frame'), svg = g.querySelector('.mh-lines'), intro = g.querySelector('.mh-intro'), tiles = [...g.querySelectorAll('.mh-tile')];
+  const NS = 'http://www.w3.org/2000/svg', lines = Array.from({ length: 6 }, () => { const l = document.createElementNS(NS, 'line'); svg.appendChild(l); return l; });
+  const I = 10; let cur = null, target = null, on = tiles[0];
+  const put = t => { on = t; tiles.forEach(x => x.classList.toggle('on', x === t));
+    const r = { x: t.offsetLeft + I, y: t.offsetTop + I, w: t.offsetWidth - 2 * I, h: t.offsetHeight - 2 * I };
+    Object.assign(fr.style, { left: r.x + 'px', top: r.y + 'px', width: r.w + 'px', height: r.h + 'px' }); fr.classList.toggle('dark', !t.classList.contains('ex-photo'));
+    const TL = [r.x, r.y], TR = [r.x + r.w, r.y], BL = [r.x, r.y + r.h], BR = [r.x + r.w, r.y + r.h];
+    target = [TL, BL, TR, TL, BL, BR]; if (!cur) cur = target.map(p => p.slice()); };
+  tiles.forEach(t => { t.addEventListener('mouseenter', () => put(t)); t.addEventListener('focus', () => put(t)); });
+  addEventListener('resize', () => put(on)); put(on);
+  (function tick() { const R = intro.offsetLeft + intro.offsetWidth, T = intro.offsetTop, B = T + intro.offsetHeight;
+    const st = [[R, T], [R, T], [R, T], [R, B], [R, B], [R, B]];
+    cur.forEach((p, k) => { p[0] += (target[k][0] - p[0]) * .14; p[1] += (target[k][1] - p[1]) * .14; });
+    lines.forEach((l, k) => { l.setAttribute('x1', st[k][0]); l.setAttribute('y1', st[k][1]); l.setAttribute('x2', cur[k][0]); l.setAttribute('y2', cur[k][1]); });
+    requestAnimationFrame(tick); })(); })();
+
+// Migration · 03: the home "six ways in" mosaic, copied as-is (same frame + tracking lines), with Migration content
+function exploreMosaic() {
+  const sec = document.getElementById('explore'), intro = document.getElementById('exIntro'), frame = document.getElementById('exFrame');
+  const svg = document.getElementById('exLines'), NS = 'http://www.w3.org/2000/svg';
+  const tiles = [...sec.querySelectorAll('.ex-tile')];
+  const lines = Array.from({ length: 6 }, () => { const l = document.createElementNS(NS, 'line'); svg.appendChild(l); return l; });
+  let cur = null, target = null, side = 'right';                   // which side of (00) the fan leaves from
+  const rel = el => { const a = el.getBoundingClientRect(), b = sec.getBoundingClientRect(), z = window.__zoom || 1; return { x: (a.left - b.left) / z, y: (a.top - b.top) / z, w: a.width / z, h: a.height / z }; };   // page zoom → design px
+  const ends = r => {
+    const TL = [r.x, r.y], TR = [r.x + r.w, r.y], BL = [r.x, r.y + r.h], BR = [r.x + r.w, r.y + r.h];
+    if (side === 'top') return [TL, TR, BL, TL, TR, BR];               // tile flush against (00)'s right edge, rising above it — e.g. (01)
+    if (side === 'bottom') return [TL, BL, BR, BL, BR, TR];            // tile flush against (00)'s bottom edge — e.g. (03)
+    return [TL, BL, TR, TL, BL, BR];
+  };
+  function lock(t) {
+    tiles.forEach(o => o.classList.toggle('on', o === t));
+    frame.classList.toggle('on-photo', t.classList.contains('ex-photo'));   // white corners over a photo
+    const r = rel(t), i = rel(intro);
+    side = Math.abs(r.x - (i.x + i.w)) < 6 && r.y < i.y ? 'top' : Math.abs(r.y - (i.y + i.h)) < 6 && r.x < i.x + i.w ? 'bottom' : 'right';
+    Object.assign(frame.style, { left: r.x + 'px', top: r.y + 'px', width: r.w + 'px', height: r.h + 'px' });
+    target = ends(r); if (!cur) cur = target.map(p => p.slice());
+  }
+  tiles.forEach(t => t.addEventListener('mouseenter', () => lock(t)));
+  const pick = new URLSearchParams(location.search).get('tile');
+  lock(tiles.find(t => pick && t.querySelector('h3').textContent === pick) || tiles.find(t => t.hasAttribute('data-default')) || tiles[0]);
+  window.addEventListener('resize', () => lock(tiles.find(t => t.classList.contains('on'))));
+  (function tick() {
+    const i = rel(intro), R = i.x + i.w, T = i.y, B = i.y + i.h, L = i.x;
+    const starts = side === 'top' ? [[L, T], [L, T], [L, T], [R, T], [R, T], [R, T]]
+      : side === 'bottom' ? [[L, B], [L, B], [L, B], [R, B], [R, B], [R, B]]
+      : [[R, T], [R, T], [R, T], [R, B], [R, B], [R, B]];
+    cur.forEach((p, k) => { p[0] += (target[k][0] - p[0]) * .14; p[1] += (target[k][1] - p[1]) * .14; });
+    lines.forEach((l, k) => { l.setAttribute('x1', starts[k][0]); l.setAttribute('y1', starts[k][1]); l.setAttribute('x2', cur[k][0]); l.setAttribute('y2', cur[k][1]); });
+    requestAnimationFrame(tick);
+  })();
+}
+if (document.getElementById('explore') && document.getElementById('exLines')) exploreMosaic();
+
+// Migration · the embedded Explorer scrolls our page when it loads (it focuses its map). Hold the page where the
+// visitor left it: any scroll that doesn't follow their own wheel / key / touch / drag within the guard window is undone.
+(() => { const f = document.getElementById('mxFrame'); if (!f) return;
+  let lastInput = 0, keepY = scrollY, guardTill = Date.now() + 15000;
+  ['wheel', 'touchstart', 'touchmove', 'keydown', 'mousedown'].forEach(ev => addEventListener(ev, () => { lastInput = Date.now(); }, { passive: true, capture: true }));
+  addEventListener('scroll', () => { const own = Date.now() - lastInput < 1200;
+    if (own || Date.now() > guardTill) { keepY = scrollY; return; }
+    if (Math.abs(scrollY - keepY) > 2) scrollTo({ top: keepY, behavior: 'instant' }); }, { passive: true });
+  f.addEventListener('load', () => { guardTill = Math.max(guardTill, Date.now() + 6000); });
+  document.querySelectorAll('.mx-pick').forEach(p => p.addEventListener('click', () => { keepY = scrollY; guardTill = Date.now() + 10000; }));
+  const q = document.getElementById('mxQ'); if (q) q.addEventListener('change', () => { keepY = scrollY; guardTill = Date.now() + 10000; }); })();
+
+// Stories · 01 Story of the week: one tracking frame moves across the collage (on its own, or to the photo you point at);
+// that photo turns colour and the text column tells how that bird holds the cold. Week number is the real one.
+(() => { const box = document.querySelector('.sw-open'); if (!box) return;
+  const fr = box.querySelector('.sw-frame'), ps = [...box.querySelectorAll('.sw-ph[data-n]')], nm = document.getElementById('swName'), ft = document.getElementById('swFact'), by = document.getElementById('swBy'), wk = document.getElementById('swWeek');
+  if (wk) { const d = new Date(), t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())); const day = t.getUTCDay() || 7; t.setUTCDate(t.getUTCDate() + 4 - day); const y0 = new Date(Date.UTC(t.getUTCFullYear(), 0, 1)); wk.textContent = 'Week ' + Math.ceil(((t - y0) / 864e5 + 1) / 7); }
+  const I = 8; let on = ps.findIndex(p => p.dataset.n === 'Common Merganser'); if (on < 0) on = 0; let hold = 0;
+  const put = k => { on = k; const p = ps[k];
+    ps.forEach((x, j) => x.classList.toggle('on', j === k));
+    Object.assign(fr.style, { left: (p.offsetLeft - I) + 'px', top: (p.offsetTop - I) + 'px', width: (p.offsetWidth + 2 * I) + 'px', height: (p.offsetHeight + 2 * I) + 'px' });
+    if (nm.textContent !== p.dataset.n) { ft.parentElement.classList.add('swap'); setTimeout(() => { nm.textContent = p.dataset.n; ft.textContent = p.dataset.f; if (by) by.textContent = p.dataset.c || ''; ft.parentElement.classList.remove('swap'); }, 200); } };
+  // pointer or keyboard picks a bird; anywhere inside the opener (reading the text too) pauses the cycle;
+  // it only runs while the opener is on screen, and never with reduced motion
+  let inside = false, seen = true; const still = matchMedia('(prefers-reduced-motion: reduce)');
+  ps.forEach((p, k) => { p.tabIndex = 0; p.setAttribute('role', 'button'); p.setAttribute('aria-label', 'Track the ' + p.dataset.n);
+    p.addEventListener('mouseenter', () => put(k)); p.addEventListener('focus', () => put(k)); p.addEventListener('click', () => { hold = Date.now() + 15000; put(k); }); });
+  box.addEventListener('mouseenter', () => { inside = true; }); box.addEventListener('mouseleave', () => { inside = false; hold = Date.now() + 2500; });
+  box.addEventListener('focusin', () => { inside = true; }); box.addEventListener('focusout', () => { inside = false; });
+  new IntersectionObserver(es => { seen = es[0].isIntersecting; }, { threshold: .3 }).observe(box);
+  setInterval(() => { const f = box.contains(document.activeElement); if (f) { const k = ps.indexOf(document.activeElement); if (k > -1 && k !== on) put(k); } if (!inside && !f && seen && !still.matches && Date.now() > hold && !document.hidden) put((on + 1) % ps.length); }, 4800);
+  addEventListener('resize', () => put(on));
+  fr.style.transition = 'none'; put(on); fr.offsetWidth; fr.style.transition = '';   // first frame lands on the lit bird at once, no slide-in
+  if (document.fonts) document.fonts.ready.then(() => put(on)); })();
+
+// Hairlines: the page is scaled (zoom = width / 1440), so a 1px grid gap lands on fractional screen pixels and
+// some vertical lines render 2 pixels thick. Snap every equal-column grid's column edges to whole device pixels
+// and make the gap exactly one device pixel, so all lines are the same thin weight.
+(() => { const snap = () => {
+    const z = window.__zoom || 1, dpr = devicePixelRatio || 1, d = z * dpr, hair = Math.max(1, Math.round(d)) / d;
+    document.querySelectorAll('.grid, .ex-grid, .mh').forEach(g => {
+      g.style.gridTemplateColumns = ''; g.style.columnGap = '';
+      const cs = getComputedStyle(g), gap0 = parseFloat(cs.columnGap) || 0, h = gap0 > 0 ? hair : 0;   // grids designed with no gap (photos touching) stay gapless
+      const cols = cs.gridTemplateColumns.split(' ').map(parseFloat).filter(n => !isNaN(n));
+      if (cols.length < 2 || !cols.every(c => Math.abs(c - cols[0]) < 1)) return;
+      const n = cols.length, r = g.getBoundingClientRect(), W = r.width / z, left = r.left * dpr, inner = W - (n - 1) * h;
+      const ws = []; let start = 0;
+      for (let k = 0; k < n; k++) {
+        let end = k === n - 1 ? W : (Math.round(left + ((k + 1) * inner / n + k * h) * d) - left) / d;
+        ws.push(Math.max(0, end - start)); start = end + h;
+      }
+      g.style.gridTemplateColumns = ws.map(w => w.toFixed(4) + 'px').join(' '); g.style.columnGap = h + 'px';
+    });
+  };
+  snap(); addEventListener('load', snap); addEventListener('resize', () => requestAnimationFrame(snap));
+  if (document.fonts) document.fonts.ready.then(snap); })();

@@ -75,7 +75,7 @@ h3 { font-size: 26px; line-height: 1.05; letter-spacing: -0.01em; }
 .bar { position: sticky; top: 0; z-index: 50; height: var(--bar); display: grid; grid-template-columns: 1fr 2fr 1fr auto; align-items: center;
   background: var(--paper); border-bottom: 1px solid var(--plum); }
 .bar > * { height: 100%; display: flex; align-items: center; padding: 0 var(--pad); }
-.bar-logo span { width: 128px; display: block; color: var(--plum); }
+.bar-logo span { width: 156px; display: block; color: var(--plum); }
 .bar-logo svg { width: 100%; height: auto; display: block; }
 .bar-nav { gap: 28px; border-left: 1px solid var(--plum); }
 .bar-nav a { position: relative; padding: 4px 0; }
@@ -213,7 +213,7 @@ h3 { font-size: 26px; line-height: 1.05; letter-spacing: -0.01em; }
 .foot-meta { display: flex; flex-direction: column; justify-content: space-between; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
 
 /* ── scroll reveal ── */
-.in { opacity: 0; transform: translateY(24px); transition: opacity .8s, transform .8s cubic-bezier(.2,.8,.2,1); }
+.in { opacity: 0; transition: opacity .8s; }   /* fade only: cells never move, so grid lines never slide or double */
 .in.seen { opacity: 1; transform: none; }
 
 /* ── narrow screens ── */
@@ -451,3 +451,8 @@ p, li, dd, figcaption, summary { text-wrap: pretty; }
 .btn:hover .btn-label, .btn:focus-visible .btn-label, .btn:active .btn-label { background-size: 100% 2px, 2px 100%, 100% 2px, 2px 100%, 100% 2px, 2px 100%, 100% 2px, 2px 100%; }
 .btn:hover .btn-arrow, .btn:focus-visible .btn-arrow, .btn:active .btn-arrow,
 .btn-rust:hover .btn-arrow, .btn-rust:focus-visible .btn-arrow { background: var(--plum); color: var(--lime); border-color: var(--plum); }
+.credit { font-size: 11px; }
+/* legibility floor: nothing under 11px (species codes on the home photo wall) */
+.wp-t .mono { font-size: 11px; }
+/* Science tag = a light tint of our slate blue (user: "a little blue") */
+.pill.aqua { background: #CFE3EC; color: var(--plum); }

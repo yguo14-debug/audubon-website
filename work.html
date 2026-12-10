@@ -8,8 +8,8 @@
 (function fit() { const z = innerWidth >= 1000 ? innerWidth / 1440 : 1; document.documentElement.style.zoom = z; window.__zoom = z; document.documentElement.classList.toggle('zoomed', z !== 1);
   addEventListener('resize', () => { const z2 = innerWidth >= 1000 ? innerWidth / 1440 : 1; document.documentElement.style.zoom = z2; window.__zoom = z2; }, { once: true }); })();
 </script>
-<link rel="stylesheet" href="styles.css?v=55">
-<link rel="stylesheet" href="page.css?v=82">
+<link rel="stylesheet" href="styles.css?v=60">
+<link rel="stylesheet" href="page.css?v=180">
 </head>
 <body class="section-page">
 
@@ -30,31 +30,24 @@
 
     <!-- headline + intro -->
     <div class="ed-top">
-      <h1 class="ed-h"><span class="tf ed-mark">Who</span> counts<br>the birds?</h1>
-      <div class="ed-intro"><p class="mono tag">Our Work · Audubon Science</p><p>Audubon’s national science team produces actionable science for bird conservation — working with state offices, local chapters and partners so every decision on the ground starts from data.</p></div>
+      <h1 class="ed-h">Who counts<br>the birds?</h1>
+      <div class="ed-intro"><p class="mono tag">Our Work · Audubon Science</p><p>Audubon’s national science team produces actionable science for bird conservation — working with state offices, local chapters and partners so every decision on the ground starts from data.</p></div>
     </div>
 
     <!-- wide cropped photo -->
     <figure class="ed-wide"><img class="ph" src="https://media.audubon.org/2022-07/web_aud_apa-2018_sandhill-crane_a1-7354-1_ts_photo-tara-tanaka.jpg?width=1800&auto=webp&quality=80" alt="Sandhill Cranes"><figcaption class="mono tag">AUD-139 · Sandhill Cranes · Tara Tanaka</figcaption></figure>
 
-    <!-- facts -->
-    <div class="ed-meta">
-      <div><p class="mono tag">Head office</p><p class="ed-v">New York /<br>NY</p></div>
-      <div><p class="mono tag">Chief scientist</p><p class="ed-v">Chad<br>Wilsey</p></div>
-      <div><p class="mono tag">Counting since</p><p class="ed-v">1900</p></div>
-      <div class="ed-links"><a class="tf ed-sq mono" href="https://www.audubon.org/community-science/christmas-bird-count" target="_blank" rel="noopener">CBC ↗</a><a class="tf ed-sq mono" href="https://explorer.audubon.org" target="_blank" rel="noopener">Map ↗</a></div>
-    </div>
-
     <!-- the count -->
     <div class="ed-story">
       <div class="ed-pin">
         <figure class="tf ed-photo"><img class="ph" src="https://media.audubon.org/2024-01/Web_Aud_CBCMadIslandMarsh_231218-0057_Photo-Sydney-Walsh-%281%29.jpg?width=900&auto=webp&quality=80" alt="Christmas Bird Count at Mad Island Marsh, Texas"></figure>
-        <div class="ed-date"><p>The first count, held on Christmas Day.</p><p class="ed-num">25/12/<br>1900</p></div>
+        <div class="ed-date"><p>A count at Mad Island Marsh, Texas.<br>The first one was held on Christmas Day:</p><p class="ed-num">25.12.1900</p></div>
       </div>
       <div class="ed-copy">
         <h2>The Count</h2>
         <p>In 1900 ornithologist Frank Chapman proposed a new holiday tradition: count birds instead of hunting them. Twenty-seven people took part that first Christmas.</p>
-        <p>Today tens of thousands of volunteers across the Americas join the Christmas Bird Count each winter — one of the longest-running records of wildlife on Earth, and the data behind much of Audubon’s science.</p>
+        <p>Today tens of thousands of volunteers across the Americas join the Christmas Bird Count each winter — one of the longest-running records of wildlife on Earth, and the data behind much of Audubon’s science.</p>
+      <a class="btn ed-cta" href="act.html"><span class="btn-label">Join the next count</span><span class="btn-arrow">→</span></a>
       </div>
     </div>
 
@@ -62,16 +55,28 @@
     <div class="ed-quote">
       <div class="ed-q">
         <p><span class="ed-qm">“</span>Our science is our differentiator.</p>
-        <p class="ed-by">Audubon<br>Science <span class="ed-sig" aria-hidden="true"><i></i><i></i><i></i><i></i></span></p>
+        <p class="ed-by">Audubon<br>Science</p>
       </div>
       <a class="ed-two" href="https://www.audubon.org/our-work/science" target="_blank" rel="noopener">
-        <span class="story-img"><img class="ph" src="https://media.audubon.org/web_aud_apa-2018_common-loon_a1-5235-10_kk_photo-shirley-donald.jpg?width=700&auto=webp&quality=80" alt="Common Loon"><span class="tf tf-hover"></span><span class="mono credit">Common Loon · Shirley Donald</span></span>
-        <span class="story-img"><img class="ph" src="https://media.audubon.org/2023-10/Aud_APA-2020_Rock-Wren_A1-11628-6_TS_Photo-Catherine-Harris.jpg?width=700&auto=webp&quality=80" alt="Rock Wren"><span class="tf tf-hover"></span><span class="mono credit">Rock Wren · Catherine Harris</span></span>
+        <span class="story-img"><img class="ph" src="assets/banding.webp?2" alt="An Audubon scientist holds a Yellow-rumped Warbler during banding"><span class="tf tf-hover" style="inset:22% 16% 40% 16%"></span><span class="mono credit">Yellow-rumped Warbler · Banding</span></span>
+        <span class="story-img"><img class="ph" src="assets/young-birder.webp" alt="A young birder in a tree looking up through binoculars"><span class="tf tf-hover" style="inset:15% 38% 52% 6%"></span><span class="mono credit">Young birder · Looking up</span></span>
       </a>
     </div>
 
     <!-- areas -->
-    <div class="ed-areas"><p class="mono tag chip" data-c="green">Areas of focus</p><a class="ed-area" href="https://www.audubon.org/our-work/science" target="_blank" rel="noopener"><span class="mono tag">01</span><h3>Migratory Bird Initiative</h3><p>Cutting direct threats and protecting the places migratory birds need across the hemisphere.</p><span class="ed-arr">↗</span></a><a class="ed-area" href="https://www.audubon.org/our-work/science" target="_blank" rel="noopener"><span class="mono tag">02</span><h3>Climate Science</h3><p>Science on how a changing climate reshapes where birds can live.</p><span class="ed-arr">↗</span></a><a class="ed-area" href="https://www.audubon.org/our-work/science" target="_blank" rel="noopener"><span class="mono tag">03</span><h3>Community Science</h3><p>Counts by volunteers — the heart of Audubon since 1900.</p><span class="ed-arr">↗</span></a><a class="ed-area" href="https://www.audubon.org/our-work/science" target="_blank" rel="noopener"><span class="mono tag">04</span><h3>Metrics &amp; Monitoring</h3><p>Measuring whether our conservation work is actually helping birds.</p><span class="ed-arr">↗</span></a><a class="ed-area" href="https://www.audubon.org/our-work/science" target="_blank" rel="noopener"><span class="mono tag">05</span><h3>Spatial Planning</h3><p>Maps and models that show where to protect and restore.</p><span class="ed-arr">↗</span></a></div>
+    <div class="ed-areas" id="areas"><p class="mono tag chip" data-c="green">Areas of focus</p><a class="ed-area" href="https://www.audubon.org/our-work/science/bird-migration-initiative" target="_blank" rel="noopener" data-img="https://media.audubon.org/2024-05/Aud_Sandhill-Cranes-Rowe_220316_155_Photo-Luke-Franke.jpg?width=700&auto=webp&quality=80" data-cap="01 · Sandhill Cranes · Rowe Sanctuary"><span class="mono tag">01</span><h3>Migratory Bird Initiative</h3><p>Cutting direct threats and protecting the places migratory birds need across the hemisphere.</p><span class="ed-arr">↗</span></a><a class="ed-area" href="https://www.audubon.org/our-work/climate/science" target="_blank" rel="noopener" data-img="https://media.audubon.org/2023-12/Web_ClimateWatch_ProspectPark_Camilla-Cerea-3974.jpg?width=700&auto=webp&quality=80" data-cap="02 · Climate Watch survey"><span class="mono tag">02</span><h3>Climate Science</h3><p>Science on how a changing climate reshapes where birds can live.</p><span class="ed-arr">↗</span></a><a class="ed-area" href="https://www.audubon.org/community-science" target="_blank" rel="noopener" data-img="https://media.audubon.org/2024-02/1Aud_CBCWestPalmBeach_231230-0213_Photo-Sydney-Walsh.jpg?width=700&auto=webp&quality=80" data-cap="03 · Christmas Bird Count"><span class="mono tag">03</span><h3>Community Science</h3><p>Counts by volunteers — the heart of Audubon since 1900.</p><span class="ed-arr">↗</span></a><a class="ed-area" href="https://www.audubon.org/our-work/science/quantitative-metrics-and-monitoring" target="_blank" rel="noopener" data-img="https://media.audubon.org/2026-11/Aud_Intermountain-West-Shorebird-Survey-Salton-Sea_250423-0054_Photo-Sydney-Walsh-Web%20size_0.jpg?width=700&auto=webp&quality=80" data-cap="04 · Shorebird survey · Salton Sea"><span class="mono tag">04</span><h3>Metrics &amp; Monitoring</h3><p>Measuring whether our conservation work is actually helping birds.</p><span class="ed-arr">↗</span></a><a class="ed-area" href="https://www.audubon.org/our-work/science/spatial-conservation-planning" target="_blank" rel="noopener" data-img="https://media.audubon.org/2024-01/Web_Aud_CLI-Corkscrew-Swamp_Black-bellied-Whistling-Duck_211106_72_TS_Photo-Luke-Franke.jpg?width=700&auto=webp&quality=80" data-cap="05 · Corkscrew Swamp"><span class="mono tag">05</span><h3>Spatial Planning</h3><p>Maps and models that show where to protect and restore.</p><span class="ed-arr">↗</span></a></div>
+  </div>
+</section>
+
+<div class="tf idx-float" aria-hidden="true"><img alt=""><span class="mono tf-id"></span></div>
+<!-- facts, on the shared grid -->
+<section>
+  <div class="grid"><div class="cell paper span-4 pg-head"><p class="mono tag chip" data-c="green">Audubon Science</p></div></div>
+  <div class="grid pg-stats wk-facts">
+    <div class="cell wk-office"><img class="ph" src="assets/office.webp" alt="" aria-hidden="true"><p class="mono tag">Head office</p><p class="mid-num wk-v">New York</p></div>
+    <div class="cell wk-office wk-chad"><img class="ph" src="assets/chief-scientist.webp?2" alt="" aria-hidden="true"><p class="mono tag">Chief scientist</p><p class="mid-num wk-v">Chad Wilsey</p></div>
+    <div class="cell wk-office wk-1900"><img class="ph" src="assets/chapman-1900.webp" alt="" aria-hidden="true"><p class="mono tag">Counting since · Frank Chapman</p><p class="mid-num wk-v">1900</p></div>
+    <div class="cell wk-go"><p class="mono tag">Explore the data</p><div class="ed-links"><a class="tf ed-sq mono" href="https://www.audubon.org/community-science/christmas-bird-count" target="_blank" rel="noopener">CBC ↗</a><a class="tf ed-sq mono" href="https://explorer.audubon.org" target="_blank" rel="noopener">Map ↗</a></div></div>
   </div>
 </section>
 </main>
@@ -82,6 +87,6 @@
   <div class="cell paper mono foot-meta"><p>225 Varick Street<br>New York, NY 10014</p><p>NYC <span id="clock">--:--</span></p><p>© 2026 National Audubon Society</p></div>
 </footer>
 
-<script src="page.js?v=82"></script>
+<script src="svg-inline.js?v=1"></script><script src="page.js?v=180"></script>
 </body>
 </html>

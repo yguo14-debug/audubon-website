@@ -8,9 +8,9 @@
 (function fit() { const z = innerWidth >= 1000 ? innerWidth / 1440 : 1; document.documentElement.style.zoom = z; window.__zoom = z; document.documentElement.classList.toggle('zoomed', z !== 1);
   addEventListener('resize', () => { const z2 = innerWidth >= 1000 ? innerWidth / 1440 : 1; document.documentElement.style.zoom = z2; window.__zoom = z2; }, { once: true }); })();
 </script>
-<link rel="stylesheet" href="styles.css?v=55">
+<link rel="stylesheet" href="styles.css?v=60">
 <link rel="stylesheet" href="page.css?v=20">
-<link rel="stylesheet" href="donate.css?v=42">
+<link rel="stylesheet" href="donate.css?v=47">
 </head>
 <body class="donate-page">
 
@@ -46,7 +46,7 @@
 <section class="grid d-give" id="give">
   <div class="cell paper span-2 d-give-text">
     <p class="mono tag chip">01 · Give</p>
-    <p class="d-statement"><b>Birds tell us where to act.</b> A monthly gift keeps that work going — science, advocacy, education and on‑the‑ground conservation, all year.</p>
+    <p class="d-statement"><b>Birds tell us where to act.</b> A monthly gift keeps that work going — science, advocacy, education and on‑the‑ground conservation, all year.</p>
     <blockquote class="d-quote" id="quotes" aria-live="polite"><p><mark class="hl">“No other organization does the work Audubon does.”</mark></p><span class="mono tag">Julia A. · Member of Audubon</span><span class="mono tag d-qn">01 / 03</span></blockquote>
   </div>
   <div class="cell paper span-2 d-form">
@@ -92,7 +92,7 @@
   <div class="cell paper mono foot-meta"><p>225 Varick Street<br>New York, NY 10014</p><p>NYC <span id="clock">--:--</span></p><p>© 2026 National Audubon Society</p></div>
 </footer>
 
-<script src="page.js?v=20"></script>
+<script src="svg-inline.js?v=1"></script><script src="page.js?v=21"></script>
 <script src="donate.js?v=9"></script>
 </body>
 </html>

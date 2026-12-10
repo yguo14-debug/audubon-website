@@ -8,8 +8,8 @@
 (function fit() { const z = innerWidth >= 1000 ? innerWidth / 1440 : 1; document.documentElement.style.zoom = z; window.__zoom = z; document.documentElement.classList.toggle('zoomed', z !== 1);
   addEventListener('resize', () => { const z2 = innerWidth >= 1000 ? innerWidth / 1440 : 1; document.documentElement.style.zoom = z2; window.__zoom = z2; }, { once: true }); })();
 </script>
-<link rel="stylesheet" href="styles.css?v=55">
-<link rel="stylesheet" href="page.css?v=82">
+<link rel="stylesheet" href="styles.css?v=60">
+<link rel="stylesheet" href="page.css?v=180">
 </head>
 <body class="section-page">
 
@@ -25,23 +25,23 @@
 
 <main>
 
-<!-- hero -->
-<section class="grid pg-hero">
-  <div class="cell paper span-4">
-    <h1 class="pg-title">Migration</h1>
-    <div class="pg-hero-row">
-      <div class="pg-strip" data-reel><figure><img class="ph" src="https://media.audubon.org/2024-01/Web_Aud_APA-2022_Bobolink_A1_18800-0_Photo-Garold-W-Sneegas.jpg?width=700&auto=webp&quality=80" alt="Bobolink"><figcaption class="mono tag">AUD-011 · Bobolink</figcaption></figure><figure><img class="ph" src="https://media.audubon.org/2026-05/Aud_APA-2024_American-Avocet_A1_30440-0_Photo-Michelle-MacKenzie.jpg?width=700&auto=webp&quality=80" alt="American Avocet"><figcaption class="mono tag">AUD-093 · American Avocet</figcaption></figure><figure><img class="ph" src="https://media.audubon.org/2026-09/11_Aud_APA-NA-2026_Great-Egret_A1_43088-0_Photo-Briar-Richard.jpg?width=700&auto=webp&quality=80" alt="Great Egret"><figcaption class="mono tag">AUD-045 · Great Egret</figcaption></figure><figure><img class="ph" src="https://media.audubon.org/2026-09/Aud_APA-NA-2026_yellow-warbler_A0_44635-0_Photo-Cody-Cianfrance.jpg?width=700&auto=webp&quality=80" alt="Yellow Warbler"><figcaption class="mono tag">AUD-023 · Yellow Warbler</figcaption></figure><figure><img class="ph" src="https://media.audubon.org/2025-03/willet_what_.jpg?width=700&auto=webp&quality=80" alt="Willet"><figcaption class="mono tag">AUD-208 · Willet</figcaption></figure><figure><img class="ph" src="https://media.audubon.org/2026-09/29_Aud_APA-NA-2026_Whooper-Swans_A1_43394-2_Photo-Yoshiki-Nakamura.jpg?width=700&auto=webp&quality=80" alt="Whooper Swans"><figcaption class="mono tag">AUD-160 · Whooper Swans</figcaption></figure><figure><img class="ph" src="https://media.audubon.org/2026-09/06_Aud_APA-NA-2026_Western-Snowy-Plover_A0_48298-1_Photo-Nan-Li.jpg?width=700&auto=webp&quality=80" alt="Western Snowy Plover"><figcaption class="mono tag">AUD-052 · Western Snowy Plover</figcaption></figure></div>
-      <div><p class="pg-intro">Billions of birds move between the Arctic and South America each year. We follow them — and protect every stop on the way.</p><a class="btn " href="https://explorer.audubon.org" target="_blank" rel="noopener"><span class="btn-label">Open the Explorer</span><span class="btn-arrow">↗</span></a></div>
-    </div>
+<!-- hero = the map: Audubon's Bird Migration Explorer, live, inside our frame -->
+<section class="grid mx-hero">
+  <div class="cell paper span-4 mx-top">
+    <h1 class="mx-title">Migration</h1>
+    <p class="pg-intro">Billions of birds move between the Arctic and South America each year. We follow their journeys and protect every stop along the way.</p>
   </div>
-</section>
-
-<!-- 01 · flyways -->
-<section>
-  <div class="grid"><div class="cell paper span-4 pg-head"><p class="mono tag chip" data-c="aqua">01 · Flyways</p></div></div>
-  <div class="grid plum-section">
-    <div class="cell plum span-2 fly"><svg id="flyMap" viewBox="0 0 800 640" preserveAspectRatio="xMidYMid meet"></svg></div>
-    <div class="cell plum span-2 pg-rows" id="flyRows"><div class="row" role="button"><span>Pacific</span><span class="mono">Alaska → Patagonia</span><span class="mono">AUD-011 · 047 · 093</span><span class="pg-arr mono">◉</span></div><div class="row" role="button"><span>Central</span><span class="mono">Prairies → Mexico</span><span class="mono">AUD-023 · 127 · 208</span><span class="pg-arr mono">◉</span></div><div class="row" role="button"><span>Mississippi</span><span class="mono">Great Lakes → the Gulf</span><span class="mono">AUD-045 · 088 · 152</span><span class="pg-arr mono">◉</span></div><div class="row" role="button"><span>Atlantic</span><span class="mono">Arctic → Caribbean</span><span class="mono">AUD-052 · 117 · 166</span><span class="pg-arr mono">◉</span></div></div>
+  <div class="cell paper mx-side">
+    <p class="mono tag chip" data-c="aqua">01 · Bird Migration Explorer</p>
+    <p class="mx-lead">458 species. 9,300+ tracked birds. One map.</p>
+    <label class="tf pg-search mx-search"><input id="mxQ" type="search" list="mxList" placeholder="Search a bird…" aria-label="Search a species in the Migration Explorer" autocomplete="off"><datalist id="mxList"></datalist></label>
+    <div class="mx-picks"><button class="mx-pick" type="button" data-k="1390/sandhill-crane" aria-pressed="true">Sandhill Crane</button><button class="mx-pick" type="button" data-k="928/arctic-tern" aria-pressed="false">Arctic Tern</button><button class="mx-pick" type="button" data-k="1575/red-knot" aria-pressed="false">Red Knot</button><button class="mx-pick" type="button" data-k="1550/ruby-throated-hummingbird" aria-pressed="false">Ruby-throated Hummingbird</button><button class="mx-pick" type="button" data-k="1207/bobolink" aria-pressed="false">Bobolink</button><button class="mx-pick" type="button" data-k="954/osprey" aria-pressed="false">Osprey</button></div>
+    <ol class="mx-how"><li><span class="mono tag">01</span><b>Pick a bird</b><span>Search any species, or tap one below.</span></li><li><span class="mono tag">02</span><b>Play its year</b><span>Press ▶ under the map — routes fill in month by month. Yellow dots are tracked birds.</span></li><li><span class="mono tag">03</span><b>See the threats</b><span>Map Layers → Conservation Challenges shows where it meets them.</span></li></ol>
+    <a class="btn " href="https://explorer.audubon.org/en/home" target="_blank" rel="noopener"><span class="btn-label">Open full Explorer</span><span class="btn-arrow">↗</span></a>
+  </div>
+  <div class="cell paper span-3 mx-map">
+    <div class="tf mx-frame"><iframe id="mxFrame" src="https://explorer.audubon.org/explore/species/1390/sandhill-crane/migration?sidebar=collapse&selectedHex=" aria-label="Audubon Bird Migration Explorer, interactive map" allow="geolocation; fullscreen"></iframe></div>
+    <p class="mono tag mx-credit">Bird Migration Explorer · National Audubon Society &amp; partners</p>
   </div>
 </section>
 
@@ -49,7 +49,7 @@
 <section>
   <div class="grid"><div class="cell paper span-4 pg-head"><p class="mono tag chip" data-c="aqua">02 · On the move</p></div></div>
   <div class="grid pg-stats">
-    <div class="cell lit"><p class="mono tag">Spring migration · live now</p><p class="mid-num">3.5B</p></div>
+    <div class="cell lit"><p class="mono tag">Birds migrating each year</p><p class="mid-num">3.5B</p></div>
     <div class="cell"><p class="mono tag">Species in the Explorer</p><p class="mid-num">458</p></div>
     <div class="cell"><p class="mono tag">Flyways</p><p class="mid-num">4</p></div>
     <div class="cell"><p class="mono tag">Birds we track now</p><p class="mid-num" id="liveNum">2,431</p></div>
@@ -58,8 +58,16 @@
 
 <!-- 03 · help -->
 <section>
-  <div class="grid"><div class="cell paper span-4 pg-head"><p class="mono tag chip" data-c="aqua">03 · Help them on the way</p></div></div>
-  <div class="pg-ways" style="--n:3"><a class="cell paper" href="https://www.audubon.org/lights-out-program" target="_blank" rel="noopener"><h3>Lights Out</h3><p>Turn off lights at night during migration so birds don’t collide with buildings.</p><span class="pg-arr">↗</span></a><a class="cell paper" href="https://www.audubon.org/plantsforbirds" target="_blank" rel="noopener"><h3>Plants for Birds</h3><p>Native plants feed tired birds at every stop.</p><span class="pg-arr">↗</span></a><a class="cell paper" href="work.html"><h3>Protect stopovers</h3><p>Wetlands and beaches where flocks rest and refuel.</p><span class="pg-arr">→</span></a></div>
+<section class="explore" id="explore">
+  <svg class="ex-lines" id="exLines"></svg>
+  <div class="ex-grid">
+    <div class="ex-fill" style="grid-area:1/1/2/2"></div><div class="ex-fill" style="grid-area:1/2/2/3"></div><div class="ex-fill" style="grid-area:1/3/2/4"></div>
+    <div class="ex-fill" style="grid-area:4/1/5/2"></div><div class="ex-fill" style="grid-area:3/4/4/5"></div><div class="ex-fill" style="grid-area:4/4/5/5"></div>
+    <div class="ex-intro" id="exIntro" style="grid-area:2/1/4/4"><p class="mono tag">(00) Help them on the way</p><h2>Every stop<br>counts.</h2><p class="mono small">Six ways in. Pick one — the frame follows.</p></div>
+<a class="ex-tile ex-photo" style="grid-area:1/4/3/6" href="https://www.audubon.org/lights-out-program" target="_blank" rel="noopener"><img class="ph" src="https://media.audubon.org/2026-09/28_Aud_APA-NA-2026_Common-Tern_A1_47977-0_Photo-Daniel-Cherel.jpg?width=900&auto=webp&quality=80" alt=""><span class="mono tag">(01)</span><h3>Lights Out</h3><p class="mono tag">Darken windows at night</p><span class="ex-arrow">↗</span></a><a class="ex-tile" style="grid-area:1/6/3/7" href="#top"><span class="mono tag">(06)</span><h3>The Map</h3><p class="mono tag">Go back up</p><span class="ex-arrow">→</span></a><a class="ex-tile" style="grid-area:1/7/3/9" href="https://www.audubon.org/plantsforbirds" target="_blank" rel="noopener" data-default><span class="mono tag">(02)</span><h3>Plants for Birds</h3><p class="mono tag">Native plants · every stop</p><span class="ex-arrow">↗</span></a><a class="ex-tile ex-photo" style="grid-area:4/2/5/4" href="work.html"><img class="ph" src="https://media.audubon.org/2026-09/06_Aud_APA-NA-2026_Western-Snowy-Plover_A0_48298-1_Photo-Nan-Li.jpg?width=900&auto=webp&quality=80" alt=""><span class="mono tag">(03)</span><h3>Stopovers</h3><p class="mono tag">Wetlands · Beaches · Marshes</p><span class="ex-arrow">→</span></a><a class="ex-tile ex-photo" style="grid-area:3/5/5/7" href="https://www.audubon.org/climate-watch" target="_blank" rel="noopener"><img class="ph" src="assets/climate-ice-river.webp" alt=""><span class="mono tag">(04)</span><h3>Climate Watch</h3><p class="mono tag">Count birds where you live</p><span class="ex-arrow">↗</span></a><a class="ex-tile ex-photo" style="grid-area:3/7/5/9" href="act.html"><img class="ph" src="https://media.audubon.org/2026-05/Aud_APA-2024_American-Avocet_A1_30440-0_Photo-Michelle-MacKenzie.jpg?width=900&auto=webp&quality=80" alt=""><span class="mono tag">(05)</span><h3>Shorebird Surveys</h3><p class="mono tag">Join the spring count</p><span class="ex-arrow">→</span></a>
+  </div>
+  <div class="tf ex-frame" id="exFrame"></div>
+</section>
 </section>
 </main>
 
@@ -69,6 +77,6 @@
   <div class="cell paper mono foot-meta"><p>225 Varick Street<br>New York, NY 10014</p><p>NYC <span id="clock">--:--</span></p><p>© 2026 National Audubon Society</p></div>
 </footer>
 
-<script src="page.js?v=82"></script><script>setInterval(() => { const a = document.getElementById("live"), b = document.getElementById("liveNum"); if (a && b) b.textContent = a.textContent.split(" ")[1]; }, 1600);</script>
+<script src="svg-inline.js?v=1"></script><script src="page.js?v=180"></script><script src="assets/explorer-species.js?1"></script>
 </body>
 </html>

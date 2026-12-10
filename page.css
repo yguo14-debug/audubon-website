@@ -122,8 +122,8 @@
 .motion .pg-hero-row, .motion .d-hero-row { opacity: 0; animation: heroIn .8s .4s ease forwards; }
 @keyframes heroIn { to { opacity: 1; } }
 /* the cell itself stays put (white over the brown hairline grid); its contents rise in */
-.motion .rise > * { opacity: 0; transform: translateY(12px); transition: opacity .7s var(--d, 0s), transform .8s var(--d, 0s) cubic-bezier(.2,.8,.2,1); }
-.motion .rise.seen > * { opacity: 1; transform: none; }
+.motion .rise > * { opacity: 0; transition: opacity .7s var(--d, 0s); }   /* fade only: nothing slides, so no line moves or doubles */
+.motion .rise.seen > * { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .motion .pg-hero-row, .motion .d-hero-row { animation: none; opacity: 1; transform: none; } .motion .pg-title .w > span, .motion .d-title .w > span { transform: none; } }
 
 /* ── page signatures ── */
@@ -214,7 +214,7 @@ a.cal-row:hover .cal-name i { opacity: 1; }
 .ed-meta .tag { opacity: .6; } .ed-v { font: 500 26px/1.05 var(--display); letter-spacing: -0.01em; margin-top: 8px; text-transform: uppercase; }
 .ed-links { justify-self: end; display: flex; gap: 12px; }
 .ed-sq { --c: var(--plum); --s: var(--slate); --L: 10px; --T: 2px; --Q: 5px; display: grid; place-items: center; width: 72px; height: 44px; font-size: 11px; color: var(--plum); transition: background .2s; }
-.ed-sq:hover { background: var(--hi); }
+.ed-sq:hover { background-color: var(--hi); }
 .ed-story { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; margin-top: 140px; }
 .ed-pin { padding-left: 18%; }
 .ed-photo { --c: var(--plum); --s: var(--slate); --L: 22px; --T: 3px; --Q: 9px; margin: 0; padding: 14px; aspect-ratio: 1 / .9; }
@@ -688,3 +688,319 @@ a.cal-row:hover .cal-name i { opacity: 1; }
 .act-join .pg-statement { color: rgba(255,255,255,.7); }
 .act-join .chip { color: #fff; }
 .pg-cta.act-side { justify-content: center; }
+.near .near-f .ph { object-position: 50% 62%; }
+/* ── Our Work on the shared grid ── */
+.wk-hero .pg-hero-row { grid-template-columns: 1fr 360px; align-items: stretch; }
+.wk-hero .ed-wide { margin: 0; } .wk-hero .ed-wide .ph { height: 300px; }
+.wk-intro { display: flex; flex-direction: column; gap: 20px; justify-content: flex-end; }
+.wk-intro p:last-child { font-size: 16px; line-height: 1.45; }
+.wk-q { font: 500 34px/1.1 var(--display); letter-spacing: -0.02em; }
+/* frame with safe space: brackets sit clear of the letters */
+.wk-mark { --c: var(--plum); --s: var(--aqua); --L: 12px; --T: 2px; --Q: 6px; display: inline-block; padding: 8px 14px; margin: -8px 4px -8px -14px; line-height: 1; }
+.wk-facts .wk-v { font-size: 44px; line-height: 1; }
+.wk-go .ed-links { justify-self: start; }
+.wk-pin, .wk-copy, .wk-q2, .wk-two { padding-top: 48px; padding-bottom: 48px; }
+.wk-pin .ed-pin, .wk-q2 .ed-q { padding-left: 0; }
+.wk-pin .ed-photo { max-width: 520px; }
+.wk-copy .ed-copy { border-top: 0; padding-top: 0; }
+.wk-q2 .ed-by { padding-right: 0; text-align: left; }
+.wk-areas { margin-top: 0; border-top: 0; padding-top: 0; }
+/* Our Work photos: colour from the start */
+.wk-hero .ed-wide .ph, .wk-pin .ed-photo .ph, .wk-two .story-img .ph { filter: none; }
+.wk-go .ed-sq { --s: var(--aqua); }
+.wk-pin .ed-photo { --s: var(--aqua); max-width: 440px; }
+.wk-q2 .ed-q { padding-left: 1em; }
+.wk-two .ed-two { max-width: 560px; margin-left: auto; }
+/* Our Work (editorial layout): frame with safe space, our frame colours, photos in colour from the start */
+.ed-mark { --s: var(--aqua); --L: 14px; --Q: 7px; padding: .1em .16em; margin: -.1em .1em -.1em -.16em; line-height: .95; }
+.ed-photo, .ed-sq { --s: var(--aqua); }
+.ed-wide .ph, .ed-photo .ph, .ed-two .story-img .ph { filter: none; }
+.ed-by { padding-right: 0; }
+.wk-facts .wk-v { font-size: 56px; line-height: 1; }
+/* tracking photo label: sits below the frame, clear of the squares and brackets */
+.idx-float .tf-id { top: calc(100% + 14px); left: 0; bottom: auto; }
+.idx-float img { filter: none; }
+/* Our Work rhythm: tighter, even section spacing */
+.ed { padding-bottom: 72px; }
+.ed-story { margin-top: 64px; align-items: start; }
+.ed-copy { padding-top: 40px; }
+.ed-quote, .ed-areas { margin-top: 96px; }
+/* squares on white stay slate so they read */
+.ed-photo, .ed-sq { --s: var(--slate); }
+/* tracking photo label: slate tag at the frame's top-left, clear of the top square */
+.idx-float .tf-id { top: auto; bottom: calc(100% + 10px); left: 0; background: var(--slate); color: #fff; }
+.idx-float .tf-id { bottom: calc(100% + 16px); }
+/* CBC / Map: readable; on hover only the small squares light up, the box stays white */
+.ed-sq, .wk-go .ed-sq { --s: var(--slate); font-size: 13px; color: var(--plum); width: 84px; height: 48px; }
+.ed-sq:hover, .wk-go .ed-sq:hover { background-color: transparent; --s: var(--green); --Q: 7px; }
+.ed-two .story-img::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 64px; background: linear-gradient(transparent, rgba(40,30,28,.55)); pointer-events: none; z-index: 1; } .ed-two .story-img .credit { z-index: 2; }
+/* Head office: the office photo behind New York, brown wash, white type */
+.wk-facts .wk-office { position: relative; overflow: hidden; color: #fff; background: var(--plum); }
+.wk-office .ph { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; filter: none; transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+.wk-office::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(56,42,38,.35), rgba(56,42,38,.75)); }
+.wk-office > p { position: relative; z-index: 1; color: #fff; }
+.wk-facts .wk-office:hover { background: var(--plum); } .wk-office:hover .ph { transform: scale(1.04); }
+.wk-chad .ph { object-position: 50% 22%; } .wk-1900 .ph { object-position: 50% 18%; }
+/* photo cells: photos run edge to edge over the hairlines (no dark seams) */
+.wk-facts .wk-office { overflow: visible; }
+.wk-office .ph { inset: -1px 0 0 -1px; width: calc(100% + 1px); height: calc(100% + 1px); transform: none !important; }
+.wk-office::after { inset: -1px 0 0 -1px; }
+/* Our Work UX pass */
+.ed-date { grid-template-columns: 1fr auto; align-items: end; }
+.ed-num { font-size: 32px; white-space: nowrap; }
+.ed-cta { margin-top: 40px; max-width: 360px; }
+.ed-q p:first-child { text-align: left; }
+.ed-q { padding-left: 1em; }
+.ed-q { padding-left: 1.6em; }
+/* photo cells: cover the hairlines fully (2px, survives zoom rounding) */
+.wk-office .ph, .wk-office::after { inset: -2px 0 0 -2px; width: calc(100% + 2px); height: calc(100% + 2px); }
+/* Our science pair: the tracking frame moves between the two subjects — observe (birder) ↔ record (banding) */
+.ed-two .story-img .ph { transition: transform 3.2s cubic-bezier(.2,.8,.2,1), filter .5s; }
+.ed-two .story-img.lock .ph { transform: scale(1.06); }
+.ed-two .story-img.lock .tf-hover { opacity: 1; transform: scale(1); }
+.ed-two .story-img:not(.lock) .ph { filter: saturate(.55) brightness(.92); }
+@media (prefers-reduced-motion: reduce) { .ed-two .story-img .ph { transition: none; } .ed-two .story-img.lock .ph { transform: none; } }
+/* facts row: no hairlines between/above the photos at all — photos sit flush */
+.wk-facts { gap: 0; background: var(--paper); margin-top: -1px; position: relative; z-index: 1; }
+.wk-facts .wk-office { z-index: 1; }
+.wk-facts .wk-office .ph, .wk-facts .wk-office::after { inset: 0; width: 100%; height: 100%; }
+.wk-facts .wk-go { border-left: 1px solid var(--line); border-top: 1px solid var(--line); }
+/* quote: back to the earlier version — signature right-aligned under the quote, ending on the centre column line */
+.ed-by { text-align: right; padding-right: 0; margin-right: -32px; }
+.wk-facts .wk-go, .wk-facts .wk-go:hover { background: var(--paper); }
+.ed-by { margin-right: 0; }   /* right edge shared with the Count frame and the date */
+/* ── Birds ── */
+/* title: smaller than the other pages (a search page, the field leads) */
+.bg-hero .pg-title { font-size: 150px; }
+/* 02 head: label above the line, both on the left column — same as Act's section heads */
+.hab-head { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding: 40px var(--pad) 32px; }
+/* habitat strip: slides on its own; the card in focus turns colour and locks in the frame */
+.hab { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; scroll-behavior: smooth; }
+.hab::-webkit-scrollbar { display: none; }
+.hab-i { flex: 0 0 calc((100% - 4px) / 4.5); scroll-snap-align: start; }
+.hab-i.on .ph { filter: none; transform: scale(1.03); }
+.hab-i.on .hab-f { opacity: 1; inset: 16px; }
+/* system: on photos the frame is white brackets + aqua squares */
+.hab-f { --c: #fff; --s: var(--aqua); }
+/* search: at rest corner brackets only (like every button); typing/focus locks the full frame — no blue fill */
+.pg-search::before { opacity: 0; transition: opacity .2s; }
+.pg-search:focus-within::before, .pg-search:hover::before { opacity: 1; }
+.pg-search:focus-within { background-color: transparent; }
+/* Birds hero: search ends on the 3rd column line, intro starts in the 4th — air between frame and text */
+.bg-hero .pg-hero-row { grid-template-columns: calc(75% - 2 * var(--pad)) 1fr; gap: calc(2 * var(--pad)); align-items: center; margin-top: 56px; }
+.bg-hero .pg-search { height: 84px; }
+/* habitat strip: a slow continuous glide */
+.hab { display: block; overflow: hidden; scroll-snap-type: none; background: var(--paper); }
+.hab-track { display: flex; gap: 1px; background: var(--line); width: max-content; will-change: transform; }
+.hab-track .hab-i { flex: 0 0 var(--cw, 320px); padding: 20px 20px 28px; }
+.hab-i .hab-ph .ph { transition: filter .6s, transform 1.2s cubic-bezier(.2,.8,.2,1); }
+/* filtering: rows that come back fade in instead of popping */
+@keyframes rowIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+#guide .idx-row:not(.hide) { animation: rowIn .35s cubic-bezier(.2,.8,.2,1) both; }
+/* habitat card: the colour change eases with the glide */
+.hab-track .hab-f { transition: opacity .5s, inset .6s cubic-bezier(.2,.8,.2,1); }
+/* Birds: air above the title */
+.bg-hero .cell { padding-top: 64px; }
+.bg-hero .pg-hero-row { margin-top: 32px; }
+/* habitat cards: photo only — the text block under the photo goes; the name sits on the photo */
+.hab-track .hab-i { display: block; position: relative; padding: 16px; }
+.hab-track .hab-i > .tag, .hab-track .hab-sub { display: none; }
+.hab-track .hab-ph { margin: 0; }
+.hab-track .hab-ph::after { content: ""; position: absolute; inset: auto 0 0 0; height: 40%; background: linear-gradient(transparent, rgba(30,22,18,.55)); pointer-events: none; }
+.hab-track .hab-i h3 { position: absolute; left: 40px; bottom: 36px; color: #fff; font-size: 30px; z-index: 2; pointer-events: none; }
+/* habitat head: statement left, ← → on the right, bottoms aligned */
+.hab-head { flex-direction: row; justify-content: space-between; align-items: flex-end; }
+.hab-head > div:first-child { display: flex; flex-direction: column; gap: 16px; }
+.hab-nav { display: flex; gap: 8px; }
+.hab-btn { width: 56px; height: 48px; display: grid; place-items: center; font-size: 20px; color: var(--plum); background: none; border: 2px solid var(--plum); cursor: pointer; transition: background .25s; }
+.hab-btn:hover, .hab-btn:focus-visible { background: var(--lime); outline: none; }
+.hab:focus-visible { outline: none; }
+/* name sits clear of the frame's corner brackets */
+.hab-track .hab-i h3 { left: 56px; bottom: 60px; }
+/* ── Migration = the map ── */
+.mx-top { display: grid; grid-template-columns: 3fr 1fr; align-items: end; gap: calc(2 * var(--pad)); padding-top: 64px; padding-bottom: 32px; }
+.mx-title { font-size: 150px; line-height: .86; letter-spacing: -0.045em; }
+.mx-side { display: flex; flex-direction: column; gap: 24px; padding-top: 32px; padding-bottom: 32px; }
+.mx-lead { font-size: 28px; line-height: 1.1; letter-spacing: -0.01em; }
+.mx-steps { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+.mx-step { display: grid; grid-template-columns: 32px 1fr; column-gap: 8px; row-gap: 6px; text-align: left; padding: 16px 0; background: none; border: 0; border-bottom: 1px solid var(--line); color: var(--plum); cursor: pointer; font: inherit; }
+.mx-step .tag { grid-row: span 2; padding-top: 6px; }
+.mx-h { font-size: 22px; letter-spacing: -0.01em; }
+.mx-p { font-size: 14px; line-height: 1.4; color: #7A716C; }
+.mx-step[aria-pressed="true"] .tag::before { content: ""; display: inline-block; width: 8px; height: 8px; background: var(--aqua); margin-right: 6px; vertical-align: 1px; }
+.mx-step:hover .mx-h, .mx-step[aria-pressed="true"] .mx-h { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.mx-side .btn { margin-top: auto; }
+.mx-map { padding: 24px; display: flex; flex-direction: column; gap: 12px; }
+.mx-frame { position: relative; flex: 1; min-height: 72vh; padding: 14px; --s: var(--aqua); }
+.mx-frame iframe { display: block; width: 100%; height: 100%; min-height: calc(72vh - 28px); border: 0; background: var(--off); }
+.mx-credit { color: #7A716C; }
+/* Migration · 03 help: photo tiles in the home "six ways in" system — grey at rest; pointing = colour + our frame */
+.mx-help { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border-bottom: 1px solid var(--line); }
+.mx-tile { height: 420px; }
+.mx-tile .ph { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.mx-tf { position: absolute; inset: 20px; opacity: 0; transition: opacity .3s, inset .4s cubic-bezier(.2,.8,.2,1); --c: #fff; --s: var(--aqua); pointer-events: none; }
+.mx-tile:hover .ph, .mx-tile:focus-visible .ph { filter: none; }
+.mx-tile:hover::after, .mx-tile:focus-visible::after { opacity: 1; }
+.mx-tile:hover .mx-tf, .mx-tile:focus-visible .mx-tf { opacity: 1; inset: 12px; }
+.mx-tile:focus-visible { outline: none; }
+/* Birds list: one line between rows, never two stacked at the end — the rows draw the lines, the grid doesn't */
+.grid:has(> #guide) { border-bottom: 0; }
+#guide [data-empty] { border-bottom: 1px solid var(--line); }
+/* text and arrow sit inside the frame, clear of its brackets */
+.mx-tile { padding: 36px 40px; }
+.mx-tile .ex-arrow { right: 40px; bottom: 34px; }
+/* Explorer side panel: search + picks + how to read */
+.mx-search { height: 64px; padding: 0 20px; --L: 16px; }
+.mx-search input { font-size: 24px; }
+.mx-search.miss input { color: #B9B1AC; }
+.mx-picks { display: flex; flex-wrap: wrap; gap: 6px; }
+.mx-pick { font: 400 12px/1 var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--plum); background: none; border: 1px solid var(--line); padding: 8px 10px; cursor: pointer; }
+.mx-pick:hover { background: var(--lime); }
+.mx-pick[aria-pressed="true"] { background: var(--plum); color: var(--paper); }
+.mx-how { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
+.mx-how li { display: grid; grid-template-columns: 32px 1fr; row-gap: 4px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.mx-how .tag { grid-row: span 2; padding-top: 4px; }
+.mx-how b { font-weight: 400; font-size: 18px; }
+.mx-how span:last-child { font-size: 14px; line-height: 1.4; color: #7A716C; }
+/* Migration · 03 help = a mosaic in the home "six ways in" system: intro cell, white + photo tiles, one frame that follows */
+.mh { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: 300px 300px; gap: 1px; background: var(--line); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.mh > :not(.mh-frame) { background-color: var(--paper); }   /* never the frame: its brackets are its background */
+.mh-intro { display: flex; flex-direction: column; padding: 32px var(--pad); }
+.mh-h { font-size: 44px; line-height: 1; letter-spacing: -0.02em; margin-top: 32px; }
+.mh-note { margin-top: auto; font-size: 13px; }
+.mh-tile { padding: 28px var(--pad); }
+.mh-tile.ex-photo .ph { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.mh-tile.on .ph, .mh-tile:hover .ph { filter: none; }
+.mh-tile.ex-photo.on::after { opacity: 1; }
+.mh-frame { position: absolute; z-index: 3; pointer-events: none; --c: #fff; --s: var(--aqua); transition: left .55s cubic-bezier(.2,.8,.2,1), top .55s cubic-bezier(.2,.8,.2,1), width .55s cubic-bezier(.2,.8,.2,1), height .55s cubic-bezier(.2,.8,.2,1), --c .3s; }
+.mh-frame.dark { --c: var(--plum); }
+.mh-tile { padding: 40px 44px; } .mh-tile .ex-arrow { right: 44px; bottom: 38px; }   /* text clear of the frame corners */
+.mh-lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; background: none !important; }
+.mh-lines line { stroke: var(--plum); stroke-width: 1; }
+.mh > .mh-lines { background-color: transparent; }
+/* ── Migration: one highlight colour — mint green (aqua) — wherever you point; never blue ── */
+body:has(#mxFrame) { --hi: var(--aqua); }
+body:has(#mxFrame) .pg-stats .cell { transition: background-color .3s; }
+body:has(#mxFrame) .pg-stats:hover .cell.lit:not(:hover) { background-color: var(--paper); }
+body:has(#mxFrame) .pg-stats .cell:hover { background-color: var(--aqua); }
+body:has(#mxFrame) .ex-frame { --s: var(--aqua); }
+body:has(#mxFrame) .ex-frame.on-photo { --s: var(--aqua); }
+body:has(#mxFrame) .mx-pick:hover { background: var(--aqua); }
+body:has(#mxFrame) .btn:hover .btn-arrow, body:has(#mxFrame) .btn:focus-visible .btn-arrow { background: var(--aqua); }
+body:has(#mxFrame) .mx-frame { --s: var(--aqua); }
+.mx-top .mx-title { align-self: start; }   /* same 64px under the bar as Bird Guide */
+/* ── Stories = this issue's cover ── */
+.st-cover { position: relative; display: block; padding: 24px; }
+.st-frame { display: block; position: relative; height: 100%; min-height: 560px; padding: 14px; --s: var(--lime); }
+.st-frame .ph { display: block; width: 100%; height: 100%; min-height: 532px; object-fit: cover; filter: grayscale(1); transition: filter .5s; }
+.st-cover:hover .ph, .st-cover:focus-visible .ph { filter: none; }
+.st-cover .credit { position: absolute; left: 52px; bottom: 50px; color: #fff; }
+.st-side { gap: 20px; }
+.st-h { font-size: 44px; line-height: 1; letter-spacing: -0.02em; text-wrap: balance; }
+.st-dek { font-size: 17px; line-height: 1.45; text-wrap: pretty; }
+.st-meta { color: #7A716C; }
+.st-side .btn { margin-top: 4px; }
+.st-issue { margin-top: auto; display: flex; flex-direction: column; border-top: 1px solid var(--line); padding-top: 14px; }
+.st-issue > .tag { margin-bottom: 4px; color: #7A716C; }
+.st-iss { display: grid; grid-template-columns: 28px 1fr 18px; gap: 8px; align-items: start; padding: 12px 0; border-bottom: 1px solid var(--line); color: var(--plum); text-decoration: none; }
+.st-iss > .tag { padding-top: 4px; }
+.st-k { display: block; color: #7A716C; margin-bottom: 4px; }
+.st-ih { display: block; font-size: 18px; line-height: 1.2; letter-spacing: -0.01em; text-wrap: balance; }
+.st-arr { font-size: 16px; }
+.st-iss:hover .st-ih, .st-iss:focus-visible .st-ih { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.st-note { display: grid; grid-template-columns: 3fr 1fr; gap: calc(2 * var(--pad)); align-items: end; padding-top: 32px; padding-bottom: 32px; }
+.st-lead { font-size: 28px; line-height: 1.15; letter-spacing: -0.01em; text-wrap: balance; max-width: 22em; }
+.st-small { font-size: 14px; line-height: 1.45; color: #7A716C; text-wrap: pretty; }
+/* ── Stories v2 = magazine opener (same editorial parts as Our Work) + contents strip ── */
+.st-ed { padding-top: 40px; padding-bottom: 32px; }
+.st-mast { display: flex; justify-content: space-between; padding-bottom: 14px; margin-bottom: 40px; border-bottom: 1px solid var(--line); }
+.st-ed .ed-h { font-size: 120px; line-height: .92; text-wrap: balance; }
+.st-ed .ed-intro { padding-top: 18px; gap: 20px; }
+.st-ed .ed-intro .btn { margin-top: 4px; }
+.st-wide { margin-top: 48px; }
+.st-wide .ph { height: 460px; object-position: 50% 50%; filter: none; }
+.st-toc { grid-template-columns: repeat(4, 1fr); }
+.st-toc .cell { padding: 28px var(--pad) 32px; min-height: 180px; }
+.st-toc-h { display: flex; flex-direction: column; gap: 14px; }
+.st-toc-lead { font-size: 22px; line-height: 1.15; letter-spacing: -0.01em; }
+a.st-iss { display: flex; flex-direction: column; gap: 14px; padding: 28px var(--pad) 32px; border: 0; position: relative; color: var(--plum); text-decoration: none; transition: background-color .3s; }
+a.st-iss .st-ih { font-size: 26px; line-height: 1.1; letter-spacing: -0.015em; text-wrap: balance; max-width: 14em; }
+a.st-iss .st-arr { margin-top: auto; align-self: flex-end; font-size: 20px; }
+a.st-iss:hover, a.st-iss:focus-visible { background-color: var(--lime); outline: none; }
+a.st-iss:hover .st-ih { text-decoration: none; }
+/* Stories: page title like Migration/Birds; the cover story below it is one size down */
+.st-ed { padding-top: 32px; }
+.st-ed > .chip { margin-bottom: 32px; }
+.st-ed .ed-h { font-size: 88px; line-height: .95; }
+/* ── Stories · 01 Story of the week (collage → narrow columns → spread) ── */
+.sw-open { display: grid; grid-template-columns: repeat(12, 1fr); grid-template-rows: repeat(9, 68px); column-gap: 16px; padding-top: 32px; padding-bottom: 40px; position: relative; }
+.sw-chip { position: absolute; left: var(--pad); top: 32px; z-index: 3; }
+.sw-open .sw-chip + .sw-ph { margin-top: 0; }
+.sw-ph { position: relative; margin: 0; overflow: hidden; background: var(--off); }
+.sw-ph .ph { display: block; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1); transition: filter .5s; }
+.sw-ph:hover .ph { filter: none; }
+.sw-ph:hover .tf-hover { opacity: 1; transform: scale(1); }
+.sw-ph figcaption { position: absolute; left: 12px; bottom: 10px; color: #fff; opacity: 0; transition: opacity .3s; }
+.sw-ph:hover figcaption { opacity: 1; }
+.sw-open .sw-ph:nth-of-type(1) { margin-top: 24px; z-index: 1; }
+.sw-open .sw-ph:nth-of-type(2) { z-index: 2; margin-top: 56px; box-shadow: 0 0 0 10px var(--paper); }
+.sw-title { z-index: 2; font-size: 112px; line-height: .86; letter-spacing: -0.045em; align-self: start; padding-top: 48px; padding-left: 8px; }
+.sw-open .sw-ph:nth-of-type(3) { z-index: 1; margin-top: 28px; }
+.sw-text { display: flex; flex-direction: column; gap: 16px; padding-top: 48px; }
+.sw-h { font-size: 28px; line-height: 1.1; letter-spacing: -0.01em; text-wrap: balance; }
+.sw-p { font-size: 14px; line-height: 1.5; text-wrap: pretty; max-width: 34ch; }
+.sw-text .btn { margin-top: 8px; }
+.sw-thumb { margin-top: 48px; height: 96px; }
+.sw-body { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 16px; padding-top: 56px; padding-bottom: 56px; align-items: end; }
+.sw-cols { grid-column: 1 / 7; display: grid; grid-template-columns: 1fr 1fr; gap: 32px; font-size: 14px; line-height: 1.5; }
+.sw-cols p { text-wrap: pretty; }
+.sw-pull { grid-column: 8 / 13; font-size: 72px; line-height: .95; letter-spacing: -0.035em; }
+.sw-pull .mono { font-size: 40px; vertical-align: .35em; margin-right: 8px; }
+.sw-spread { display: grid; grid-template-columns: 1fr 3fr; gap: calc(2 * var(--pad)); padding-top: 24px; padding-bottom: 24px; }
+.sw-side { display: flex; flex-direction: column; justify-content: space-between; gap: 24px; padding-top: 8px; }
+.sw-mini { aspect-ratio: 4 / 3; }
+.sw-big { position: relative; display: block; height: 640px; overflow: hidden; color: #fff; }
+.sw-big .ph { width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(1); transition: filter .6s; }
+.sw-big:hover .ph, .sw-big:focus-visible .ph { filter: none; }
+.sw-name { position: absolute; left: 40px; bottom: 56px; font-size: 120px; line-height: .88; letter-spacing: -0.045em; color: #fff; mix-blend-mode: normal; text-shadow: 0 0 40px rgba(0,0,0,.15); }
+.sw-cr { position: absolute; left: 44px; bottom: 24px; color: #fff; opacity: .8; }
+.sw-frame { position: absolute; z-index: 4; pointer-events: none; --c: var(--plum); --s: var(--lime); --L: 20px; transition: left .9s cubic-bezier(.45,0,.25,1), top .9s cubic-bezier(.45,0,.25,1), width .9s cubic-bezier(.45,0,.25,1), height .9s cubic-bezier(.45,0,.25,1); }
+.sw-open .sw-ph { overflow: visible; }
+.sw-open .sw-ph .ph { transition: filter .6s; }
+.sw-open .sw-ph.on .ph { filter: none; }
+.sw-open .sw-ph .tf-hover { display: none; }
+.sw-open .sw-ph.on figcaption { opacity: 1; }
+.sw-track { border-top: 1px solid var(--line); padding-top: 14px; display: flex; flex-direction: column; gap: 8px; min-height: 104px; transition: opacity .2s; }
+.sw-track.swap { opacity: 0; }
+.sw-dot { display: inline-block; width: 8px; height: 8px; background: var(--lime); border: 1px solid var(--plum); margin-right: 8px; vertical-align: 0; }
+.sw-fact { font-size: 17px; line-height: 1.35; text-wrap: pretty; max-width: 30ch; }
+.sw-open { padding-top: 40px; }   /* the collage opens the page now (no separate Stories title row) */
+.sw-open { grid-template-rows: repeat(10, 64px); }
+.sw-title { font-size: 104px; padding-top: 40px; }
+.sw-by { color: var(--plum); opacity: .7; }
+.sw-text .tag, .sw-track .tag { color: var(--plum); }
+.sw-open .sw-ph { cursor: pointer; }
+.sw-open .sw-ph:focus-visible { outline: none; }
+.pg-field input:user-invalid { border-color: var(--rust, #A4502F); }
+.sw-track .tag { white-space: nowrap; }
+/* Story of the week · text column: label → headline → one line → button; the tracking note sits below, quieter */
+.sw-text { gap: 18px; }
+.sw-h { font-size: 40px; line-height: 1.02; letter-spacing: -0.02em; }
+.sw-p { font-size: 17px; line-height: 1.4; max-width: 26ch; }
+.sw-text .btn { margin-top: 6px; }
+.sw-track { margin-top: auto; gap: 6px; min-height: 0; padding-top: 14px; }
+.sw-track .tag { white-space: nowrap; }
+.sw-fact { font-size: 14px; line-height: 1.45; color: #7A716C; max-width: 34ch; }
+/* Story of the week: lime squares disappear on white, so the frame squares (and the matching dot) are blue */
+.sw-frame { --s: var(--slate); }
+.sw-dot { background: var(--slate); border-color: var(--slate); }
+/* Top 100 = award photographs: always shown in full colour (exception to the grayscale rule) */
+.sheet .ph, .sheet-i:hover .ph { filter: none !important; }
+/* legibility: photo credits never below 11px */
+.credit { font-size: 11px; }
+.sw-open .sw-ph:nth-of-type(2) { box-shadow: 0 0 0 16px var(--paper); }   /* balanced mat: frame line sits exactly mid-way (8px photo · 8px edge): the frame (8px out, 6px squares) sits fully on white, never on the swans */
+/* Top 100 = the same moving reel as Donate's "Protect now" strip; these award photos stay in full colour */
+.top-reel { padding-top: 24px; padding-bottom: 32px; }
+.top-reel .pg-strip[data-reel] figure .ph { filter: none !important; }
+.pg-strip figcaption { font-size: 11px; }   /* legibility floor */
+#news .credit { display: none; }   /* Latest cards: no photo-credit overlay; the picture and headline are enough */

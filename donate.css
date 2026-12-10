@@ -265,3 +265,13 @@ a.cell { color: inherit; }
     linear-gradient(var(--c),var(--c)) calc(100% - 12px) calc(100% - 12px) / var(--L) var(--T) no-repeat, linear-gradient(var(--c),var(--c)) calc(100% - 12px) calc(100% - 12px) / var(--T) var(--L) no-repeat,
     linear-gradient(var(--lime),var(--lime)) 50% 50% / calc(100% - 40px) calc(100% - 40px) no-repeat,
     var(--paper); }
+/* yellow panel smaller: clear space between the frame's squares and the panel; text sits inside the panel */
+.donate-page .d-amt.on, .donate-page .d-amt.other.on { background-size: var(--L) var(--T), var(--T) var(--L), var(--L) var(--T), var(--T) var(--L), var(--L) var(--T), var(--T) var(--L), var(--L) var(--T), var(--T) var(--L), calc(100% - 56px) calc(100% - 56px), auto; }
+.d-amt { padding: 38px 40px; }
+/* same opening spacing as every page: title 64px under the bar */
+.d-hero .cell { padding-top: 64px; }
+/* legibility floor: 11px minimum, and the amount label reads clearly */
+.d-strip figcaption { font-size: 11px; }
+.d-amt small { font-size: 12px; opacity: .7; }
+.d-strip figure figcaption.mono.tag, .d-strip figcaption.mono { font-size: 11px; }
+main figure figcaption.mono { font-size: 11px !important; }   /* legibility floor for all photo captions */

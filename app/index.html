@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audubon Bird Guide — app prototype</title>
+<link rel="stylesheet" href="app.css?v=157">
+</head>
+<body>
+
+<div class="stage">
+  <div class="phone" id="phone">
+
+    <!-- status bar (system) -->
+    <div class="island" aria-hidden="true"></div>
+    <div class="status" id="status"><span>9:41</span><span class="status-r" aria-hidden="true">
+        <svg width="19" height="12" viewBox="0 0 19 12"><rect x="0" y="7.5" width="3.2" height="4.5" rx=".9" fill="currentColor"/><rect x="5.1" y="5" width="3.2" height="7" rx=".9" fill="currentColor"/><rect x="10.2" y="2.5" width="3.2" height="9.5" rx=".9" fill="currentColor"/><rect x="15.3" y="0" width="3.2" height="12" rx=".9" fill="currentColor"/></svg>
+        <svg width="17" height="12" viewBox="0 0 17 12"><path d="M8.5 2.3c2.4 0 4.6.9 6.2 2.5l1.2-1.2A10.4 10.4 0 0 0 8.5.6 10.4 10.4 0 0 0 1.1 3.6l1.2 1.2a8.7 8.7 0 0 1 6.2-2.5Z" fill="currentColor"/><path d="M8.5 5.6c1.5 0 2.9.6 3.9 1.6l1.2-1.2a7.2 7.2 0 0 0-10.2 0l1.2 1.2c1-1 2.4-1.6 3.9-1.6Z" fill="currentColor"/><path d="M8.5 8.9c.6 0 1.2.2 1.6.6L8.5 11.2 6.9 9.5c.4-.4 1-.6 1.6-.6Z" fill="currentColor"/></svg>
+        <svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="22" height="12" rx="3.6" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="19" height="9" rx="2.2" fill="currentColor"/><path d="M24 4.3v4.4c.9-.3 1.5-1.2 1.5-2.2s-.6-1.9-1.5-2.2Z" fill="currentColor" opacity=".45"/></svg>
+      </span></div>
+
+    <!-- ① INTRO: logo draws on slate, then onboarding -->
+    <section class="intro" id="intro">
+      <!-- intro: our colours drift, the gull A of AUDUBON draws, the frame locks on it, the flock plays inside, then the frame opens into the first screen -->
+      <div class="curtain" id="curtain">
+        <div class="blobs"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i></div>
+        <div class="tf a-frame" id="aFrame">
+          <video class="a-vid" id="aVid" src="../assets/net-birds.mp4" muted loop playsinline preload="auto"></video>
+          <svg class="a-mark" id="aMark"></svg>
+        </div>
+        <span class="label a-word" id="aWord">National Audubon Society</span>
+      </div>
+
+      <div class="ob-photo" id="obPhoto">
+        <!-- one continuous video under all three steps; only the overlay changes -->
+        <div class="scene on" id="scNet"><div class="net ob-net" id="obNet" data-mode="one"></div></div>
+        <div class="tf lock ob-one" id="obLock"><span class="lock-tag">Seeking</span></div>
+        <div class="scene" id="scSound">
+          <div class="wave ob-wave" id="obWave"><div class="tf wave-lock ob-lock" id="obWaveLock"><span class="lock-tag">AUD-307 · Locked</span></div></div>
+        </div>
+      </div>
+
+      <div class="ob-panel">
+        <div class="ob-steps" id="obSteps"><i class="on"></i><i></i><i></i></div>
+        <p class="label sec-label" id="obLabel">01 · Photo ID</p>
+        <h1 class="ob-title" id="obTitle">Point at a bird.</h1>
+        <p class="lede" id="obLede">The frame finds it. You name it.</p>
+        <div class="ob-actions">
+          <button class="btn" id="obNext"><span class="btn-label">Next</span><span class="btn-arrow">→</span></button>
+          <button class="skip" id="obSkip">Skip</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ② HOME -->
+    <section class="home" id="home">
+      <div class="scroll" id="scroll">
+
+        <!-- top, after the editorial "Library" reference: big title, quiet sub, one row of tiles -->
+        <div class="me-bar">
+          <button class="me-menu" aria-label="Search birds"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="9.5" cy="9.5" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M14.6 14.6 20 20" stroke="currentColor" stroke-width="1.8"/></svg></button>
+          <a class="me-pic" aria-label="Your profile"><img src="https://media.audubon.org/2026-09/06_Aud_APA-NA-2026_Western-Snowy-Plover_A0_48298-1_Photo-Nan-Li.jpg?width=200&auto=webp&quality=80" alt=""></a>
+        </div>
+        <header class="lib-top">
+          <div>
+            <h1 class="lib-title">Your<br>Bird Guide</h1>
+            <p class="lib-sub">Morning! 3 new birds dropped by since yesterday.</p>
+          </div>
+        </header>
+
+        <div class="lib-sec">
+          <h2 class="lib-h">Your birds.</h2>
+          <span class="label sec-label">01 · Seen by you</span>
+        </div>
+
+        <div class="lib-row" id="libRow"></div>
+
+
+        <!-- likely near you: same parts as the rest — mono label + hairline, display title, tracking frame on the photo, brown tag, slate bar, standard button, hairline list -->
+        <section class="lk">
+          <div class="lk-rule"><span class="label sec-label">02 · Near you this week</span></div>
+          <h2 class="lk-title">Who’s around<br>Prospect Park?</h2>
+          <!-- photo used as on the website: the frame sits around the picture, captions in mono below -->
+          <figure class="lk-fig tf"><img src="https://media.audubon.org/2024-01/Web_Aud_APA-2022_Bobolink_A1_18800-0_Photo-Garold-W-Sneegas.jpg?width=600&auto=webp&quality=80" alt="Bobolink"></figure>
+          <h3 class="lk-name2">Bobolink</h3>
+          <p class="lk-route2">Seen twice today. Off to Argentina soon, so catch it while you can.</p>
+          <div class="lk-likely"><span class="lk-pct"><span class="num" data-to="82">0</span><small>%</small></span><div><span class="lk-lab">Likely this week</span><i class="lk-bar"><i style="width:82%"></i></i></div></div>
+          <a class="btn lk-btn"><span class="btn-label">Follow it</span><span class="btn-arrow">→</span></a>
+          <ul class="lk-list">
+            <li><img src="https://media.audubon.org/2026-09/Aud_APA-NA-2026_yellow-warbler_A0_44635-0_Photo-Cody-Cianfrance.jpg?width=200&auto=webp&quality=80" alt=""><div><b>Yellow Warbler</b><span class="label">Setophaga petechia</span></div><span class="lk-p">64%</span></li>
+            <li><img src="https://media.audubon.org/2026-09/11_Aud_APA-NA-2026_Great-Egret_A1_43088-0_Photo-Briar-Richard.jpg?width=200&auto=webp&quality=80" alt=""><div><b>Great Egret</b><span class="label">Ardea alba</span></div><span class="lk-p">51%</span></li>
+            <li><img src="https://media.audubon.org/2026-05/Aud_APA-2024_American-Avocet_A1_30440-0_Photo-Michelle-MacKenzie.jpg?width=200&auto=webp&quality=80" alt=""><div><b>American Avocet</b><span class="label">Recurvirostra americana</span></div><span class="lk-p">23%</span></li>
+          </ul>
+        </section>
+
+        <div class="lib-sec grid-sec">
+          <h2 class="lib-h">Go find them.</h2>
+          <span class="label sec-label">03 · Out there</span>
+        </div>
+
+
+        <!-- the hairline grid: 2 columns, colour cells never touch each other -->
+        <div class="g2" id="g2">
+          <a class="cell plain"><div class="cell-top"><span class="label">Photo ID</span><span class="go">↗</span></div><h2 class="head">Snap a bird, <mark>learn</mark> its name.</h2></a>
+          <a class="cell ph" data-name="Lazuli Bunting" data-pct="92"><img src="https://media.audubon.org/2026-09/60_Aud_APA-NA-2026_Lazuli-bunting-%28Passerina-amoena%29_A1_45875-2_Photo-Steven-McKerrall.jpg?width=500&auto=webp&quality=80" alt=""></a>
+
+          <a class="cell ph" data-name="American Kestrel" data-pct="64"><img src="https://media.audubon.org/2026-11/Aud_APA-2023_American-Kestrel_A1_22640-6_Photo-Binh-Nguyen.jpg?width=500&auto=webp&quality=80" alt=""></a>
+          <a class="cell"><div class="cell-top"><span class="label">Field guide</span><span class="go">↗</span></div><h2 class="head">Search 800+ species.</h2></a>
+
+          <a class="cell c-sound"><div class="cell-top"><span class="label">Sound ID</span><span class="go">↗</span></div>
+            <div><div class="wave" id="wave"><div class="tf wave-lock" id="waveLock"></div></div><h2 class="head">Hold to listen.</h2></div></a>
+          <a class="cell ph" data-name="Western Gull" data-pct="58"><img src="https://media.audubon.org/2026-09/71_Aud_APA-NA-2026_Western-Gull_A0_48159-0_Photo-Nathan-McCall.jpg?width=500&auto=webp&quality=80" alt=""></a>
+
+          <div class="cell wide net-cell"><div class="net" id="net"></div>
+            <div class="net-top"><span class="label">Tonight · live</span><b class="mid" id="count">0</b><p class="cell-sub">birds in flight over your county.</p></div></div>
+
+          <a class="cell c-num"><div class="cell-top"><span class="label">Field notes</span><span class="go">↗</span></div><div><b class="mid num" data-to="48">0</b><p class="cell-sub">species this year</p></div></a>
+          <a class="cell"><div class="cell-top"><span class="label">126 sightings</span><span class="go">+</span></div><h2 class="head">Add a sighting.</h2></a>
+
+          <a class="cell wide feat-cell"><div class="feat"><img src="../assets/young-birder.webp" alt="A young birder up a tree with binoculars"></div>
+            <div class="cell-top"><span class="label">This weekend</span><span class="go">↗</span></div><h2 class="head">Grab binoculars. Your next bird is <mark>one tree away</mark>.</h2></a>
+        </div>
+
+      </div>
+
+      <!-- MOVE: one bird's year on a dotted map -->
+      <div class="scroll view off mv" id="vExplore">
+        <div class="mv-map" id="mvMap"></div>
+        <div class="mv-top">
+          <button class="mv-pick" id="mvPick"><img alt=""><b>Bobolink</b><svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5 6 6.5 11 1.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+          </div>
+        <div class="mv-list" id="mvList">
+          <div class="mv-lh"><h2>Follow a bird.</h2><button class="mv-x" id="mvClose" aria-label="Close"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2 2 14" stroke="currentColor" stroke-width="1.6"/></svg></button></div>
+          <label class="g-search mv-search"><span class="tf g-frame"></span><input id="mvQ" type="search" placeholder="Search a bird" aria-label="Search a bird"></label>
+          <ul class="mv-items" id="mvItems"></ul>
+        </div>
+        <div class="mv-sheet">
+          <div class="mv-row"><div><span class="label" id="mvDay">Fall 2026 · Day 0</span><p class="mv-km"><b id="mvKm">0</b> km</p></div>
+            <button class="mv-play" id="mvPlay" aria-label="Play"><svg class="i-play" width="20" height="22" viewBox="0 0 20 22" aria-hidden="true"><path d="M2 1.5v19L19 11z" fill="currentColor"/></svg><svg class="i-pause" width="18" height="20" viewBox="0 0 18 20" aria-hidden="true"><rect x="1" y="1" width="5" height="18" fill="currentColor"/><rect x="12" y="1" width="5" height="18" fill="currentColor"/></svg></button></div>
+          <h2 class="mv-now" id="mvNow"></h2>
+          <p class="mv-say" id="mvSay"></p>
+          <div class="mv-bar" id="mvBar"><i><s id="mvFill"></s></i><div class="mv-m"><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span></div></div>
+        </div>
+      </div>
+
+      <!-- GUIDE: search + filters -->
+      <div class="gd act" id="act"><button class="sp-back" aria-label="Back">←</button><div id="actBody"></div></div>
+      <div class="gd" id="vGuide"><button class="sp-back" aria-label="Back">←</button>
+        <div class="lib-top v-top"><span class="label sec-label">Field guide</span><h1 class="lib-title v-title">Who’s who.</h1>
+          <p class="lib-sub">800+ birds. Start with the ones near you.</p></div>
+        <label class="g-search"><span class="tf g-frame"></span><input id="gQ" type="search" placeholder="Search a bird" aria-label="Search a bird"></label>
+        <div class="g-filters" id="gF"><button class="on" data-f="All">All</button><button data-f="Songbird">Songbirds</button><button data-f="Wader">Waders</button><button data-f="Seabird">Seabirds</button><button data-f="Raptor">Raptors</button></div>
+        <p class="label g-n" id="gN"></p>
+        <ul class="g-list" id="gList"></ul>
+      </div>
+
+      <!-- SHARE: your log of sightings -->
+      <div class="scroll view off" id="vShare">
+        <div class="lib-top v-top"><span class="label sec-label">Share · Your log</span><h1 class="lib-title v-title">Today,<br>so far.</h1>
+          <p class="lib-sub v-sub">Every bird you ID lands here,<br>ready to share.</p></div>
+        <div class="sh-nums"><div><b id="shN">3</b><span class="label">Birds</span></div><div><b id="shP">3</b><span class="label">Places</span></div><div><b id="shF">6:52</b><span class="label">First bird</span></div></div>
+        <ul class="log" id="log"></ul>
+        <div class="sh-send" id="shSend">
+          <p class="sh-note" id="shNote">Your list goes to eBird, where scientists map where birds travel.</p>
+          <button class="sh-btn" id="logShare"><span class="btn-label">Share today’s list</span><span aria-hidden="true">↗</span></button>
+        </div>
+      </div>
+
+      <!-- ME -->
+      <div class="scroll view off" id="vMe">
+        <div class="me-top"><img class="me-pic2" src="https://media.audubon.org/2026-09/06_Aud_APA-NA-2026_Western-Snowy-Plover_A0_48298-1_Photo-Nan-Li.jpg?width=200&auto=webp&quality=80" alt=""><span class="label">Birder since 2024 · Brooklyn</span></div>
+        <h1 class="me-hero">You’ve met<br><b class="num" id="meN" data-to="6">0</b> birds<br>this year.</h1>
+        <p class="lib-sub me-sub">Three more and you beat last year. Best bet this week: the <a class="me-link" data-sp="bobo">Bobolink</a>.</p>
+
+        <div class="me-nums"><div><b id="meSight">126</b><span class="label">Sightings</span></div><div><b>9</b><span class="label">Day streak</span></div><div><b>14</b><span class="label">Places</span></div></div>
+
+        <div class="lib-sec"><h2 class="lib-h">Your year.</h2><span class="label sec-label">Sightings by month</span></div>
+        <div class="me-year" id="meYear"></div>
+
+        <div class="lib-sec"><h2 class="lib-h">Life list.</h2><span class="label sec-label">Seen by you</span></div>
+        <div class="arch-grid me-life2" id="meLife"></div>
+
+        <div class="lib-sec"><h2 class="lib-h">Take action.</h2><span class="label sec-label" id="actN">0 of 3 signed</span></div>
+        <div class="act-row" id="actRow"></div>
+
+
+      </div>
+
+      <!-- tab bar -->
+      <nav class="tabs">
+        <button class="tab on" data-v="See"><i></i><span>See</span></button>
+        <button class="tab" data-v="Move"><i></i><span>Move</span></button>
+        <button class="tab-id" aria-label="Identify"><span class="tf id-frame"></span></button>
+        <button class="tab" data-v="Share"><i></i><span>Share</span></button>
+        <button class="tab" data-v="Me"><i></i><span>Me</span></button>
+      </nav>
+
+      <!-- CAMERA ID -->
+      <div class="cam" id="cam" data-mode="photo">
+        <div class="cam-view" id="camView"><div class="cam-live" id="camLive"></div><img id="camFeed" alt=""><div class="cam-flash" id="camFlash"></div>
+          <div class="tf lock" id="camFrame"><span class="label lock-tag">Track</span></div>
+          <div class="cam-sound">
+            <h2 class="snd-t">Listening<br><span>to the dawn chorus…</span></h2>
+            <div class="wave cam-wave" id="camWave"><div class="tf wave-lock" id="camWaveLock"></div></div>
+            <div class="snd-meta"><span class="label" id="sndTime">00:00</span><span class="label">2–8 kHz</span></div>
+            <span class="label sec-label snd-lbl">Possible</span>
+            <ul class="snd-list" id="sndList"></ul>
+          </div>
+          <div class="cam-q"><p class="cam-qt" id="camQt"></p><div class="cam-qa" id="camQa"></div></div></div>
+        <div class="cam-top"><button class="cam-close" aria-label="Close">✕</button><span class="label cam-rec"><i></i>Live</span></div>
+        <div class="cam-zoom" id="camZoom"><button data-z="1" class="on">1×</button><button data-z="2">2×</button><button data-z="3">3×</button></div>
+        <div class="cam-panel">
+          <h2 class="cc-name" id="camName">Looking…</h2>
+          <div class="cc-match"><span class="label"><b id="camPct">0</b>% match</span><i><s id="camBar"></s></i></div>
+          <div class="cam-row"><div class="cam-mode"><button data-m="photo">Photo</button><button data-m="sound">Sound</button><button data-m="questions">Questions</button></div>
+            <button class="shutter" id="shutter" aria-label="Save sighting"><span></span></button></div>
+          <p class="cam-hint" id="camHint"></p>
+        </div>
+        <div class="cam-done" id="camDone">
+          <div class="cd-top"><div class="cd-shot"><canvas class="cam-shot" id="camShot" width="240" height="240"></canvas><img class="cam-shot" id="camShotImg" alt="" hidden><span class="cd-ok" aria-hidden="true">✓</span></div>
+            <div class="cd-meta"><span class="label sec-label" id="doneLbl">New sighting</span><h2 class="cc-name" id="doneName"></h2><span class="label cd-when" id="doneWhen">Just now · Prospect Park</span></div></div>
+          <div class="cd-r"><button class="sh-btn" id="camKeep"><span>Add to your birds</span><span aria-hidden="true">+</span></button>
+            <div class="cd-sub"><button id="camRetake">Retake</button><button id="camSkip">Not this bird</button></div></div>
+          <div class="cd-s"><button class="sh-btn" id="camSee"><span>Open profile</span><span aria-hidden="true">→</span></button>
+            <div class="cd-sub"><button id="camLog">Your log</button><button id="camAgain">Next bird</button></div></div>
+        </div>
+      </div>
+
+      <!-- YOUR BIRDS ARCHIVE — the website's card archive: hairline columns, grey photos, one lit in colour under the frame -->
+      <div class="arch" id="arch"><button class="sp-back arch-back" aria-label="Back">←</button>
+        <div class="arch-scroll" id="archScroll">
+          <div class="arch-head"><span class="label sec-label">Seen by you</span><h1 class="lib-title">Your birds.</h1><p class="lib-sub"><b id="archN">5</b> birds, all photographed by you.</p></div>
+          <div class="seg" id="archSeg" role="tablist"></div>
+          <div class="arch-grid" id="archGrid"></div>
+        </div></div>
+
+      <!-- SPECIES PAGE -->
+      <div class="sp" id="sp"><button class="sp-back" aria-label="Back">←</button><div class="sp-scroll"></div></div>
+    </section>
+
+  </div>
+
+  <div class="ctl">
+    <button id="replay">↺ Replay intro</button>
+    <span>Audubon Bird Guide · prototype · iPhone 17 · 402 × 874</span>
+  </div>
+</div>
+
+<script src="../net-track.js?v=1"></script>
+<script src="app.js?v=49"></script>
+<script src="views.js?v=36"></script>
+<script src="move.js?v=6"></script>
+<script src="qa.js?v=6"></script>
+</body>
+</html>
