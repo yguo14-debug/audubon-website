@@ -1,14 +1,14 @@
 /* Audubon Bird Guide — app prototype. Same system as the website:
    Haas Display (titles) · Haas Text (body) · Akkurat Mono (labels) · tracking frame · palette v4. Floor: 12px. */
-/* Same fonts on every device (the iPhone doesn't have them installed) */
-@font-face { font-family: 'Neue Haas Grotesk Display Pro'; font-weight: 300; font-style: normal; font-display: block; src: url(fonts/haas-display-45-light.ttf) format('truetype'); }
-@font-face { font-family: 'Neue Haas Grotesk Display Pro'; font-weight: 400; font-style: normal; font-display: block; src: url(fonts/haas-display-55-roman.ttf) format('truetype'); }
-@font-face { font-family: 'Neue Haas Grotesk Display Pro'; font-weight: 500; font-style: normal; font-display: block; src: url(fonts/haas-display-65-medium.ttf) format('truetype'); }
-@font-face { font-family: 'Neue Haas Grotesk Display Pro'; font-weight: 700; font-style: normal; font-display: block; src: url(fonts/haas-display-75-bold.ttf) format('truetype'); }
-@font-face { font-family: 'Neue Haas Grotesk Text Pro'; font-weight: 400; font-style: normal; font-display: block; src: url(fonts/haas-text-55-roman.otf) format('opentype'); }
-@font-face { font-family: 'Neue Haas Grotesk Text Pro'; font-weight: 400; font-style: italic; font-display: block; src: url(fonts/haas-text-56-italic.otf) format('opentype'); }
-@font-face { font-family: 'Neue Haas Grotesk Text Pro'; font-weight: 700; font-style: normal; font-display: block; src: url(fonts/haas-text-75-bold.otf) format('opentype'); }
-@font-face { font-family: 'Akkurat-Mono'; font-weight: 400; font-style: normal; font-display: block; src: url(fonts/akkurat-mono.otf) format('opentype'); }
+/* Same fonts on every device (the iPhone doesn't have them installed).
+   Weights mapped exactly as the Mac resolves the installed fonts: Display 400 = 45 Light, 500 = 55 Roman, 600/700 = 75 Bold; Text 400/500 = 55 Roman, 600/700 = 75 Bold. */
+@font-face { font-family: 'Neue Haas Grotesk Display Pro'; font-weight: 100 450; font-style: normal; font-display: block; src: url(fonts/haas-display-45-light.ttf) format('truetype'); }
+@font-face { font-family: 'Neue Haas Grotesk Display Pro'; font-weight: 451 550; font-style: normal; font-display: block; src: url(fonts/haas-display-55-roman.ttf) format('truetype'); }
+@font-face { font-family: 'Neue Haas Grotesk Display Pro'; font-weight: 551 900; font-style: normal; font-display: block; src: url(fonts/haas-display-75-bold.ttf) format('truetype'); }
+@font-face { font-family: 'Neue Haas Grotesk Text Pro'; font-weight: 100 550; font-style: normal; font-display: block; src: url(fonts/haas-text-55-roman.otf) format('opentype'); }
+@font-face { font-family: 'Neue Haas Grotesk Text Pro'; font-weight: 100 550; font-style: italic; font-display: block; src: url(fonts/haas-text-56-italic.otf) format('opentype'); }
+@font-face { font-family: 'Neue Haas Grotesk Text Pro'; font-weight: 551 900; font-style: normal; font-display: block; src: url(fonts/haas-text-75-bold.otf) format('opentype'); }
+@font-face { font-family: 'Akkurat-Mono'; font-weight: 100 900; font-style: normal; font-display: block; src: url(fonts/akkurat-mono.otf) format('opentype'); }
 :root {
   --plum: #3B2E29; --slate: #307591; --mint: #BFFADE; --tan: #BF9E70; --cream: #F7F2AD; --mist: #D1EDF2; --off: #F7F8F4;
   --display: 'Neue Haas Grotesk Display Pro', 'Helvetica Neue', Helvetica, Arial, sans-serif;
@@ -1279,3 +1279,8 @@ html.device .island, html.device .status, html.device .phone::after { display: n
 html.device .a-frame.open { width: 100%; }
 /* home indicator: keep the tab bar labels clear of it on any iPhone */
 html.device .tabs { padding-bottom: max(0px, calc(env(safe-area-inset-bottom) - 34px)); }
+/* the raised ID button sits above the tab bar's fade, so the fade never covers its top (2026-12-14) */
+.tab-id { position: relative; z-index: 2; }
+/* home top: less empty space above "Your Bird Guide" (2026-12-14) */
+#home .me-bar { padding-top: 4px; }
+#home .lib-top { padding-top: 20px; }

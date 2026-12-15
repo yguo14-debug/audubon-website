@@ -1,12 +1,12 @@
 /* Audubon Bird Guide — service worker.
    Bump VERSION whenever app files change: old caches are deleted on activate. */
-const VERSION = 'bg-v3';
+const VERSION = 'bg-v5';
 const SHELL = `${VERSION}-shell`, RUNTIME = `${VERSION}-runtime`, IMAGES = `${VERSION}-img`;
 const CORE = [
   './', './index.html', './manifest.webmanifest',
-  './app.css', './app.js', './views.js', './move.js', './qa.js', './shot.js',
+  './app.css', './app.js', './views.js', './move.js', './qa.js', './shot.js', './nobreak.js',
   '../net-track.js', '../assets/logo.svg', '../assets/young-birder.webp', '../assets/climate-ice-river.webp',
-  './icons/icon-180.png', './fonts/haas-display-45-light.ttf', './fonts/haas-display-55-roman.ttf', './fonts/haas-display-65-medium.ttf', './fonts/haas-display-75-bold.ttf', './fonts/haas-text-55-roman.otf', './fonts/haas-text-56-italic.otf', './fonts/haas-text-75-bold.otf', './fonts/akkurat-mono.otf', './icons/icon-192.png', './icons/icon-512.png'
+  './icons/icon-180.png', './fonts/haas-display-45-light.ttf', './fonts/haas-display-55-roman.ttf', './fonts/haas-display-75-bold.ttf', './fonts/haas-text-55-roman.otf', './fonts/haas-text-56-italic.otf', './fonts/haas-text-75-bold.otf', './fonts/akkurat-mono.otf', './icons/icon-192.png', './icons/icon-512.png'
 ];
 const MAX_IMAGES = 120;
 

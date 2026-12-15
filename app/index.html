@@ -6,7 +6,7 @@
 <title>Audubon Bird Guide</title>
 <!-- installable app (PWA) -->
 <link rel="preload" href="fonts/haas-display-55-roman.ttf" as="font" crossorigin>
-<link rel="preload" href="fonts/haas-display-65-medium.ttf" as="font" crossorigin>
+<link rel="preload" href="fonts/haas-display-45-light.ttf" as="font" crossorigin>
 <link rel="preload" href="fonts/haas-text-55-roman.otf" as="font" crossorigin>
 <link rel="preload" href="fonts/akkurat-mono.otf" as="font" crossorigin>
 <link rel="manifest" href="manifest.webmanifest">
@@ -40,7 +40,7 @@
   if (installed) document.documentElement.classList.add('installed');
 })();
 </script>
-<link rel="stylesheet" href="app.css?v=166">
+<link rel="stylesheet" href="app.css?v=168">
 </head>
 <body>
 
@@ -288,6 +288,7 @@
 <script src="move.js?v=6"></script>
 <script src="qa.js?v=6"></script>
 <script src="shot.js?v=6"></script>
+<script src="nobreak.js?v=1"></script>
 <script>
 /* offline cache only on the live https site (or ?sw locally), so local editing never serves stale files */
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || /[?&]sw\b/.test(location.search))) {
