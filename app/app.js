@@ -132,7 +132,7 @@ function startHome() {
 
 function libRow() {   // square tiles; the second is the ID action — a white tile with our tracking frame around the arrow box
   const r = $('#libRow'), tile = b => `<a class="lib-tile"><img src="${b.src}" alt="${b.name}"><span class="lib-cap"><b>${b.name}</b><span class="label">${b.seen}</span></span></a>`;
-  r.innerHTML = tile(NEAR[0]) + `<a class="lib-tile lib-id"><span class="tf lib-frame"><span class="btn-arrow">↗</span></span><span class="lib-cap"><b>Identify</b><span class="label">Photo or sound</span></span></a>` + NEAR.slice(1).map(tile).join('');
+  r.innerHTML = tile(NEAR[0]) + `<a class="lib-tile lib-id"><span class="tf lib-frame"><span class="btn-arrow">↗︎</span></span><span class="lib-cap"><b>Identify</b><span class="label">Photo or sound</span></span></a>` + NEAR.slice(1).map(tile).join('');
   let k = 0, hold = false; r.onpointerenter = () => hold = true; r.onpointerleave = () => hold = false;
   setInterval(() => { if (hold || reduce) return; const t = r.children; k = (k + 1) % t.length; r.scrollTo({ left: t[k].offsetLeft - t[0].offsetLeft, behavior: 'smooth' }); }, 3200);
 }

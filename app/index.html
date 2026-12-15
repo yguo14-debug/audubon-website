@@ -2,9 +2,45 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Audubon Bird Guide — app prototype</title>
-<link rel="stylesheet" href="app.css?v=157">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>Audubon Bird Guide</title>
+<!-- installable app (PWA) -->
+<link rel="preload" href="fonts/haas-display-55-roman.ttf" as="font" crossorigin>
+<link rel="preload" href="fonts/haas-display-65-medium.ttf" as="font" crossorigin>
+<link rel="preload" href="fonts/haas-text-55-roman.otf" as="font" crossorigin>
+<link rel="preload" href="fonts/akkurat-mono.otf" as="font" crossorigin>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Bird Guide">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="apple-touch-icon" sizes="152x152" href="icons/icon-152.png">
+<link rel="apple-touch-icon" sizes="167x167" href="icons/icon-167.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png">
+<link rel="apple-touch-startup-image" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/splash-1179x2556.png">
+<link rel="apple-touch-startup-image" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/splash-1206x2622.png">
+<link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/splash-1290x2796.png">
+<link rel="apple-touch-startup-image" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/splash-1320x2868.png">
+<link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/splash-1170x2532.png">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/splash-1125x2436.png">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/splash-1242x2688.png">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="icons/splash-828x1792.png">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="icons/splash-750x1334.png">
+<script>
+/* On a real phone (or installed), the screen IS the phone: drop the desktop mockup. ?device previews it on desktop. */
+(function () {
+  var q = location.search, m = function (x) { return window.matchMedia && matchMedia(x).matches; };
+  var installed = m('(display-mode: standalone)') || navigator.standalone === true;
+  var phone = m('(pointer: coarse)') && Math.min(screen.width, screen.height) < 600;
+  if ((installed || phone || /[?&]device\b/.test(q)) && !/[?&]mock\b/.test(q)) document.documentElement.classList.add('device');
+  if (installed) document.documentElement.classList.add('installed');
+})();
+</script>
+<link rel="stylesheet" href="app.css?v=166">
 </head>
 <body>
 
@@ -101,24 +137,24 @@
 
         <!-- the hairline grid: 2 columns, colour cells never touch each other -->
         <div class="g2" id="g2">
-          <a class="cell plain"><div class="cell-top"><span class="label">Photo ID</span><span class="go">↗</span></div><h2 class="head">Snap a bird, <mark>learn</mark> its name.</h2></a>
+          <a class="cell plain"><div class="cell-top"><span class="label">Photo ID</span><span class="go">↗︎</span></div><h2 class="head">Snap a bird, <mark>learn</mark> its name.</h2></a>
           <a class="cell ph" data-name="Lazuli Bunting" data-pct="92"><img src="https://media.audubon.org/2026-09/60_Aud_APA-NA-2026_Lazuli-bunting-%28Passerina-amoena%29_A1_45875-2_Photo-Steven-McKerrall.jpg?width=500&auto=webp&quality=80" alt=""></a>
 
           <a class="cell ph" data-name="American Kestrel" data-pct="64"><img src="https://media.audubon.org/2026-11/Aud_APA-2023_American-Kestrel_A1_22640-6_Photo-Binh-Nguyen.jpg?width=500&auto=webp&quality=80" alt=""></a>
-          <a class="cell"><div class="cell-top"><span class="label">Field guide</span><span class="go">↗</span></div><h2 class="head">Search 800+ species.</h2></a>
+          <a class="cell"><div class="cell-top"><span class="label">Field guide</span><span class="go">↗︎</span></div><h2 class="head">Search 800+ species.</h2></a>
 
-          <a class="cell c-sound"><div class="cell-top"><span class="label">Sound ID</span><span class="go">↗</span></div>
+          <a class="cell c-sound"><div class="cell-top"><span class="label">Sound ID</span><span class="go">↗︎</span></div>
             <div><div class="wave" id="wave"><div class="tf wave-lock" id="waveLock"></div></div><h2 class="head">Hold to listen.</h2></div></a>
           <a class="cell ph" data-name="Western Gull" data-pct="58"><img src="https://media.audubon.org/2026-09/71_Aud_APA-NA-2026_Western-Gull_A0_48159-0_Photo-Nathan-McCall.jpg?width=500&auto=webp&quality=80" alt=""></a>
 
           <div class="cell wide net-cell"><div class="net" id="net"></div>
             <div class="net-top"><span class="label">Tonight · live</span><b class="mid" id="count">0</b><p class="cell-sub">birds in flight over your county.</p></div></div>
 
-          <a class="cell c-num"><div class="cell-top"><span class="label">Field notes</span><span class="go">↗</span></div><div><b class="mid num" data-to="48">0</b><p class="cell-sub">species this year</p></div></a>
+          <a class="cell c-num"><div class="cell-top"><span class="label">Field notes</span><span class="go">↗︎</span></div><div><b class="mid num" data-to="48">0</b><p class="cell-sub">species this year</p></div></a>
           <a class="cell"><div class="cell-top"><span class="label">126 sightings</span><span class="go">+</span></div><h2 class="head">Add a sighting.</h2></a>
 
           <a class="cell wide feat-cell"><div class="feat"><img src="../assets/young-birder.webp" alt="A young birder up a tree with binoculars"></div>
-            <div class="cell-top"><span class="label">This weekend</span><span class="go">↗</span></div><h2 class="head">Grab binoculars. Your next bird is <mark>one tree away</mark>.</h2></a>
+            <div class="cell-top"><span class="label">This weekend</span><span class="go">↗︎</span></div><h2 class="head">Grab binoculars. Your next bird is <mark>one tree away</mark>.</h2></a>
         </div>
 
       </div>
@@ -162,7 +198,7 @@
         <ul class="log" id="log"></ul>
         <div class="sh-send" id="shSend">
           <p class="sh-note" id="shNote">Your list goes to eBird, where scientists map where birds travel.</p>
-          <button class="sh-btn" id="logShare"><span class="btn-label">Share today’s list</span><span aria-hidden="true">↗</span></button>
+          <button class="sh-btn" id="logShare"><span class="btn-label">Share today’s list</span><span aria-hidden="true">↗︎</span></button>
         </div>
       </div>
 
@@ -247,9 +283,16 @@
 </div>
 
 <script src="../net-track.js?v=1"></script>
-<script src="app.js?v=49"></script>
-<script src="views.js?v=36"></script>
+<script src="app.js?v=50"></script>
+<script src="views.js?v=37"></script>
 <script src="move.js?v=6"></script>
 <script src="qa.js?v=6"></script>
+<script src="shot.js?v=6"></script>
+<script>
+/* offline cache only on the live https site (or ?sw locally), so local editing never serves stale files */
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || /[?&]sw\b/.test(location.search))) {
+  addEventListener('load', function () { navigator.serviceWorker.register('sw.js', { scope: './' }).catch(function () {}); });
+}
+</script>
 </body>
 </html>

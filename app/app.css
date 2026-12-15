@@ -1,5 +1,14 @@
 /* Audubon Bird Guide — app prototype. Same system as the website:
    Haas Display (titles) · Haas Text (body) · Akkurat Mono (labels) · tracking frame · palette v4. Floor: 12px. */
+/* Same fonts on every device (the iPhone doesn't have them installed) */
+@font-face { font-family: 'Neue Haas Grotesk Display Pro'; font-weight: 300; font-style: normal; font-display: block; src: url(fonts/haas-display-45-light.ttf) format('truetype'); }
+@font-face { font-family: 'Neue Haas Grotesk Display Pro'; font-weight: 400; font-style: normal; font-display: block; src: url(fonts/haas-display-55-roman.ttf) format('truetype'); }
+@font-face { font-family: 'Neue Haas Grotesk Display Pro'; font-weight: 500; font-style: normal; font-display: block; src: url(fonts/haas-display-65-medium.ttf) format('truetype'); }
+@font-face { font-family: 'Neue Haas Grotesk Display Pro'; font-weight: 700; font-style: normal; font-display: block; src: url(fonts/haas-display-75-bold.ttf) format('truetype'); }
+@font-face { font-family: 'Neue Haas Grotesk Text Pro'; font-weight: 400; font-style: normal; font-display: block; src: url(fonts/haas-text-55-roman.otf) format('opentype'); }
+@font-face { font-family: 'Neue Haas Grotesk Text Pro'; font-weight: 400; font-style: italic; font-display: block; src: url(fonts/haas-text-56-italic.otf) format('opentype'); }
+@font-face { font-family: 'Neue Haas Grotesk Text Pro'; font-weight: 700; font-style: normal; font-display: block; src: url(fonts/haas-text-75-bold.otf) format('opentype'); }
+@font-face { font-family: 'Akkurat-Mono'; font-weight: 400; font-style: normal; font-display: block; src: url(fonts/akkurat-mono.otf) format('opentype'); }
 :root {
   --plum: #3B2E29; --slate: #307591; --mint: #BFFADE; --tan: #BF9E70; --cream: #F7F2AD; --mist: #D1EDF2; --off: #F7F8F4;
   --display: 'Neue Haas Grotesk Display Pro', 'Helvetica Neue', Helvetica, Arial, sans-serif;
@@ -1234,3 +1243,39 @@ p, h1, h2, h3, .head, .lib-sub { text-wrap: pretty; }
 .status { font: 600 17px/1 -apple-system, "SF Pro Text", system-ui, sans-serif !important; letter-spacing: -.01em; padding: 2px 34px 0 52px !important; }
 .status-r { display: flex; align-items: center; gap: 6px; font-size: 0 !important; letter-spacing: 0 !important; }
 .status-r svg { display: block; }
+/* mockup capture (?shot=): bare screen, no device chrome */
+html.shot, html.shot body { margin: 0; background: #fff; overflow: hidden; }
+html.shot .stage { display: block !important; padding: 0 !important; min-height: 0 !important; }
+html.shot .stage > *:not(.phone) { display: none !important; }
+html.shot .phone { position: fixed !important; left: 0; top: 0; margin: 0 !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; outline: 0 !important; }
+html.shot .island { display: none !important; }
+html.shot-app #intro, html.shot-app #curtain { display: none !important; } html.shot-app #status { background: #fff !important; }
+/* sound screen: same type as every other page (Neue Haas Display 500, as the page titles and bird names) */
+.snd-t { font-weight: 500 !important; letter-spacing: -.03em; }
+.snd-list b { font-weight: 500 !important; letter-spacing: -.02em; }
+/* type = website system: Display 500 for headings and titles, Text for body, Akkurat Mono for labels. No Inter, no Display 400. */
+.a-word { font: 400 13px/1 var(--mono, "Akkurat-Mono", "Akkurat Mono", ui-monospace, monospace) !important; letter-spacing: .08em !important; text-transform: uppercase !important; }
+.act-card h3 { font-weight: 500 !important; letter-spacing: -.02em; }
+html.shot-app #status { z-index: 999 !important; position: absolute; }
+/* tab bar: content fades out above it (iOS-style), so nothing collides with the dotted line or the raised ID button */
+.tabs::after { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 48px; pointer-events: none;
+  background: linear-gradient(to bottom, rgba(255,255,255,0), #fff 85%); }
+html.shot .tabs::after { display: block; }
+
+/* ── Installed app / real iPhone (html.device): the screen IS the phone ──
+   The mockup draws its own 402×874 phone, status bar, Dynamic Island and home bar.
+   On a real iPhone iOS draws those, so the mockup chrome goes and the phone fills the screen.
+   Status bar style "default" = iOS's own white bar with dark text (the same white bar the design already has),
+   so the page starts under it: the phone is lifted by the mock status-bar height (--sb) to line up. */
+html.device { --sb: 54px; -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; touch-action: manipulation; }
+html.device, html.device body { height: 100%; margin: 0; overflow: hidden; background: #fff; overscroll-behavior: none; }
+html.device body { position: fixed; inset: 0; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+html.device input, html.device textarea { -webkit-user-select: text; user-select: text; }
+html.device .stage { display: block; min-height: 0; padding: 0; gap: 0; }
+html.device .stage > :not(.phone) { display: none !important; }
+html.device .phone { position: fixed !important; left: 0; right: 0; top: calc(-1 * var(--sb)); margin: 0 !important;
+  width: 100% !important; height: calc(100% + var(--sb)) !important; border-radius: 0 !important; box-shadow: none !important; }
+html.device .island, html.device .status, html.device .phone::after { display: none !important; }
+html.device .a-frame.open { width: 100%; }
+/* home indicator: keep the tab bar labels clear of it on any iPhone */
+html.device .tabs { padding-bottom: max(0px, calc(env(safe-area-inset-bottom) - 34px)); }

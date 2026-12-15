@@ -176,7 +176,7 @@ function openArchive(focus) {
   document.getElementById('archN').textContent = all.length;
   grid.innerHTML = ids.map(id => { const s = byId(id);
     return `<a class="arch-card" data-sp="${s.id}"><figure class="arch-fig"><img src="${s.p.replace('width=700', 'width=500')}" alt="${s.n}"><span class="tf arch-frame"></span></figure>
-      <div class="arch-meta"><span class="arch-tag">${s.fam}</span><span class="label">${SEEN[id] || 'Just now'} ↗</span></div><h2 class="arch-name">${s.n}</h2></a>`; }).join('');
+      <div class="arch-meta"><span class="arch-tag">${s.fam}</span><span class="label">${SEEN[id] || 'Just now'} ↗︎</span></div><h2 class="arch-name">${s.n}</h2></a>`; }).join('');
   const sc = document.getElementById('archScroll'), opening = !el.classList.contains('on');
   push(el); if (opening) sc.scrollTop = 0;
   const cards = [...grid.children];
