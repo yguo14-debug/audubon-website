@@ -1,3 +1,4 @@
+const rafed = f => { let q = 0; return () => { if (q) return; q = 1; requestAnimationFrame(() => { q = 0; f(); }); }; };   // scroll work once per frame (smoother on iPhone)
 // Audubon Bird Guide — app prototype: intro (logo draw → onboarding with frame lock) → home (viewfinder lock loop, near-you strip, live counts)
 const $ = s => document.querySelector(s);
 const M = 'https://media.audubon.org/';
@@ -202,7 +203,7 @@ function counters() {
     cells.forEach(c => { const r = c.getBoundingClientRect(), on = r.top < m + 80 && r.bottom > m - 80;
       if (on && !c.classList.contains('lit')) { const n = c.querySelector('.num'); count(n, +n.dataset.to, 1500); }   // counts up again every time it lights
       c.classList.toggle('lit', on); }); };
-  sc.addEventListener('scroll', lit, { passive: true }); lit();
+  sc.addEventListener('scroll', rafed(lit), { passive: true }); lit();
 }
 
 function sound(w = $('#wave'), lock = $('#waveLock')) {
@@ -224,7 +225,7 @@ function sound(w = $('#wave'), lock = $('#waveLock')) {
 // ── live tracking video (ported from the website's migration cell) ──
 function network(id = 'net', rootId = 'scroll') {
   const cell = document.getElementById(id); if (!cell) return;
-  cell.innerHTML = '<video class="net-vid" src="../assets/net-birds.mp4" muted loop playsinline autoplay preload="auto"></video><canvas class="net-cv"></canvas><span class="label net-tag">Tracking <b>0</b> birds · live</span>';
+  cell.innerHTML = '<video class="net-vid" src="../assets/net-birds-phone.mp4" muted loop playsinline autoplay preload="auto"></video><canvas class="net-cv"></canvas><span class="label net-tag">Tracking <b>0</b> birds · live</span>';
   const v = cell.querySelector('video'), cv = cell.querySelector('canvas'), cx = cv.getContext('2d'), tagN = cell.querySelector('.net-tag b');
   const AW = 320, AH = 180, ana = document.createElement('canvas'), tiny = document.createElement('canvas'), bgc = document.createElement('canvas');
   ana.width = bgc.width = AW; ana.height = bgc.height = AH; tiny.width = 16; tiny.height = 9;
@@ -303,3 +304,14 @@ function network(id = 'net', rootId = 'scroll') {
 
 
 playIntro();
+
+// iPhone: Low Power Mode or a slow network can stop a muted video. Restart any visible, paused video on the next touch or when the app comes back.
+(() => {
+  const wake = () => document.querySelectorAll('video').forEach(v => {
+    const r = v.getBoundingClientRect();
+    if (v.paused && r.width && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth) v.play().catch(() => {});
+  });
+  addEventListener('touchstart', wake, { passive: true });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) wake(); });
+  document.addEventListener('stalled', e => { const v = e.target; if (v.tagName === 'VIDEO') setTimeout(() => v.paused || v.play().catch(() => {}), 800); }, true);
+})();

@@ -1296,3 +1296,9 @@ button { -webkit-appearance: none; appearance: none; }
 .arch-id .lib-frame { position: relative; left: auto; top: auto; width: 100px; height: 100px; }
 .arch-id .lib-frame { --L: 14px; display: grid; place-items: center; }
 .arch-id .btn-arrow { width: 44px; height: 44px; display: grid; place-items: center; background: var(--plum); color: #fff; font-size: 20px; border: 0; }
+/* smoother on iPhone (2026-12-14): tighter end of home/Share/Me, momentum scroll that doesn't drag the page, layers on the GPU */
+#scroll, #vShare, #vMe { padding-bottom: 112px !important; }
+.scroll, .sp-scroll, .arch-scroll, .gd, .mv-items { -webkit-overflow-scrolling: touch; overscroll-behavior-y: contain; }
+.lib-row, .act-row, .strip, .words { overscroll-behavior-x: contain; }
+.blobs { will-change: transform; transform: translateZ(0); }
+.arch-fig img, .lib-tile img, .card img { backface-visibility: hidden; transform: translateZ(0); }

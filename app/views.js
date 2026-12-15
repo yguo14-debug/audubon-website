@@ -93,7 +93,7 @@ function actDraw() {
   // the card you've scrolled to lights up in colour (no frame)
   const cards = [...row.children], lit = () => { const m = row.getBoundingClientRect().left + 24; let b = null, bd = 1e9;
     cards.forEach(c => { const d = Math.abs(c.getBoundingClientRect().left - m); if (d < bd) { bd = d; b = c; } }); cards.forEach(c => c.classList.toggle('lit', c === b)); };
-  row.onscroll = lit; lit();
+  row.addEventListener('scroll', rafed(lit), { passive: true }); lit();
 }
 function openAct(id) {
   const a = ACTS.find(x => x.id === id), i = ACTS.indexOf(a), el = document.getElementById('act'), done = signed.has(id);
@@ -157,12 +157,12 @@ function meDraw() {
   document.getElementById('meLife').innerHTML = ids.map(id => { const s = byId(id);
     return `<a class="arch-card" data-sp="${s.id}"><figure class="arch-fig"><img src="${s.p.replace('width=700', 'width=400')}" alt=""><span class="tf arch-frame"></span></figure><div class="arch-meta"><span class="arch-tag">${s.fam}</span></div><h2 class="arch-name">${s.n}</h2></a>`; }).join('') + (ids.length % 2 ? NEXT_TILE : '');
   const sc = document.getElementById('vMe'), cards = [...document.querySelectorAll('#meLife .arch-card[data-sp], .me-next')];
-  sc.onscroll = () => { const m = sc.getBoundingClientRect().top + sc.clientHeight * .45; let best = null, bd = 1e9;
+  const meLit = () => { const m = sc.getBoundingClientRect().top + sc.clientHeight * .45; let best = null, bd = 1e9;
     cards.forEach(c => { const r = c.getBoundingClientRect(), left = r.left + r.width / 2 < sc.getBoundingClientRect().left + sc.clientWidth / 2, d = Math.abs(r.top + r.height * (left ? .3 : .7) - m); if (d < bd) { bd = d; best = c; } }); /* 2 columns: scrolling through a row lights the left bird, then the right one */
     if (!held) cards.forEach(c => c.classList.toggle('lit', c === best)); };
   let held = null;   // tap any bird (left or right): the frame jumps to it and stays while you look
   document.getElementById('meLife').onpointerdown = e => { const c = e.target.closest('.arch-card[data-sp]'); if (!c) return; held = c; cards.forEach(x => x.classList.toggle('lit', x === c)); clearTimeout(sc._h); sc._h = setTimeout(() => held = null, 1200); };
-  sc.onscroll();
+  sc.onscroll = rafed(meLit); meLit();
 }
 
 // odd number of birds → the last cell is the Identify tile, so the grid never has an empty cell
@@ -212,7 +212,7 @@ function openArchive(focus) {
   grid.onpointermove = e => { const c = e.target.closest('.arch-card[data-sp]'); if (c && !held) aim(c); };
   grid.onpointerdown = e => { const c = e.target.closest('.arch-card[data-sp]'); if (!c) return; held = c; aim(c); setTimeout(() => held = null, 900); };
   grid.classList.remove('drawn'); void grid.offsetWidth; grid.classList.add('drawn');
-  sc.onscroll = lit2; lit2();
+  sc.onscroll = rafed(lit2); lit2();
   if (focus) { const c = grid.querySelector(`[data-sp="${focus}"]`); c && setTimeout(() => sc.scrollTo({ top: c.offsetTop - 120, behavior: 'smooth' }), 450); }
 }
 
