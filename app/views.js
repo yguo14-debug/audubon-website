@@ -276,18 +276,18 @@ function openSpecies(id) {
   el.querySelector('.sp-add').onclick = e => { const b = e.currentTarget;
     if (mine.has(id)) return openArchive(id);                       // already yours → your archive, on this bird
     mine.add(id); SEEN[id] = SEEN[id] || 'Just now'; b.classList.add('done'); b.querySelector('.btn-label').textContent = 'See it in your birds'; b.querySelector('.btn-arrow').textContent = '→'; };
-  // real recordings from Audubon's Bird Guide (media.audubon.org); birds without one hide the play button
+  // real recordings from Audubon's Bird Guide (media.audubon.org); Little Bee-eater from Macaulay Library ML644983043; birds without one hide the play button
   const play = el.querySelector('.sp-play'), song = SONG[id];
   if (!song) play.hidden = true;
   else play.onclick = () => {
     const a = window.__song || (window.__song = new Audio());
     if (play.classList.contains('on')) { a.pause(); play.classList.remove('on'); return; }
-    stopSong(); a.src = 'https://media.audubon.org/nas_birdapi_file/' + song; a.currentTime = 0;
+    stopSong(); a.src = /^https?:/.test(song) ? song : 'https://media.audubon.org/nas_birdapi_file/' + song; a.currentTime = 0;
     play.classList.add('on'); a.onended = () => play.classList.remove('on');
     a.play().catch(() => play.classList.remove('on'));
   };
 }
-const SONG = {"tusw": "TUNSWA_7.flightcalls_UTkc_1.mp3", "grhe": "GREHER_1.skeowcallsnum1_FLle_1.mp3", "bobo": "BOBOLI_1.songnum2_UTkc_1.mp3", "cote": "COMTER_1.keearrcallsnum1_MEle.mp3", "bnst": "BLNEST_1.callsnum1_LAle_1.mp3", "greg": "GREEGR_1.croaksofcourtinggroup_FLbe_1.mp3", "amke": "AMEKES_1.klee-klee-kleealarmcall_KYle.mp3", "labu": "LAZBUN_1.songnum1_UTkc_1.mp3", "wegu": "WESGUL_1.gruffcalls_CAkc.mp3", "pusa": "PURSAN_1.calls_CANms_1.mp3", "wesp": "SNOPLO_1.koorweecalls_KSle_1.mp3", "weme": "WESMEA_1.songnum1_NDle_1.mp3", "yewa": "YELWAR_1.songsnum1_NYle_1.mp3"};
+const SONG = {"libe": "https://cdn.download.ams.birds.cornell.edu/api/v1/asset/644983043/mp3", "tusw": "TUNSWA_7.flightcalls_UTkc_1.mp3", "grhe": "GREHER_1.skeowcallsnum1_FLle_1.mp3", "bobo": "BOBOLI_1.songnum2_UTkc_1.mp3", "cote": "COMTER_1.keearrcallsnum1_MEle.mp3", "bnst": "BLNEST_1.callsnum1_LAle_1.mp3", "greg": "GREEGR_1.croaksofcourtinggroup_FLbe_1.mp3", "amke": "AMEKES_1.klee-klee-kleealarmcall_KYle.mp3", "labu": "LAZBUN_1.songnum1_UTkc_1.mp3", "wegu": "WESGUL_1.gruffcalls_CAkc.mp3", "pusa": "PURSAN_1.calls_CANms_1.mp3", "wesp": "SNOPLO_1.koorweecalls_KSle_1.mp3", "weme": "WESMEA_1.songnum1_NDle_1.mp3", "yewa": "YELWAR_1.songsnum1_NYle_1.mp3"};
 function stopSong() { if (window.__song) window.__song.pause(); document.querySelectorAll('.sp-play.on').forEach(b => b.classList.remove('on')); }
 // leaving a profile (back, any tab, Identify) stops the song
 document.addEventListener('click', e => { if (e.target.closest('.sp-back, .tabs .tab, .tab-id')) stopSong(); }, true);
