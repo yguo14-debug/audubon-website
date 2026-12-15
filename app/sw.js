@@ -1,6 +1,6 @@
 /* Audubon Bird Guide — service worker.
    Bump VERSION whenever app files change: old caches are deleted on activate. */
-const VERSION = 'bg-v5';
+const VERSION = 'bg-v7';
 const SHELL = `${VERSION}-shell`, RUNTIME = `${VERSION}-runtime`, IMAGES = `${VERSION}-img`;
 const CORE = [
   './', './index.html', './manifest.webmanifest',

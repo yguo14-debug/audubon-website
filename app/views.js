@@ -157,8 +157,10 @@ function meDraw() {
     return `<a class="arch-card" data-sp="${s.id}"><figure class="arch-fig"><img src="${s.p.replace('width=700', 'width=400')}" alt=""><span class="tf arch-frame"></span></figure><div class="arch-meta"><span class="arch-tag">${s.fam}</span></div><h2 class="arch-name">${s.n}</h2></a>`; }).join('');
   const sc = document.getElementById('vMe'), cards = [...document.querySelectorAll('#meLife .arch-card, .me-next')];
   sc.onscroll = () => { const m = sc.getBoundingClientRect().top + sc.clientHeight * .45; let best = null, bd = 1e9;
-    cards.forEach(c => { const r = c.getBoundingClientRect(), d = Math.abs(r.top + r.height / 2 - m); if (d < bd) { bd = d; best = c; } });
-    cards.forEach(c => c.classList.toggle('lit', c === best)); };
+    cards.forEach(c => { const r = c.getBoundingClientRect(), left = r.left + r.width / 2 < sc.getBoundingClientRect().left + sc.clientWidth / 2, d = Math.abs(r.top + r.height * (left ? .3 : .7) - m); if (d < bd) { bd = d; best = c; } }); /* 2 columns: scrolling through a row lights the left bird, then the right one */
+    if (!held) cards.forEach(c => c.classList.toggle('lit', c === best)); };
+  let held = null;   // tap any bird (left or right): the frame jumps to it and stays while you look
+  document.getElementById('meLife').onpointerdown = e => { const c = e.target.closest('.arch-card'); if (!c) return; held = c; cards.forEach(x => x.classList.toggle('lit', x === c)); clearTimeout(sc._h); sc._h = setTimeout(() => held = null, 1200); };
   sc.onscroll();
 }
 
@@ -181,7 +183,7 @@ function openArchive(focus) {
   push(el); if (opening) sc.scrollTop = 0;
   const cards = [...grid.children];
   const lit = () => { const m = sc.getBoundingClientRect().top + sc.clientHeight * .45; let best = null, bd = 1e9;
-    cards.forEach(c => { const r = c.getBoundingClientRect(), d = Math.abs(r.top + r.height / 2 - m); if (d < bd) { bd = d; best = c; } });
+    cards.forEach(c => { const r = c.getBoundingClientRect(), left = r.left + r.width / 2 < sc.getBoundingClientRect().left + sc.clientWidth / 2, d = Math.abs(r.top + r.height * (left ? .3 : .7) - m); if (d < bd) { bd = d; best = c; } }); /* 2 columns: scrolling through a row lights the left bird, then the right one */
     cards.forEach(c => c.classList.toggle('lit', c === best)); };
   // play: one tracking frame glides to the lit bird; thin lines link your birds in the order you met them
   let net = grid.querySelector('.arch-net'), trk = grid.querySelector('.arch-track');
@@ -202,7 +204,7 @@ function openArchive(focus) {
 
   let held = null;
   const lit2 = () => { const m = sc.getBoundingClientRect().top + sc.clientHeight * .45; let best = null, bd = 1e9;
-    cards.forEach(c => { const r = c.getBoundingClientRect(), d = Math.abs(r.top + r.height / 2 - m); if (d < bd) { bd = d; best = c; } }); aim(held || best); };
+    cards.forEach(c => { const r = c.getBoundingClientRect(), left = r.left + r.width / 2 < sc.getBoundingClientRect().left + sc.clientWidth / 2, d = Math.abs(r.top + r.height * (left ? .3 : .7) - m); if (d < bd) { bd = d; best = c; } }); /* 2 columns: scrolling through a row lights the left bird, then the right one */ aim(held || best); };
   grid.onpointermove = e => { const c = e.target.closest('.arch-card'); if (c && !held) aim(c); };
   grid.onpointerdown = e => { const c = e.target.closest('.arch-card'); held = c; aim(c); setTimeout(() => held = null, 900); };
   grid.classList.remove('drawn'); void grid.offsetWidth; grid.classList.add('drawn');
