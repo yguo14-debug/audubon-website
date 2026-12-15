@@ -1284,3 +1284,10 @@ html.device .tabs { padding-bottom: max(0px, calc(env(safe-area-inset-bottom) - 
 /* home top: less empty space above "Your Bird Guide" (2026-12-14) */
 #home .me-bar { padding-top: 4px; }
 #home .lib-top { padding-top: 20px; }
+/* iPhone Safari doesn't stretch flex children inside <button>: give the bracket box and arrow box the button's full height (2026-12-14) */
+button { -webkit-appearance: none; appearance: none; }
+.btn { align-items: stretch; flex: none; }
+.btn > .btn-label, .btn > .btn-arrow { height: 100%; }
+/* intro caption = the logo lockup: "National Audubon Society" in Inter Medium, Title Case (user, 2026-12-14) */
+@font-face { font-family: 'Inter Lockup'; font-weight: 500; font-style: normal; font-display: block; src: url(fonts/inter-medium.ttf) format('truetype'); }
+.a-word { font: 500 17px/1 'Inter Lockup', 'Inter', sans-serif !important; letter-spacing: .02em !important; text-transform: none !important; }
