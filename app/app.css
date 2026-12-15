@@ -1291,3 +1291,8 @@ button { -webkit-appearance: none; appearance: none; }
 /* intro caption = the logo lockup: "National Audubon Society" in Inter Medium, Title Case (user, 2026-12-14) */
 @font-face { font-family: 'Inter Lockup'; font-weight: 500; font-style: normal; font-display: block; src: url(fonts/inter-medium.ttf) format('truetype'); }
 .a-word { font: 500 17px/1 'Inter Lockup', 'Inter', sans-serif !important; letter-spacing: .02em !important; text-transform: none !important; }
+/* "Your next bird" tile that fills the last cell when the bird count is odd (2026-12-14) */
+.arch-id { aspect-ratio: 4/5; border: 1px solid rgba(59,46,41,.15); display: grid; place-items: center; }
+.arch-id .lib-frame { position: relative; left: auto; top: auto; width: 100px; height: 100px; }
+.arch-id .lib-frame { --L: 14px; display: grid; place-items: center; }
+.arch-id .btn-arrow { width: 44px; height: 44px; display: grid; place-items: center; background: var(--plum); color: #fff; font-size: 20px; border: 0; }

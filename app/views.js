@@ -10,6 +10,7 @@ const SPECIES = [
   { id: 'greg', n: 'Great Egret', l: 'Ardea alba', fam: 'Herons', p: P('2026-09/11_Aud_APA-NA-2026_Great-Egret_A1_43088-0_Photo-Briar-Richard.jpg'), cr: 'Briar Richard', len: '94–104 cm', wing: '131–145 cm', song: 'a low croak', from: 'Eastern US', to: 'Gulf coast', km: '1,500', season: 'All year', near: 51, shape: 'Wader', col: 'White', tag: 96 },
   { id: 'amke', n: 'American Kestrel', l: 'Falco sparverius', fam: 'Falcons', p: P('2026-11/Aud_APA-2023_American-Kestrel_A1_22640-6_Photo-Binh-Nguyen.jpg'), cr: 'Binh Nguyen', len: '22–31 cm', wing: '51–61 cm', song: 'a quick killy-killy-killy', from: 'Northern US', to: 'Southern US', km: '1,200', season: 'All year', near: 38, shape: 'Raptor', col: 'Brown', tag: 522 },
   { id: 'labu', n: 'Lazuli Bunting', l: 'Passerina amoena', fam: 'Cardinals', p: P('2026-09/60_Aud_APA-NA-2026_Lazuli-bunting-%28Passerina-amoena%29_A1_45875-2_Photo-Steven-McKerrall.jpg'), cr: 'Steven McKerrall', len: '13–15 cm', wing: '22 cm', song: 'a bright, scratchy warble', from: 'Western US', to: 'Mexico', km: '2,000', season: 'May – Aug', near: 12, shape: 'Songbird', col: 'Blue', tag: 618 },
+  { id: 'tusw', n: 'Tundra Swan', l: 'Cygnus columbianus', fam: 'Swans', p: P('nas_birdapi_hero/h_apa_2016-a1_2888_1_tundra-swan_mark_boyd_kk_adult.jpg'), cr: 'Mark Boyd', len: '120–150 cm', wing: '190–210 cm', song: 'a mellow, bugling hoo-ho-hoo', from: 'Arctic tundra', to: 'Chesapeake Bay', km: '6,000', season: 'Nov – Mar', near: 22, shape: 'Seabird', col: 'White', tag: 233 },
   { id: 'wegu', n: 'Western Gull', l: 'Larus occidentalis', fam: 'Gulls & terns', p: P('2026-09/71_Aud_APA-NA-2026_Western-Gull_A0_48159-0_Photo-Nathan-McCall.jpg'), cr: 'Nathan McCall', len: '55–68 cm', wing: '130–144 cm', song: 'a long laughing call', from: 'Pacific coast', to: 'Pacific coast', km: '—', season: 'All year', near: 8, shape: 'Seabird', col: 'White', tag: 704 },
   { id: 'pusa', n: 'Purple Sandpiper', l: 'Calidris maritima', fam: 'Sandpipers', p: P('2026-09/15_Aud_APA-NA-2026_Purple-Sandpiper_A1_45238-0_Photo-Rachel-Malone.jpg'), cr: 'Rachel Malone', len: '20–22 cm', wing: '42–46 cm', song: 'a soft kweet', from: 'High Arctic', to: 'Atlantic rocks', km: '4,000', season: 'Nov – Apr', near: 27, shape: 'Wader', col: 'Grey', tag: 451 },
   { id: 'wesp', n: 'Western Snowy Plover', l: 'Charadrius nivosus', fam: 'Plovers', p: P('2026-09/06_Aud_APA-NA-2026_Western-Snowy-Plover_A0_48298-1_Photo-Nan-Li.jpg'), cr: 'Nan Li', len: '15–17 cm', wing: '34–43 cm', song: 'a soft tu-wheet', from: 'Pacific beaches', to: 'Pacific beaches', km: '—', season: 'All year', near: 58, shape: 'Wader', col: 'Grey', tag: 286 },
@@ -18,8 +19,8 @@ const SPECIES = [
 ];
 const byId = id => SPECIES.find(s => s.id === id);
 const byName = n => SPECIES.find(s => s.n === n || s.n.endsWith(n));
-const mine = new Set(['grhe', 'labu', 'wegu', 'greg', 'amke', 'cote', 'bnst', 'wesp', 'weme', 'pusa']);   // "your birds"
-const SEEN = { grhe: 'Seen in October', labu: 'Seen in September', wegu: 'Seen in August', greg: 'Seen in July', amke: 'Seen in June', cote: 'Seen 2 days ago', bnst: 'Seen this week', wesp: 'Seen 5 days ago', weme: 'Seen last week', pusa: 'Seen last week' };
+const mine = new Set(['tusw', 'grhe', 'labu', 'wegu', 'greg', 'amke', 'cote', 'bnst', 'wesp', 'weme', 'pusa']);   // "your birds"
+const SEEN = { tusw: 'Seen last winter', grhe: 'Seen in October', labu: 'Seen in September', wegu: 'Seen in August', greg: 'Seen in July', amke: 'Seen in June', cote: 'Seen 2 days ago', bnst: 'Seen this week', wesp: 'Seen 5 days ago', weme: 'Seen last week', pusa: 'Seen last week' };
 
 // iPhone-style back: swipe in from the left edge closes the page on top
 function swipeBack(el) { let x0 = null;
@@ -154,15 +155,18 @@ function meDraw() {
     { root: document.getElementById('vMe'), threshold: .5 }).observe(Y);
   const ids = [...mine].reverse();
   document.getElementById('meLife').innerHTML = ids.map(id => { const s = byId(id);
-    return `<a class="arch-card" data-sp="${s.id}"><figure class="arch-fig"><img src="${s.p.replace('width=700', 'width=400')}" alt=""><span class="tf arch-frame"></span></figure><div class="arch-meta"><span class="arch-tag">${s.fam}</span></div><h2 class="arch-name">${s.n}</h2></a>`; }).join('');
-  const sc = document.getElementById('vMe'), cards = [...document.querySelectorAll('#meLife .arch-card, .me-next')];
+    return `<a class="arch-card" data-sp="${s.id}"><figure class="arch-fig"><img src="${s.p.replace('width=700', 'width=400')}" alt=""><span class="tf arch-frame"></span></figure><div class="arch-meta"><span class="arch-tag">${s.fam}</span></div><h2 class="arch-name">${s.n}</h2></a>`; }).join('') + (ids.length % 2 ? NEXT_TILE : '');
+  const sc = document.getElementById('vMe'), cards = [...document.querySelectorAll('#meLife .arch-card[data-sp], .me-next')];
   sc.onscroll = () => { const m = sc.getBoundingClientRect().top + sc.clientHeight * .45; let best = null, bd = 1e9;
     cards.forEach(c => { const r = c.getBoundingClientRect(), left = r.left + r.width / 2 < sc.getBoundingClientRect().left + sc.clientWidth / 2, d = Math.abs(r.top + r.height * (left ? .3 : .7) - m); if (d < bd) { bd = d; best = c; } }); /* 2 columns: scrolling through a row lights the left bird, then the right one */
     if (!held) cards.forEach(c => c.classList.toggle('lit', c === best)); };
   let held = null;   // tap any bird (left or right): the frame jumps to it and stays while you look
-  document.getElementById('meLife').onpointerdown = e => { const c = e.target.closest('.arch-card'); if (!c) return; held = c; cards.forEach(x => x.classList.toggle('lit', x === c)); clearTimeout(sc._h); sc._h = setTimeout(() => held = null, 1200); };
+  document.getElementById('meLife').onpointerdown = e => { const c = e.target.closest('.arch-card[data-sp]'); if (!c) return; held = c; cards.forEach(x => x.classList.toggle('lit', x === c)); clearTimeout(sc._h); sc._h = setTimeout(() => held = null, 1200); };
   sc.onscroll();
 }
+
+// odd number of birds → the last cell is the Identify tile, so the grid never has an empty cell
+const NEXT_TILE = `<a class="arch-card arch-next"><figure class="arch-fig arch-id"><span class="tf lib-frame"><span class="btn-arrow">↗︎</span></span></figure><div class="arch-meta"><span class="label">Photo or sound</span></div><h2 class="arch-name">Your next bird</h2></a>`;
 
 // ── your birds archive ──
 let archF = 'All';
@@ -178,10 +182,10 @@ function openArchive(focus) {
   document.getElementById('archN').textContent = all.length;
   grid.innerHTML = ids.map(id => { const s = byId(id);
     return `<a class="arch-card" data-sp="${s.id}"><figure class="arch-fig"><img src="${s.p.replace('width=700', 'width=500')}" alt="${s.n}"><span class="tf arch-frame"></span></figure>
-      <div class="arch-meta"><span class="arch-tag">${s.fam}</span><span class="label">${SEEN[id] || 'Just now'} ↗︎</span></div><h2 class="arch-name">${s.n}</h2></a>`; }).join('');
+      <div class="arch-meta"><span class="arch-tag">${s.fam}</span><span class="label">${SEEN[id] || 'Just now'} ↗︎</span></div><h2 class="arch-name">${s.n}</h2></a>`; }).join('') + (ids.length % 2 ? NEXT_TILE : '');
   const sc = document.getElementById('archScroll'), opening = !el.classList.contains('on');
   push(el); if (opening) sc.scrollTop = 0;
-  const cards = [...grid.children];
+  const cards = [...grid.querySelectorAll('.arch-card[data-sp]')];
   const lit = () => { const m = sc.getBoundingClientRect().top + sc.clientHeight * .45; let best = null, bd = 1e9;
     cards.forEach(c => { const r = c.getBoundingClientRect(), left = r.left + r.width / 2 < sc.getBoundingClientRect().left + sc.clientWidth / 2, d = Math.abs(r.top + r.height * (left ? .3 : .7) - m); if (d < bd) { bd = d; best = c; } }); /* 2 columns: scrolling through a row lights the left bird, then the right one */
     cards.forEach(c => c.classList.toggle('lit', c === best)); };
@@ -205,8 +209,8 @@ function openArchive(focus) {
   let held = null;
   const lit2 = () => { const m = sc.getBoundingClientRect().top + sc.clientHeight * .45; let best = null, bd = 1e9;
     cards.forEach(c => { const r = c.getBoundingClientRect(), left = r.left + r.width / 2 < sc.getBoundingClientRect().left + sc.clientWidth / 2, d = Math.abs(r.top + r.height * (left ? .3 : .7) - m); if (d < bd) { bd = d; best = c; } }); /* 2 columns: scrolling through a row lights the left bird, then the right one */ aim(held || best); };
-  grid.onpointermove = e => { const c = e.target.closest('.arch-card'); if (c && !held) aim(c); };
-  grid.onpointerdown = e => { const c = e.target.closest('.arch-card'); held = c; aim(c); setTimeout(() => held = null, 900); };
+  grid.onpointermove = e => { const c = e.target.closest('.arch-card[data-sp]'); if (c && !held) aim(c); };
+  grid.onpointerdown = e => { const c = e.target.closest('.arch-card[data-sp]'); if (!c) return; held = c; aim(c); setTimeout(() => held = null, 900); };
   grid.classList.remove('drawn'); void grid.offsetWidth; grid.classList.add('drawn');
   sc.onscroll = lit2; lit2();
   if (focus) { const c = grid.querySelector(`[data-sp="${focus}"]`); c && setTimeout(() => sc.scrollTo({ top: c.offsetTop - 120, behavior: 'smooth' }), 450); }
@@ -215,6 +219,7 @@ function openArchive(focus) {
 // ── species page ──
 // one line about each bird, plus where it lives, what it eats, how it nests
 const ABOUT = {
+  tusw: ['A big white swan that nests on the Arctic tundra and winters on the Chesapeake, bugling as it flies.', 'Tundra ponds, bays, lakes', 'Pondweed, roots, waste grain', 'Grass mound beside a tundra pond'],
   yewa: ['A bright, sweet-singing warbler of willows and wet edges. One of the most widespread warblers in North America.', 'Willows, wet thickets', 'Mostly insects', 'Cup in a shrub fork'],
   grhe: ['A stocky little heron that crouches at the water’s edge, and sometimes drops bait to lure fish.', 'Ponds, creeks, marshes', 'Small fish, frogs', 'Stick platform in a tree'],
   bobo: ['The “skunk blackbird” of hay meadows, with a bubbly song and one of the longest songbird migrations.', 'Hayfields, meadows', 'Seeds, insects', 'On the ground, in grass'],
@@ -271,8 +276,21 @@ function openSpecies(id) {
   el.querySelector('.sp-add').onclick = e => { const b = e.currentTarget;
     if (mine.has(id)) return openArchive(id);                       // already yours → your archive, on this bird
     mine.add(id); SEEN[id] = SEEN[id] || 'Just now'; b.classList.add('done'); b.querySelector('.btn-label').textContent = 'See it in your birds'; b.querySelector('.btn-arrow').textContent = '→'; };
-  el.querySelector('.sp-play').onclick = e => e.currentTarget.classList.toggle('on');
+  // real recordings from Audubon's Bird Guide (media.audubon.org); birds without one hide the play button
+  const play = el.querySelector('.sp-play'), song = SONG[id];
+  if (!song) play.hidden = true;
+  else play.onclick = () => {
+    const a = window.__song || (window.__song = new Audio());
+    if (play.classList.contains('on')) { a.pause(); play.classList.remove('on'); return; }
+    stopSong(); a.src = 'https://media.audubon.org/nas_birdapi_file/' + song; a.currentTime = 0;
+    play.classList.add('on'); a.onended = () => play.classList.remove('on');
+    a.play().catch(() => play.classList.remove('on'));
+  };
 }
+const SONG = {"tusw": "TUNSWA_7.flightcalls_UTkc_1.mp3", "grhe": "GREHER_1.skeowcallsnum1_FLle_1.mp3", "bobo": "BOBOLI_1.songnum2_UTkc_1.mp3", "cote": "COMTER_1.keearrcallsnum1_MEle.mp3", "bnst": "BLNEST_1.callsnum1_LAle_1.mp3", "greg": "GREEGR_1.croaksofcourtinggroup_FLbe_1.mp3", "amke": "AMEKES_1.klee-klee-kleealarmcall_KYle.mp3", "labu": "LAZBUN_1.songnum1_UTkc_1.mp3", "wegu": "WESGUL_1.gruffcalls_CAkc.mp3", "pusa": "PURSAN_1.calls_CANms_1.mp3", "wesp": "SNOPLO_1.koorweecalls_KSle_1.mp3", "weme": "WESMEA_1.songnum1_NDle_1.mp3", "yewa": "YELWAR_1.songsnum1_NYle_1.mp3"};
+function stopSong() { if (window.__song) window.__song.pause(); document.querySelectorAll('.sp-play.on').forEach(b => b.classList.remove('on')); }
+// leaving a profile (back, any tab, Identify) stops the song
+document.addEventListener('click', e => { if (e.target.closest('.sp-back, .tabs .tab, .tab-id')) stopSong(); }, true);
 
 // ── camera ID: Photo (frame tracks, then locks) · Sound (wave) · Questions (3 taps) → shutter saves to your log ──
 let camRun = 0, camBird = null;
@@ -428,6 +446,7 @@ function viewsInit() {
     const own = e.target.closest('.lib-tile:not(.lib-id)'); if (own) { const s = byName(own.querySelector('b').textContent); return openArchive(s && s.id); }
     const tile = e.target.closest('.lk-list li, .cell.ph');
     if (tile) { const nm = tile.querySelector('b')?.textContent || tile.dataset.name; const s = byName(nm); if (s) openSpecies(s.id); }
+    if (e.target.closest('.arch-next')) return openCam('photo');
     if (e.target.closest('.lib-id, .lk-btn')) { if (e.target.closest('.lib-id')) openCam('photo'); else openSpecies('bobo'); }
     const cell = e.target.closest('.g2 > .cell');
     if (cell) { const k = cell.querySelector('.label')?.textContent || '';
